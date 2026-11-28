@@ -14,7 +14,8 @@ some readers add, treats the dash family (- − ‐ ‑ – — ―) as one char
 the wave dash 〜 as ~, and "•" as "・". The long-vowel mark ー stays a character of its own.
 
 Usage (module): score(text, truth_path, nfkc=False) -> dict
-Usage (CLI):    python score_text.py <text-file> <truth.json> [--nfkc] [--loose]
+Usage (CLI):    python score_text.py <text-file> <truth.json> [--nfkc] [--loose] [--realign]
+With realign=True (off by default; added 2026-11-28) shifted substitutions are scored as substitutions.
 """
 import json, sys, unicodedata
 from collections import Counter
@@ -42,16 +43,36 @@ def truth_text(path, nfkc=False, loose=False):
 def norm(text):
     return "\n".join(l.replace(" ", "").replace("\t", "") for l in text.splitlines() if l.strip())
 
-def score(text, truth_path, nfkc=False, loose=False):
+def _realign(ops, w, g):
+    """realign=True: an insert of 1, an equal run of 1-3 and a delete of 1 (either order) is
+    compared position by position; with at most 2 differences it becomes one equal-length
+    "replace" (shifted substitutions such as 06/09 -> 60/90). See
+    results/preregistration-scorer-realign-2026-11.md."""
+    out, i = [], 0
+    while i < len(ops):
+        if i + 2 < len(ops):
+            a, e, b = ops[i:i + 3]
+            if {a[0], b[0]} == {"insert", "delete"} and e[0] == "equal" and 1 <= e[2] - e[1] <= 3 \
+               and max(a[2] - a[1], a[4] - a[3]) == 1 and max(b[2] - b[1], b[4] - b[3]) == 1:
+                A, B = w[a[1]:b[2]], g[a[3]:b[4]]
+                if len(A) == len(B) and "\n" not in A + B and sum(x != y for x, y in zip(A, B)) <= 2:
+                    out.append(("realign", a[1], b[2], a[3], b[4])); i += 3; continue
+        out.append(ops[i]); i += 1
+    return out
+
+def score(text, truth_path, nfkc=False, loose=False, realign=False):
     w = truth_text(truth_path, nfkc, loose)
     g = norm(_prep(text, nfkc, loose))
     r = Counter(); subs = Counter(); miss = Counter(); extra = Counter()
-    for op, a1, a2, b1, b2 in SequenceMatcher(None, w, g, autojunk=False).get_opcodes():
+    ops = SequenceMatcher(None, w, g, autojunk=False).get_opcodes()
+    if realign: ops = _realign(ops, w, g)
+    for op, a1, a2, b1, b2 in ops:
         A, B = w[a1:a2].replace("\n", ""), g[b1:b2].replace("\n", "")
         if op == "equal": r["correct"] += len(A); continue
-        if op == "replace" and len(A) == len(B):
+        if op in ("replace", "realign") and len(A) == len(B):
             for a, b in zip(A, B):
-                if b == "?": r["unassigned"] += 1; miss[a + "(?)"] += 1
+                if op == "realign" and a == b: r["correct"] += 1
+                elif b == "?": r["unassigned"] += 1; miss[a + "(?)"] += 1
                 else: r["substituted"] += 1; subs[a + "->" + b] += 1
             continue
         for a in A: r["missing"] += 1; miss[a] += 1
@@ -79,4 +100,4 @@ def bag(text, truth_path, nfkc=False, loose=False):
             "over": sum(g.values()) - matched, "unassigned": q}
 
 if __name__ == "__main__":
-    print(json.dumps(score(open(sys.argv[1]).read(), sys.argv[2], "--nfkc" in sys.argv, "--loose" in sys.argv), ensure_ascii=False, indent=1))
+    print(json.dumps(score(open(sys.argv[1]).read(), sys.argv[2], "--nfkc" in sys.argv, "--loose" in sys.argv, "--realign" in sys.argv), ensure_ascii=False, indent=1))

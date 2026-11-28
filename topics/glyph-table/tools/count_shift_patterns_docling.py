@@ -19,12 +19,13 @@ def patterns(text, tp, nfkc):
             out.append({"truth": w[a[1]-3:b[2]+3], "output": g[a[3]-3:b[4]+3]})
     return out
 res = {}
-for summ_path in (D / "summary.json", D / "round2/summary.json"):
+for summ_path in (D / "summary.json", D / "round2/summary.json", D / "round3/summary.json"):
     summ = json.load(open(summ_path)); base = summ_path.parent
     for arm in summ:
         name = arm.replace(" (strip)", ""); strip = arm.endswith("(strip)")
         d = base / name
         if not d.is_dir() or "shift" in name: continue
+        if base.name == "round3" and name not in ("E-en", "E-ja"): continue   # other round-3 sets use other samples
         lang = "ja" if "-ja" in name else "en"; pre = "ja-font" if lang == "ja" else "font"
         c = Counter(); pats = []
         for m in range(2, 13):

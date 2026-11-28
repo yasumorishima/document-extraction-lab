@@ -1,7 +1,7 @@
 """Scorer self-check by injection (pre-registered in
 results/preregistration-scorer-selfcheck-2026-11.md).
 
-Usage: python check_scorer.py <out.json> <truth.json> ...
+Usage: python check_scorer.py <out.json> <truth.json> ... [--realign]
 """
 import json, random, sys
 from pathlib import Path
@@ -40,8 +40,11 @@ CASES = {"T1": {"sub": 10}, "T2": {"del": 10}, "T3": {"ins": 10}, "T4": {"q": 10
          "T5": {"sub": 5, "del": 5, "ins": 5, "q": 5}}
 KEY = {"sub": "substituted", "del": "missing", "ins": "extra", "q": "unassigned"}
 
+REALIGN = "--realign" in sys.argv
+_score = score
+score = lambda t, p: _score(t, p, realign=REALIGN)
 out = {"cases": {}, "examples": {}}
-truths = sys.argv[2:]
+truths = [a for a in sys.argv[2:] if a != "--realign"]
 fails = {}
 for tp in truths:
     w = truth_text(tp); n = len(w.replace("\n", ""))

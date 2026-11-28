@@ -1,0 +1,162 @@
+{
+ "count_shift_patterns_all.py: ocrmypdf-12m gs-outline": {
+  "before": 134,
+  "realign": 136,
+  "P": null
+ },
+ "count_shift_patterns_all.py: ocrmypdf-12m gs-outline nfkc": {
+  "before": 134,
+  "realign": 136,
+  "P": null
+ },
+ "count_shift_patterns_all.py: ocrmypdf-12m outline": {
+  "before": 130,
+  "realign": 133,
+  "P": null
+ },
+ "count_shift_patterns_all.py: ocrmypdf-12m outline nfkc": {
+  "before": 130,
+  "realign": 133,
+  "P": null
+ },
+ "count_shift_patterns_all.py: ocrmypdf-ja ja nfkc": {
+  "before": 415,
+  "realign": 416,
+  "P": null
+ },
+ "count_shift_patterns_all.py: oss/ocrmypdf-conditions jitter0.05": {
+  "before": 127,
+  "realign": 130,
+  "P": null
+ },
+ "count_shift_patterns_all.py: oss/ocrmypdf-conditions jitter0.05 nfkc": {
+  "before": 127,
+  "realign": 130,
+  "P": null
+ },
+ "count_shift_patterns_all.py: oss/ocrmypdf-conditions jitter0.1": {
+  "before": 128,
+  "realign": 130,
+  "P": null
+ },
+ "count_shift_patterns_all.py: oss/ocrmypdf-conditions jitter0.1 nfkc": {
+  "before": 128,
+  "realign": 130,
+  "P": null
+ },
+ "count_shift_patterns_all.py: oss/ocrmypdf-conditions quotes": {
+  "before": 132,
+  "realign": 136,
+  "P": null
+ },
+ "count_shift_patterns_all.py: oss/ocrmypdf-conditions quotes nfkc": {
+  "before": 132,
+  "realign": 136,
+  "P": null
+ },
+ "count_shift_patterns_all.py: oss/ocrmypdf-conditions rules-separate": {
+  "before": 142,
+  "realign": 143,
+  "P": null
+ },
+ "count_shift_patterns_all.py: oss/ocrmypdf-conditions rules-separate nfkc": {
+  "before": 142,
+  "realign": 143,
+  "P": null
+ },
+ "count_shift_patterns_all.py: oss/ocrmypdf-conditions tight": {
+  "before": 108,
+  "realign": 109,
+  "P": null
+ },
+ "count_shift_patterns_all.py: oss/ocrmypdf-conditions tight nfkc": {
+  "before": 108,
+  "realign": 109,
+  "P": null
+ },
+ "count_shift_patterns_docling.py: docling/fullocr-en-r1": {
+  "before": 743,
+  "realign": 744,
+  "P": null
+ },
+ "count_shift_patterns_docling.py: docling/fullocr-en-r1 (strip)": {
+  "before": 149,
+  "realign": 150,
+  "P": null
+ },
+ "count_shift_patterns_docling.py: docling/fullocr-en-r2": {
+  "before": 743,
+  "realign": 744,
+  "P": null
+ },
+ "count_shift_patterns_docling.py: docling/fullocr-en-r2 (strip)": {
+  "before": 149,
+  "realign": 150,
+  "P": null
+ },
+ "count_shift_patterns_docling.py: round2/replace-auto-en-r1": {
+  "before": 328,
+  "realign": 333,
+  "P": null
+ },
+ "count_shift_patterns_docling.py: round2/replace-auto-en-r1 (strip)": {
+  "before": 149,
+  "realign": 154,
+  "P": null
+ },
+ "count_shift_patterns_docling.py: round2/replace-auto-en-r2": {
+  "before": 328,
+  "realign": 333,
+  "P": null
+ },
+ "count_shift_patterns_docling.py: round2/replace-auto-en-r2 (strip)": {
+  "before": 149,
+  "realign": 154,
+  "P": null
+ },
+ "count_shift_patterns_docling.py: round2/replace-tess-en-r1": {
+  "before": 346,
+  "realign": 347,
+  "P": null
+ },
+ "count_shift_patterns_docling.py: round2/replace-tess-en-r1 (strip)": {
+  "before": 167,
+  "realign": 168,
+  "P": null
+ },
+ "count_shift_patterns_docling.py: round2/replace-tess-en-r2": {
+  "before": 346,
+  "realign": 347,
+  "P": null
+ },
+ "count_shift_patterns_docling.py: round2/replace-tess-en-r2 (strip)": {
+  "before": 167,
+  "realign": 168,
+  "P": null
+ },
+ "count_shift_patterns_docling.py: round2/replace-tess-ja-r1": {
+  "before": 2819,
+  "realign": 2820,
+  "P": null
+ },
+ "count_shift_patterns_docling.py: round2/replace-tess-ja-r2": {
+  "before": 2819,
+  "realign": 2820,
+  "P": null
+ },
+ "count_shift_patterns_docling.py: round2/replace-tess-ja-s2.0": {
+  "before": 3002,
+  "realign": 3007,
+  "P": null
+ },
+ "count_shift_patterns_docling.py: round3/E-en": {
+  "before": 357,
+  "realign": 360,
+  "P": null
+ },
+ "count_shift_patterns_docling.py: round3/E-en (strip)": {
+  "before": 178,
+  "realign": 181,
+  "P": null
+ }
+}
