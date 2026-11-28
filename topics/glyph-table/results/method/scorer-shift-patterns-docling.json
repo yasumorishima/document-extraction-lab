@@ -1,0 +1,632 @@
+{
+ "docling/default-en": {
+  "sanity": true,
+  "silent": 5156,
+  "P": 0,
+  "patterns": []
+ },
+ "docling/default-en (strip)": {
+  "sanity": true,
+  "silent": 4977,
+  "P": 0,
+  "patterns": []
+ },
+ "docling/default-ja": {
+  "sanity": true,
+  "silent": 6244,
+  "P": 0,
+  "patterns": []
+ },
+ "docling/default-ja (strip)": {
+  "sanity": true,
+  "silent": 4428,
+  "P": 0,
+  "patterns": []
+ },
+ "docling/fullocr-en-r1": {
+  "sanity": true,
+  "silent": 743,
+  "P": 1,
+  "patterns": [
+   {
+    "truth": "/05Il-17",
+    "output": "/05lI-17",
+    "month": 11
+   }
+  ]
+ },
+ "docling/fullocr-en-r1 (strip)": {
+  "sanity": true,
+  "silent": 149,
+  "P": 1,
+  "patterns": [
+   {
+    "truth": "/05Il-17",
+    "output": "/05lI-17",
+    "month": 11
+   }
+  ]
+ },
+ "docling/fullocr-en-r2": {
+  "sanity": true,
+  "silent": 743,
+  "P": 1,
+  "patterns": [
+   {
+    "truth": "/05Il-17",
+    "output": "/05lI-17",
+    "month": 11
+   }
+  ]
+ },
+ "docling/fullocr-en-r2 (strip)": {
+  "sanity": true,
+  "silent": 149,
+  "P": 1,
+  "patterns": [
+   {
+    "truth": "/05Il-17",
+    "output": "/05lI-17",
+    "month": 11
+   }
+  ]
+ },
+ "docling/fullocr-ja-r1": {
+  "sanity": true,
+  "silent": 7438,
+  "P": 2,
+  "patterns": [
+   {
+    "truth": "7,047\n05/",
+    "output": "7,064705/",
+    "month": 5
+   },
+   {
+    "truth": "6年11月口座4",
+    "output": "6年1月\n口座4",
+    "month": 11
+   }
+  ]
+ },
+ "docling/fullocr-ja-r1 (strip)": {
+  "sanity": true,
+  "silent": 366,
+  "P": 2,
+  "patterns": [
+   {
+    "truth": "7,047\n05/",
+    "output": "7,064705/",
+    "month": 5
+   },
+   {
+    "truth": "6年11月口座4",
+    "output": "6年1月\n口座4",
+    "month": 11
+   }
+  ]
+ },
+ "docling/fullocr-ja-r2": {
+  "sanity": true,
+  "silent": 7438,
+  "P": 2,
+  "patterns": [
+   {
+    "truth": "7,047\n05/",
+    "output": "7,064705/",
+    "month": 5
+   },
+   {
+    "truth": "6年11月口座4",
+    "output": "6年1月\n口座4",
+    "month": 11
+   }
+  ]
+ },
+ "docling/fullocr-ja-r2 (strip)": {
+  "sanity": true,
+  "silent": 366,
+  "P": 2,
+  "patterns": [
+   {
+    "truth": "7,047\n05/",
+    "output": "7,064705/",
+    "month": 5
+   },
+   {
+    "truth": "6年11月口座4",
+    "output": "6年1月\n口座4",
+    "month": 11
+   }
+  ]
+ },
+ "round2/control-auto": {
+  "sanity": false,
+  "silent": 0,
+  "P": 0,
+  "patterns": []
+ },
+ "round2/control-tess": {
+  "sanity": false,
+  "silent": 0,
+  "P": 0,
+  "patterns": []
+ },
+ "round2/replace-auto-en-r1": {
+  "sanity": true,
+  "silent": 328,
+  "P": 7,
+  "patterns": [
+   {
+    "truth": "2\n05/08O",
+    "output": "280/50OI",
+    "month": 5
+   },
+   {
+    "truth": "5\n06/09O",
+    "output": "560/90OI",
+    "month": 6
+   },
+   {
+    "truth": "06/09OI-",
+    "output": "60/90OI-",
+    "month": 6
+   },
+   {
+    "truth": "5\n06/09I",
+    "output": "560/90II",
+    "month": 6
+   },
+   {
+    "truth": "06/09II-",
+    "output": "60/90II-",
+    "month": 6
+   },
+   {
+    "truth": "4\n08/08O",
+    "output": "480/8000",
+    "month": 8
+   },
+   {
+    "truth": "t\n09/03l",
+    "output": "t€0/60II",
+    "month": 9
+   }
+  ]
+ },
+ "round2/replace-auto-en-r1 (strip)": {
+  "sanity": true,
+  "silent": 149,
+  "P": 7,
+  "patterns": [
+   {
+    "truth": "2\n05/08O",
+    "output": "280/50OI",
+    "month": 5
+   },
+   {
+    "truth": "5\n06/09O",
+    "output": "560/90OI",
+    "month": 6
+   },
+   {
+    "truth": "06/09OI-",
+    "output": "60/90OI-",
+    "month": 6
+   },
+   {
+    "truth": "5\n06/09I",
+    "output": "560/90II",
+    "month": 6
+   },
+   {
+    "truth": "06/09II-",
+    "output": "60/90II-",
+    "month": 6
+   },
+   {
+    "truth": "4\n08/08O",
+    "output": "480/8000",
+    "month": 8
+   },
+   {
+    "truth": "t\n09/03l",
+    "output": "t€0/60II",
+    "month": 9
+   }
+  ]
+ },
+ "round2/replace-auto-en-r2": {
+  "sanity": true,
+  "silent": 328,
+  "P": 7,
+  "patterns": [
+   {
+    "truth": "2\n05/08O",
+    "output": "280/50OI",
+    "month": 5
+   },
+   {
+    "truth": "5\n06/09O",
+    "output": "560/90OI",
+    "month": 6
+   },
+   {
+    "truth": "06/09OI-",
+    "output": "60/90OI-",
+    "month": 6
+   },
+   {
+    "truth": "5\n06/09I",
+    "output": "560/90II",
+    "month": 6
+   },
+   {
+    "truth": "06/09II-",
+    "output": "60/90II-",
+    "month": 6
+   },
+   {
+    "truth": "4\n08/08O",
+    "output": "480/8000",
+    "month": 8
+   },
+   {
+    "truth": "t\n09/03l",
+    "output": "t€0/60II",
+    "month": 9
+   }
+  ]
+ },
+ "round2/replace-auto-en-r2 (strip)": {
+  "sanity": true,
+  "silent": 149,
+  "P": 7,
+  "patterns": [
+   {
+    "truth": "2\n05/08O",
+    "output": "280/50OI",
+    "month": 5
+   },
+   {
+    "truth": "5\n06/09O",
+    "output": "560/90OI",
+    "month": 6
+   },
+   {
+    "truth": "06/09OI-",
+    "output": "60/90OI-",
+    "month": 6
+   },
+   {
+    "truth": "5\n06/09I",
+    "output": "560/90II",
+    "month": 6
+   },
+   {
+    "truth": "06/09II-",
+    "output": "60/90II-",
+    "month": 6
+   },
+   {
+    "truth": "4\n08/08O",
+    "output": "480/8000",
+    "month": 8
+   },
+   {
+    "truth": "t\n09/03l",
+    "output": "t€0/60II",
+    "month": 9
+   }
+  ]
+ },
+ "round2/replace-auto-ja-r1": {
+  "sanity": false,
+  "silent": 0,
+  "P": 0,
+  "patterns": []
+ },
+ "round2/replace-auto-ja-r1 (strip)": {
+  "sanity": false,
+  "silent": 0,
+  "P": 0,
+  "patterns": []
+ },
+ "round2/replace-tess-en-r1": {
+  "sanity": true,
+  "silent": 346,
+  "P": 1,
+  "patterns": [
+   {
+    "truth": "/05Il-17",
+    "output": "/05lI-17",
+    "month": 11
+   }
+  ]
+ },
+ "round2/replace-tess-en-r1 (strip)": {
+  "sanity": true,
+  "silent": 167,
+  "P": 1,
+  "patterns": [
+   {
+    "truth": "/05Il-17",
+    "output": "/05lI-17",
+    "month": 11
+   }
+  ]
+ },
+ "round2/replace-tess-en-r2": {
+  "sanity": true,
+  "silent": 346,
+  "P": 1,
+  "patterns": [
+   {
+    "truth": "/05Il-17",
+    "output": "/05lI-17",
+    "month": 11
+   }
+  ]
+ },
+ "round2/replace-tess-en-r2 (strip)": {
+  "sanity": true,
+  "silent": 167,
+  "P": 1,
+  "patterns": [
+   {
+    "truth": "/05Il-17",
+    "output": "/05lI-17",
+    "month": 11
+   }
+  ]
+ },
+ "round2/replace-tess-en-s2.0": {
+  "sanity": true,
+  "silent": 991,
+  "P": 0,
+  "patterns": []
+ },
+ "round2/replace-tess-en-s2.0 (strip)": {
+  "sanity": true,
+  "silent": 812,
+  "P": 0,
+  "patterns": []
+ },
+ "round2/replace-tess-en-s4.0": {
+  "sanity": true,
+  "silent": 331,
+  "P": 0,
+  "patterns": []
+ },
+ "round2/replace-tess-en-s4.0 (strip)": {
+  "sanity": true,
+  "silent": 150,
+  "P": 0,
+  "patterns": []
+ },
+ "round2/replace-tess-ja-r1": {
+  "sanity": true,
+  "silent": 2819,
+  "P": 3,
+  "patterns": [
+   {
+    "truth": "ハブ24,190",
+    "output": "ブ|2|4190",
+    "month": 3
+   },
+   {
+    "truth": "ブ24,190\n03",
+    "output": "2|4190|\n|9",
+    "month": 3
+   },
+   {
+    "truth": "6年11月口座4",
+    "output": "6年1月\n口座4",
+    "month": 11
+   }
+  ]
+ },
+ "round2/replace-tess-ja-r1 (strip)": {
+  "sanity": true,
+  "silent": 852,
+  "P": 1,
+  "patterns": [
+   {
+    "truth": "6年11月口座4",
+    "output": "6年1月\n口座4",
+    "month": 11
+   }
+  ]
+ },
+ "round2/replace-tess-ja-r2": {
+  "sanity": true,
+  "silent": 2819,
+  "P": 3,
+  "patterns": [
+   {
+    "truth": "ハブ24,190",
+    "output": "ブ|2|4190",
+    "month": 3
+   },
+   {
+    "truth": "ブ24,190\n03",
+    "output": "2|4190|\n|9",
+    "month": 3
+   },
+   {
+    "truth": "6年11月口座4",
+    "output": "6年1月\n口座4",
+    "month": 11
+   }
+  ]
+ },
+ "round2/replace-tess-ja-r2 (strip)": {
+  "sanity": true,
+  "silent": 852,
+  "P": 1,
+  "patterns": [
+   {
+    "truth": "6年11月口座4",
+    "output": "6年1月\n口座4",
+    "month": 11
+   }
+  ]
+ },
+ "round2/replace-tess-ja-s2.0": {
+  "sanity": true,
+  "silent": 3002,
+  "P": 16,
+  "patterns": [
+   {
+    "truth": "ハブ24,190",
+    "output": "ブ|2|4190",
+    "month": 3
+   },
+   {
+    "truth": "ブ24,190\n03",
+    "output": "2|4190|\n|9",
+    "month": 3
+   },
+   {
+    "truth": "ル青24,562",
+    "output": "青|2|4562",
+    "month": 4
+   },
+   {
+    "truth": "青24,562\n04",
+    "output": "2|4562|\n|9",
+    "month": 4
+   },
+   {
+    "truth": "カー14,432",
+    "output": "ー|1|4432",
+    "month": 6
+   },
+   {
+    "truth": "ー14,432\n06",
+    "output": "1|4432|\n|9",
+    "month": 6
+   },
+   {
+    "truth": "ル青94,320",
+    "output": "青|9|4320",
+    "month": 7
+   },
+   {
+    "truth": "青94,320\n07",
+    "output": "9|4320|\n|9",
+    "month": 7
+   },
+   {
+    "truth": "ード24,508",
+    "output": "ド|2|4508",
+    "month": 7
+   },
+   {
+    "truth": "ド24,508\n07",
+    "output": "2|4508|\n|9",
+    "month": 7
+   },
+   {
+    "truth": "%)\n返品-1,2",
+    "output": ")|\n|返品1,2",
+    "month": 9
+   },
+   {
+    "truth": "6年10月口座4",
+    "output": "6年1月\n口座4",
+    "month": 10
+   },
+   {
+    "truth": "6年11月口座4",
+    "output": "6年1月\n口座4",
+    "month": 11
+   },
+   {
+    "truth": "64\n12/09夕ハ",
+    "output": "4|\n|12/99|",
+    "month": 12
+   },
+   {
+    "truth": "00\n12/09タ二",
+    "output": "0|\n|12/99|",
+    "month": 12
+   },
+   {
+    "truth": "79\n12/09ハ八",
+    "output": "9|\n|12/99|",
+    "month": 12
+   }
+  ]
+ },
+ "round2/replace-tess-ja-s2.0 (strip)": {
+  "sanity": true,
+  "silent": 937,
+  "P": 2,
+  "patterns": [
+   {
+    "truth": "6年10月口座4",
+    "output": "6年1月\n口座4",
+    "month": 10
+   },
+   {
+    "truth": "6年11月口座4",
+    "output": "6年1月\n口座4",
+    "month": 11
+   }
+  ]
+ },
+ "round2/replace-tess-ja-s4.0": {
+  "sanity": true,
+  "silent": 2768,
+  "P": 5,
+  "patterns": [
+   {
+    "truth": "26年04月口座4",
+    "output": "26年4月\n口座4",
+    "month": 4
+   },
+   {
+    "truth": "26年05月口座4",
+    "output": "26年5月\n口座4",
+    "month": 5
+   },
+   {
+    "truth": "26年07月口座4",
+    "output": "26年7月\n口座4",
+    "month": 7
+   },
+   {
+    "truth": "ベル310,029\n",
+    "output": "ル|3|10,29|",
+    "month": 10
+   },
+   {
+    "truth": "10,029\n10",
+    "output": "10,29|\n|1",
+    "month": 10
+   }
+  ]
+ },
+ "round2/replace-tess-ja-s4.0 (strip)": {
+  "sanity": true,
+  "silent": 796,
+  "P": 3,
+  "patterns": [
+   {
+    "truth": "26年04月口座4",
+    "output": "26年4月\n口座4",
+    "month": 4
+   },
+   {
+    "truth": "26年05月口座4",
+    "output": "26年5月\n口座4",
+    "month": 5
+   },
+   {
+    "truth": "26年07月口座4",
+    "output": "26年7月\n口座4",
+    "month": 7
+   }
+  ]
+ }
+}
