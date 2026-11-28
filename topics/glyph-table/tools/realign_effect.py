@@ -7,7 +7,7 @@ T = Path(__file__).parent; sys.path.insert(0, str(T))
 import score_text
 sel, var, pub, outp = sys.argv[1:5]
 runs = [("count_shift_patterns.py", [f"{sel}/en", f"{sel}/ja"]), ("count_shift_patterns_all.py", [var]),
-        ("count_shift_patterns_docling.py", [var]), ("count_shift_patterns_public.py", [pub])]
+        ("count_shift_patterns_docling.py", [var])] + ([("count_shift_patterns_public.py", [pub])] if pub != "-" else [])
 orig = score_text.score; res = {}
 for script, args in runs:
     got = {}

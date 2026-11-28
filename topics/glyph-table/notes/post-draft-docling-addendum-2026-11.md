@@ -8,8 +8,8 @@ A small correction to the English numbers in my comment above. Our scorer counte
 
 | | was | re-checked |
 |---|---|---|
-| default engine (RapidOCR) | 113 | up to 127 (7 dates with the two digits swapped, e.g. `06/09` → `60/90`) |
-| EasyOCR | 157 | 160 |
+| default engine (RapidOCR) | 113 | 123 (dates with the two digits swapped, e.g. `06/09` → `60/90`) |
+| EasyOCR | 157 | 163 |
 | Tesseract, scale 3.0 | 137 | 139 |
 
 The Japanese numbers do not change. The conclusion is also the same: full-page OCR still swaps look-alike characters without any warning, so these counts are slightly higher than I first wrote. How the check was done: https://github.com/yasumorishima/document-extraction-lab/blob/main/topics/glyph-table/results/scorer-selfcheck-2026-11.md

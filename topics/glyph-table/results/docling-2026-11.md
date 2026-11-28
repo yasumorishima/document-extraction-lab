@@ -1,6 +1,6 @@
 # 評価：docling の「ページ全体を OCR し直す」回避策（2026-11-24）
 
-> **2026-11-28 補足（採点器の数え落とし）**：入れ替えは置換に入らず、余分 1＋欠落 1 と数えていました（`results/scorer-selfcheck-2026-11.md`）。英語の置換の数は下限です：Tesseract 137→139、RapidOCR 113→最大 127（日付の 2 桁が逆になる 7 か所、例 `06/09→60/90`）、EasyOCR 157→160。日本語（Tesseract 328、EasyOCR 149）は変わりません。
+> **2026-11-28 補足（採点器の数え落とし）**：入れ替えは置換に入らず、余分 1＋欠落 1 と数えていました（`results/scorer-selfcheck-2026-11.md`）。英語の置換の数は下限です：Tesseract 137→139、RapidOCR 113→123（日付の 2 桁が逆になる読み方、例 `06/09→60/90`）、EasyOCR 157→163（`--realign` で数え直した値）。日本語（Tesseract 328、EasyOCR 149）は変わりません。
 
 > 第 2 回（壊れた文字の層を置き換える `replace_broken_text_layer`、既定の OCR エンジン、帳簿方式を同じ PDF で）は `results/preregistration-docling2-2026-11.md` で事前登録し、結果は末尾の「第 2 回」。**投稿に使うのは第 2 回の結果。**
 
