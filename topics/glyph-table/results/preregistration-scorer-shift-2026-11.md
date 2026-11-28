@@ -17,3 +17,12 @@ if they do not, stop and report.
   with its context, so each can be read by hand.
 - Upper bound for the under-count = P (if every pattern were T6). Report silent errors as reported and
   reported + P.
+
+## Addendum (2026-11-28, written before the second run)
+Same measure P on the other stored text outputs whose truth can be regenerated with
+`samples/make_variants.sh` (into a scratch folder):
+- `results/ai/conditions/` (Opus 5.5 on 8 visual conditions; sanity against `summary-months2-12.json`),
+- `results/method/text/` (glyph-table method, first_only and cumulative; sanity against `results/method/<prefix>-12months.json`),
+- `results/ocrmypdf-12m/`, `results/ocrmypdf-ja/`, `results/oss/ocrmypdf-conditions/` (no stored counts; scored strict and with `--nfkc`).
+Not included: docling and public-report outputs (truth or format needs other steps).
+If a sanity check fails for a set, its P is still reported but marked.
