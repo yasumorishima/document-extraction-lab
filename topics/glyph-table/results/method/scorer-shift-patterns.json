@@ -1,0 +1,79 @@
+{
+ "sanity_all_equal": true,
+ "sanity": {
+  "ja | fable-5-2 | lookalike-ja | 150dpi run1": true,
+  "ja | fable-5-2 | lookalike-ja | 150dpi run2": true,
+  "ja | fable-5-2 | lookalike-ja | 150dpi run3": true,
+  "ja | haiku-5-5 | lookalike-ja | 150dpi run1": true,
+  "ja | haiku-5-5 | lookalike-ja | 150dpi run2": true,
+  "ja | haiku-5-5 | lookalike-ja | 150dpi run3": true,
+  "ja | opus-5-5 | lookalike-ja | 150dpi run1": true,
+  "ja | opus-5-5 | lookalike-ja | 150dpi run2": true,
+  "ja | opus-5-5 | lookalike-ja | 150dpi run3": true,
+  "ja | sonnet-5-5 | lookalike-ja | 150dpi run1": true,
+  "ja | sonnet-5-5 | lookalike-ja | 150dpi run2": true,
+  "ja | sonnet-5-5 | lookalike-ja | 150dpi run3": true,
+  "outline | fable-5-2 | lookalike | 150dpi run1": true,
+  "outline | fable-5-2 | lookalike | 150dpi run2": true,
+  "outline | fable-5-2 | lookalike | 150dpi run3": true,
+  "outline | haiku-5-5 | lookalike | 150dpi run1": true,
+  "outline | haiku-5-5 | lookalike | 150dpi run2": true,
+  "outline | haiku-5-5 | lookalike | 150dpi run3": true,
+  "outline | opus-5-5 | lookalike | 150dpi run1": true,
+  "outline | opus-5-5 | lookalike | 150dpi run2": true,
+  "outline | opus-5-5 | lookalike | 150dpi run3": true,
+  "outline | sonnet-5-5 | lookalike | 150dpi run1": true,
+  "outline | sonnet-5-5 | lookalike | 150dpi run2": true,
+  "outline | sonnet-5-5 | lookalike | 150dpi run3": true
+ },
+ "by_arm": {
+  "ja | fable-5-2 | lookalike-ja | 150dpi": {
+   "runs": 3,
+   "silent_reported": 643,
+   "P": 0,
+   "patterns": []
+  },
+  "ja | haiku-5-5 | lookalike-ja | 150dpi": {
+   "runs": 3,
+   "silent_reported": 732,
+   "P": 0,
+   "patterns": []
+  },
+  "ja | opus-5-5 | lookalike-ja | 150dpi": {
+   "runs": 3,
+   "silent_reported": 612,
+   "P": 0,
+   "patterns": []
+  },
+  "ja | sonnet-5-5 | lookalike-ja | 150dpi": {
+   "runs": 3,
+   "silent_reported": 660,
+   "P": 0,
+   "patterns": []
+  },
+  "outline | fable-5-2 | lookalike | 150dpi": {
+   "runs": 3,
+   "silent_reported": 45,
+   "P": 0,
+   "patterns": []
+  },
+  "outline | haiku-5-5 | lookalike | 150dpi": {
+   "runs": 3,
+   "silent_reported": 26,
+   "P": 0,
+   "patterns": []
+  },
+  "outline | opus-5-5 | lookalike | 150dpi": {
+   "runs": 3,
+   "silent_reported": 39,
+   "P": 0,
+   "patterns": []
+  },
+  "outline | sonnet-5-5 | lookalike | 150dpi": {
+   "runs": 3,
+   "silent_reported": 176,
+   "P": 0,
+   "patterns": []
+  }
+ }
+}
