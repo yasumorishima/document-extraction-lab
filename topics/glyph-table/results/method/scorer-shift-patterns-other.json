@@ -1,0 +1,660 @@
+{
+ "ai/conditions dejavu-serif": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "ai/conditions jitter0.05": {
+  "pages": 11,
+  "silent": 10,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "ai/conditions jitter0.1": {
+  "pages": 11,
+  "silent": 12,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "ai/conditions liberation-mono": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "ai/conditions liberation-serif": {
+  "pages": 11,
+  "silent": 1,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "ai/conditions quotes": {
+  "pages": 11,
+  "silent": 9,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "ai/conditions rules-separate": {
+  "pages": 11,
+  "silent": 8,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "ai/conditions tight": {
+  "pages": 11,
+  "silent": 8,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method dejavu-serif cumulative": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method dejavu-serif first_only": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method gs-outline cumulative": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method gs-outline first_only": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method ja cumulative": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method ja first_only": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method ja-merged cumulative": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method ja-merged first_only": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method ja-vertical cumulative": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method ja-vertical first_only": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method jitter0.02 cumulative": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method jitter0.02 first_only": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method jitter0.05 cumulative": {
+  "pages": 11,
+  "silent": 0,
+  "P": 1,
+  "patterns": [
+   {
+    "truth": "4,488",
+    "output": "4,4?8",
+    "file": "jitter0.05-cumulative-2026-07.txt"
+   }
+  ],
+  "sanity": true
+ },
+ "method jitter0.05 first_only": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method jitter0.1 cumulative": {
+  "pages": 11,
+  "silent": 5,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method jitter0.1 first_only": {
+  "pages": 11,
+  "silent": 26,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method liberation-mono cumulative": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method liberation-mono first_only": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method liberation-serif cumulative": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method liberation-serif first_only": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method outline cumulative": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method outline first_only": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method outline-merged cumulative": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method outline-merged first_only": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method quotes cumulative": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method quotes first_only": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method quotes-merged cumulative": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method quotes-merged first_only": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method rules-merged cumulative": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method rules-merged first_only": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method rules-separate cumulative": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method rules-separate first_only": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method tight cumulative": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method tight first_only": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method tight-merged cumulative": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "method tight-merged first_only": {
+  "pages": 11,
+  "silent": 0,
+  "P": 0,
+  "patterns": [],
+  "sanity": true
+ },
+ "ocrmypdf-12m gs-outline": {
+  "pages": 11,
+  "silent": 134,
+  "P": 2,
+  "patterns": [
+   {
+    "truth": "/16lI-54",
+    "output": "/16Il-54",
+    "file": "gs-outline-03.txt"
+   },
+   {
+    "truth": "/07lI-58",
+    "output": "/07Il-58",
+    "file": "gs-outline-09.txt"
+   }
+  ],
+  "sanity": null
+ },
+ "ocrmypdf-12m gs-outline nfkc": {
+  "pages": 11,
+  "silent": 134,
+  "P": 2,
+  "patterns": [
+   {
+    "truth": "/16lI-54",
+    "output": "/16Il-54",
+    "file": "gs-outline-03.txt"
+   },
+   {
+    "truth": "/07lI-58",
+    "output": "/07Il-58",
+    "file": "gs-outline-09.txt"
+   }
+  ],
+  "sanity": null
+ },
+ "ocrmypdf-12m outline": {
+  "pages": 11,
+  "silent": 130,
+  "P": 3,
+  "patterns": [
+   {
+    "truth": "/16lI-54",
+    "output": "/16Il-54",
+    "file": "outline-03.txt"
+   },
+   {
+    "truth": "/17lI-87",
+    "output": "/17Il-87",
+    "file": "outline-06.txt"
+   },
+   {
+    "truth": "/07lI-58",
+    "output": "/07Il-58",
+    "file": "outline-09.txt"
+   }
+  ],
+  "sanity": null
+ },
+ "ocrmypdf-12m outline nfkc": {
+  "pages": 11,
+  "silent": 130,
+  "P": 3,
+  "patterns": [
+   {
+    "truth": "/16lI-54",
+    "output": "/16Il-54",
+    "file": "outline-03.txt"
+   },
+   {
+    "truth": "/17lI-87",
+    "output": "/17Il-87",
+    "file": "outline-06.txt"
+   },
+   {
+    "truth": "/07lI-58",
+    "output": "/07Il-58",
+    "file": "outline-09.txt"
+   }
+  ],
+  "sanity": null
+ },
+ "ocrmypdf-ja ja": {
+  "pages": 11,
+  "silent": 596,
+  "P": 0,
+  "patterns": [],
+  "sanity": null
+ },
+ "ocrmypdf-ja ja nfkc": {
+  "pages": 11,
+  "silent": 415,
+  "P": 3,
+  "patterns": [
+   {
+    "truth": "8USBハブ910,",
+    "output": "8US\nBハブ10,",
+    "file": "ja-06.txt"
+   },
+   {
+    "truth": "(参照J-202",
+    "output": "(参照-ー202",
+    "file": "ja-07.txt"
+   },
+   {
+    "truth": "USBハブ25,4",
+    "output": "USB\nハブ5,4",
+    "file": "ja-10.txt"
+   }
+  ],
+  "sanity": null
+ },
+ "oss/ocrmypdf-conditions dejavu-serif": {
+  "pages": 11,
+  "silent": 170,
+  "P": 0,
+  "patterns": [],
+  "sanity": null
+ },
+ "oss/ocrmypdf-conditions dejavu-serif nfkc": {
+  "pages": 11,
+  "silent": 170,
+  "P": 0,
+  "patterns": [],
+  "sanity": null
+ },
+ "oss/ocrmypdf-conditions jitter0.05": {
+  "pages": 11,
+  "silent": 127,
+  "P": 3,
+  "patterns": [
+   {
+    "truth": "/16lI-54",
+    "output": "/16Il-54",
+    "file": "jitter0.05-03.txt"
+   },
+   {
+    "truth": "/18lI-87",
+    "output": "/18Il-87",
+    "file": "jitter0.05-08.txt"
+   },
+   {
+    "truth": "/07lI-58",
+    "output": "/07Il-58",
+    "file": "jitter0.05-09.txt"
+   }
+  ],
+  "sanity": null
+ },
+ "oss/ocrmypdf-conditions jitter0.05 nfkc": {
+  "pages": 11,
+  "silent": 127,
+  "P": 3,
+  "patterns": [
+   {
+    "truth": "/16lI-54",
+    "output": "/16Il-54",
+    "file": "jitter0.05-03.txt"
+   },
+   {
+    "truth": "/18lI-87",
+    "output": "/18Il-87",
+    "file": "jitter0.05-08.txt"
+   },
+   {
+    "truth": "/07lI-58",
+    "output": "/07Il-58",
+    "file": "jitter0.05-09.txt"
+   }
+  ],
+  "sanity": null
+ },
+ "oss/ocrmypdf-conditions jitter0.1": {
+  "pages": 11,
+  "silent": 128,
+  "P": 2,
+  "patterns": [
+   {
+    "truth": "/17lI-87",
+    "output": "/17Il-87",
+    "file": "jitter0.1-06.txt"
+   },
+   {
+    "truth": "/07lI-58",
+    "output": "/07Il-58",
+    "file": "jitter0.1-09.txt"
+   }
+  ],
+  "sanity": null
+ },
+ "oss/ocrmypdf-conditions jitter0.1 nfkc": {
+  "pages": 11,
+  "silent": 128,
+  "P": 2,
+  "patterns": [
+   {
+    "truth": "/17lI-87",
+    "output": "/17Il-87",
+    "file": "jitter0.1-06.txt"
+   },
+   {
+    "truth": "/07lI-58",
+    "output": "/07Il-58",
+    "file": "jitter0.1-09.txt"
+   }
+  ],
+  "sanity": null
+ },
+ "oss/ocrmypdf-conditions liberation-mono": {
+  "pages": 11,
+  "silent": 157,
+  "P": 0,
+  "patterns": [],
+  "sanity": null
+ },
+ "oss/ocrmypdf-conditions liberation-mono nfkc": {
+  "pages": 11,
+  "silent": 157,
+  "P": 0,
+  "patterns": [],
+  "sanity": null
+ },
+ "oss/ocrmypdf-conditions liberation-serif": {
+  "pages": 11,
+  "silent": 121,
+  "P": 0,
+  "patterns": [],
+  "sanity": null
+ },
+ "oss/ocrmypdf-conditions liberation-serif nfkc": {
+  "pages": 11,
+  "silent": 121,
+  "P": 0,
+  "patterns": [],
+  "sanity": null
+ },
+ "oss/ocrmypdf-conditions quotes": {
+  "pages": 11,
+  "silent": 132,
+  "P": 4,
+  "patterns": [
+   {
+    "truth": "/16lI-54",
+    "output": "/16Il-54",
+    "file": "quotes-03.txt"
+   },
+   {
+    "truth": "/17lI-87",
+    "output": "/17Il-87",
+    "file": "quotes-06.txt"
+   },
+   {
+    "truth": "/18lI-87",
+    "output": "/18Il-87",
+    "file": "quotes-08.txt"
+   },
+   {
+    "truth": "/07lI-58",
+    "output": "/07Il-58",
+    "file": "quotes-09.txt"
+   }
+  ],
+  "sanity": null
+ },
+ "oss/ocrmypdf-conditions quotes nfkc": {
+  "pages": 11,
+  "silent": 132,
+  "P": 4,
+  "patterns": [
+   {
+    "truth": "/16lI-54",
+    "output": "/16Il-54",
+    "file": "quotes-03.txt"
+   },
+   {
+    "truth": "/17lI-87",
+    "output": "/17Il-87",
+    "file": "quotes-06.txt"
+   },
+   {
+    "truth": "/18lI-87",
+    "output": "/18Il-87",
+    "file": "quotes-08.txt"
+   },
+   {
+    "truth": "/07lI-58",
+    "output": "/07Il-58",
+    "file": "quotes-09.txt"
+   }
+  ],
+  "sanity": null
+ },
+ "oss/ocrmypdf-conditions rules-separate": {
+  "pages": 11,
+  "silent": 142,
+  "P": 1,
+  "patterns": [
+   {
+    "truth": "/07lI-58",
+    "output": "/07Il-58",
+    "file": "rules-separate-09.txt"
+   }
+  ],
+  "sanity": null
+ },
+ "oss/ocrmypdf-conditions rules-separate nfkc": {
+  "pages": 11,
+  "silent": 142,
+  "P": 1,
+  "patterns": [
+   {
+    "truth": "/07lI-58",
+    "output": "/07Il-58",
+    "file": "rules-separate-09.txt"
+   }
+  ],
+  "sanity": null
+ },
+ "oss/ocrmypdf-conditions tight": {
+  "pages": 11,
+  "silent": 108,
+  "P": 1,
+  "patterns": [
+   {
+    "truth": "/17lI-87",
+    "output": "/17Il-87",
+    "file": "tight-06.txt"
+   }
+  ],
+  "sanity": null
+ },
+ "oss/ocrmypdf-conditions tight nfkc": {
+  "pages": 11,
+  "silent": 108,
+  "P": 1,
+  "patterns": [
+   {
+    "truth": "/17lI-87",
+    "output": "/17Il-87",
+    "file": "tight-06.txt"
+   }
+  ],
+  "sanity": null
+ }
+}
