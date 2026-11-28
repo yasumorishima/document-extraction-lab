@@ -94,3 +94,20 @@ python3 method/run_pages.py ... --draft=results/public/drafts/fable-5-2.json    
 python3 public/draft_table_pages.py /tmp/jinsui 202512 claude-fable-5-2 <out.json>  # 帳簿の下書き
 python3 public/summarize_public.py /tmp/jinsui results/public --loose --pages=1,2,3,4,5
 ```
+
+## 追記（2026-11-28）：生成 AI を各 3 回にそろえ、ページごとに対で比べた
+事前登録：`results/preregistration-public-ai-repeats-2026-11.md`（実行前にコミット `92c7c54`）。道具：`tools/public_ai_paired.py`、出力：`results/public/ai-paired-pages1-5.json`。
+設定はこれまでと同じです（1〜5 ページ、11 号＝55 ページ、文字の層を消した PDF、150 dpi、`plain`）。新たに Opus 5.5 を 1 回、Sonnet 5.5 と Haiku 5.5 を 2 回ずつ実行しました（275 回、エラー・空の返事・途中切れ 0、約 7.30 ドル）。Fable 5.2 は費用と時間の都合で外しています。
+
+| モデル | 余計な字（1 回目 / 2 回目 / 3 回目） | 足りない字 |
+|---|---|---|
+| Opus 5.5 | 0 / 0 / 0 | 0 / 0 / 0 |
+| Sonnet 5.5 | 7 / 24 / 23 | 19 / 13 / 17 |
+| Haiku 5.5 | 371 / 497 / 500 | 305 / 275 / 450 |
+
+ページごとの差（3 回の平均。95% ブートストラップ区間）は次のとおりで、3 つの組すべてで区間が 0 を含みません。
+- Haiku − Opus：1 ページあたり +8.29 字（5.64〜11.22）
+- Haiku − Sonnet：+7.96 字（5.25〜11.02）
+- Opus − Sonnet：−0.33 字（−0.61〜−0.11）。Opus の方が少なく、差は小さいもののはっきりしています。
+
+前回は Sonnet が 1 回だけで「7」でした。3 回そろえると 7〜24 字と回ごとにばらつき、1 回目は少ない側だったと分かりました。

@@ -1,0 +1,101 @@
+{
+ "per_run": {
+  "haiku-5-5": {
+   "1": {
+    "over": 371,
+    "short": 305,
+    "unassigned": 0
+   },
+   "2": {
+    "over": 497,
+    "short": 275,
+    "unassigned": 0
+   },
+   "3": {
+    "over": 500,
+    "short": 450,
+    "unassigned": 0
+   }
+  },
+  "opus-5-5": {
+   "1": {
+    "over": 0,
+    "short": 0,
+    "unassigned": 0
+   },
+   "2": {
+    "over": 0,
+    "short": 0,
+    "unassigned": 0
+   },
+   "3": {
+    "over": 0,
+    "short": 0,
+    "unassigned": 0
+   }
+  },
+  "sonnet-5-5": {
+   "1": {
+    "over": 7,
+    "short": 19,
+    "unassigned": 0
+   },
+   "2": {
+    "over": 24,
+    "short": 13,
+    "unassigned": 0
+   },
+   "3": {
+    "over": 23,
+    "short": 17,
+    "unassigned": 0
+   }
+  }
+ },
+ "runs_per_page": {
+  "haiku-5-5": [
+   3
+  ],
+  "opus-5-5": [
+   3
+  ],
+  "sonnet-5-5": [
+   3
+  ]
+ },
+ "pairs": {
+  "haiku-5-5 - opus-5-5": {
+   "pages": 55,
+   "mean_diff_per_page": 8.291,
+   "ci95": [
+    5.642,
+    11.218
+   ],
+   "claim": true
+  },
+  "haiku-5-5 - sonnet-5-5": {
+   "pages": 55,
+   "mean_diff_per_page": 7.964,
+   "ci95": [
+    5.248,
+    11.024
+   ],
+   "claim": true
+  },
+  "opus-5-5 - sonnet-5-5": {
+   "pages": 55,
+   "mean_diff_per_page": -0.327,
+   "ci95": [
+    -0.612,
+    -0.109
+   ],
+   "claim": true
+  }
+ },
+ "broken": [],
+ "new_runs_usd": {
+  "haiku-5-5": 0.256,
+  "opus-5-5": 3.964,
+  "sonnet-5-5": 3.084
+ }
+}
