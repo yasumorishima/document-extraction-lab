@@ -1,0 +1,88 @@
+{
+ "summary": {
+  "T0a": {
+   "runs": 24,
+   "exact": 24
+  },
+  "T0b": {
+   "runs": 24,
+   "exact": 24
+  },
+  "T1": {
+   "runs": 240,
+   "exact": 238,
+   "silent_total_exact": 240
+  },
+  "T2": {
+   "runs": 240,
+   "exact": 240,
+   "silent_total_exact": 240
+  },
+  "T3": {
+   "runs": 240,
+   "exact": 240,
+   "silent_total_exact": 240
+  },
+  "T4": {
+   "runs": 240,
+   "exact": 240,
+   "silent_total_exact": 240
+  },
+  "T5": {
+   "runs": 240,
+   "exact": 238,
+   "silent_total_exact": 240
+  },
+  "T6": {
+   "runs": 240,
+   "substituted_10": 206,
+   "silent_10": 207,
+   "silent_below_10": 33,
+   "mean": {
+    "substituted": 9.7,
+    "missing": 0.15833333333333333,
+    "extra": 0.15833333333333333
+   }
+  }
+ },
+ "failures": {
+  "T1": [
+   {
+    "truth": "en/outline-truth-2026-02.json",
+    "seed": 2,
+    "diff": {
+     "substituted": -1,
+     "missing": 1,
+     "extra": 1
+    }
+   },
+   {
+    "truth": "en/outline-truth-2026-08.json",
+    "seed": 8,
+    "diff": {
+     "substituted": -1,
+     "missing": 1,
+     "extra": 1
+    }
+   }
+  ],
+  "T5": [
+   {
+    "truth": "en/outline-truth-2026-07.json",
+    "seed": 1,
+    "diff": {
+     "missing": 1
+    }
+   },
+   {
+    "truth": "ja/outline-truth-2026-07.json",
+    "seed": 1,
+    "diff": {
+     "substituted": -1,
+     "missing": 1,
+     "extra": 1
+    }
+   }
+  ]
+ }
+}
