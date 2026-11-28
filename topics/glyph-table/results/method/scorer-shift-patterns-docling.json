@@ -628,5 +628,77 @@
     "month": 7
    }
   ]
+ },
+ "round3/E-en": {
+  "sanity": true,
+  "silent": 357,
+  "P": 3,
+  "patterns": [
+   {
+    "truth": "/17lI-87",
+    "output": "/17I1-87",
+    "month": 6
+   },
+   {
+    "truth": "/18lI-87",
+    "output": "/18I1-87",
+    "month": 8
+   },
+   {
+    "truth": "/07lI-58",
+    "output": "/07I1-58",
+    "month": 9
+   }
+  ]
+ },
+ "round3/E-en (strip)": {
+  "sanity": true,
+  "silent": 178,
+  "P": 3,
+  "patterns": [
+   {
+    "truth": "/17lI-87",
+    "output": "/17I1-87",
+    "month": 6
+   },
+   {
+    "truth": "/18lI-87",
+    "output": "/18I1-87",
+    "month": 8
+   },
+   {
+    "truth": "/07lI-58",
+    "output": "/07I1-58",
+    "month": 9
+   }
+  ]
+ },
+ "round3/E-ja": {
+  "sanity": true,
+  "silent": 2573,
+  "P": 3,
+  "patterns": [
+   {
+    "truth": "45\n備考:税込(",
+    "output": "5|\n|備考税込(",
+    "month": 6
+   },
+   {
+    "truth": "12\n備考:税込(",
+    "output": "2|\n|備考税込(",
+    "month": 10
+   },
+   {
+    "truth": "10\n備考:税込(",
+    "output": "0|\n|備考税込(",
+    "month": 12
+   }
+  ]
+ },
+ "round3/E-ja (strip)": {
+  "sanity": true,
+  "silent": 645,
+  "P": 0,
+  "patterns": []
  }
 }
