@@ -246,8 +246,10 @@ def orientation(table, fills, th):
         if best is None or n > best[1]: best = (deg, n)
     return best[0]
 
-def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None):
-    """info, if a dict, receives: turn (degrees the page was turned back), unknown_share, held."""
+def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallback=None):
+    """info, if a dict, receives: turn (degrees the page was turned back), unknown_share, held.
+    fallback (added 2026-12-02, off by default): called as fallback(bitmap, table_char or None) for
+    every glyph; its return value is written instead of the table's character or "?"."""
     fills, _ = glyphs.page_fills(pdf)
     tilt = skew(fills) if orient else None
     if tilt is not None and abs(tilt) > SKEW_MIN_DEG: fills = rotate(fills, -tilt)
@@ -289,7 +291,8 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None):
     for row in rows:
         line = ""
         for b, k, flag in sorted(row, key=lambda t: along(t[0])):
-            line += "?" if k < 0 else table[k][1]
+            if fallback is not None: line += fallback(b, None if k < 0 else table[k][1])
+            else: line += "?" if k < 0 else table[k][1]
             if flag: flags.append(table[k][1])
         lines.append(line)
     return "\n".join(lines), flags
