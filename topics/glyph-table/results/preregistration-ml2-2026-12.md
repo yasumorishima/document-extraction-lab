@@ -35,3 +35,10 @@ Written and committed before any round-2 result was seen. Round 1: `results/ml-2
 - Reported, no threshold: the seen held-out sets at the frozen setting compared with round 1 (public +47, samples +35),
   `ml_q`, `ml_all_conf`, by character class and per set.
 - No API is used.
+
+## Addendum: setting chosen on dev (committed before any held-out scoring)
+`method/check_ml2.py grid` → `results/method/ml2/dev-grid.json`. Table alone on dev: 0 silent errors.
+NON shapes on the public report's first month: 388. **No setting reached zero added silent errors on dev**;
+the fewest is beta = 2, D = 0.3, rho = 0.5 with +3 (public 0 for 43 "?" filled, `jitter0.05` +3 for 354,
+`ja` 0 for 0). By the rule this is frozen: **beta = 2, D = 0.3, rho = 0.5**.
+(Round 1's pick had +49 on the same dev data.)
