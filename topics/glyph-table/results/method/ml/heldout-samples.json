@@ -1,0 +1,2160 @@
+{
+ "setting": {
+  "D": 0.3,
+  "rho": 0.5
+ },
+ "dejavu-serif": {
+  "table": {
+   "counts": {
+    "correct": 5145,
+    "unassigned": 114,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5145,
+    "bag_short": 114,
+    "bag_over": 0,
+    "bag_unassigned": 114,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 0,
+    "silent": 0
+   },
+   "substituted_by_class": {},
+   "substituted_top": {}
+  },
+  "ml_q": {
+   "counts": {
+    "correct": 5219,
+    "substituted": 40,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 40,
+    "bag_unassigned": 0,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 40,
+    "silent": 40
+   },
+   "substituted_by_class": {
+    "punct/other": 28,
+    "latin": 12
+   },
+   "substituted_top": {
+    ":->l": 12,
+    "%->x": 11,
+    "f->t": 4,
+    "R->a": 3,
+    "#->,": 3,
+    "w->W": 2,
+    "v->r": 2,
+    "J->1": 1,
+    ";->I": 1,
+    ".->o": 1
+   }
+  },
+  "ml_q_conf": {
+   "counts": {
+    "correct": 5198,
+    "unassigned": 61,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5198,
+    "bag_short": 61,
+    "bag_over": 0,
+    "bag_unassigned": 61,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 0,
+    "silent": 0
+   },
+   "substituted_by_class": {},
+   "substituted_top": {}
+  },
+  "ml_all": {
+   "counts": {
+    "correct": 5219,
+    "substituted": 40,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 40,
+    "bag_unassigned": 0,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 40,
+    "silent": 40
+   },
+   "substituted_by_class": {
+    "punct/other": 28,
+    "latin": 12
+   },
+   "substituted_top": {
+    ":->l": 12,
+    "%->x": 11,
+    "f->t": 4,
+    "R->a": 3,
+    "#->,": 3,
+    "w->W": 2,
+    "v->r": 2,
+    "J->1": 1,
+    ";->I": 1,
+    ".->o": 1
+   }
+  },
+  "ml_all_conf": {
+   "counts": {
+    "correct": 5198,
+    "unassigned": 61,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5198,
+    "bag_short": 61,
+    "bag_over": 0,
+    "bag_unassigned": 61,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 0,
+    "silent": 0
+   },
+   "substituted_by_class": {},
+   "substituted_top": {}
+  }
+ },
+ "gs-outline": {
+  "table": {
+   "counts": {
+    "correct": 5145,
+    "unassigned": 114,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5145,
+    "bag_short": 114,
+    "bag_over": 0,
+    "bag_unassigned": 114,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 0,
+    "silent": 0
+   },
+   "substituted_by_class": {},
+   "substituted_top": {}
+  },
+  "ml_q": {
+   "counts": {
+    "correct": 5219,
+    "substituted": 40,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 40,
+    "bag_unassigned": 0,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 40,
+    "silent": 40
+   },
+   "substituted_by_class": {
+    "punct/other": 28,
+    "latin": 12
+   },
+   "substituted_top": {
+    ":->I": 12,
+    "%->x": 11,
+    "f->t": 4,
+    "R->P": 3,
+    "#->4": 3,
+    "w->W": 2,
+    "v->M": 2,
+    "J->0": 1,
+    ";->i": 1,
+    ".->,": 1
+   }
+  },
+  "ml_q_conf": {
+   "counts": {
+    "correct": 5219,
+    "unassigned": 38,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 2,
+    "bag_unassigned": 38,
+    "pages": 11,
+    "glyphs": 5259,
+    "substituted": 2,
+    "silent_seq": 2,
+    "silent": 2
+   },
+   "substituted_by_class": {
+    "latin": 2
+   },
+   "substituted_top": {
+    "w->W": 2
+   }
+  },
+  "ml_all": {
+   "counts": {
+    "correct": 5219,
+    "substituted": 40,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 40,
+    "bag_unassigned": 0,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 40,
+    "silent": 40
+   },
+   "substituted_by_class": {
+    "punct/other": 28,
+    "latin": 12
+   },
+   "substituted_top": {
+    ":->I": 12,
+    "%->x": 11,
+    "f->t": 4,
+    "R->P": 3,
+    "#->4": 3,
+    "w->W": 2,
+    "v->M": 2,
+    "J->0": 1,
+    ";->i": 1,
+    ".->,": 1
+   }
+  },
+  "ml_all_conf": {
+   "counts": {
+    "correct": 5219,
+    "unassigned": 38,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 2,
+    "bag_unassigned": 38,
+    "pages": 11,
+    "glyphs": 5259,
+    "substituted": 2,
+    "silent_seq": 2,
+    "silent": 2
+   },
+   "substituted_by_class": {
+    "latin": 2
+   },
+   "substituted_top": {
+    "w->W": 2
+   }
+  }
+ },
+ "ja-merged": {
+  "table": {
+   "counts": {
+    "correct": 3893,
+    "unassigned": 370,
+    "missing": 205,
+    "moved": 0,
+    "truth_chars": 4207,
+    "bag_truth_chars": 4207,
+    "bag_matched": 3893,
+    "bag_short": 314,
+    "bag_over": 0,
+    "bag_unassigned": 370,
+    "pages": 11,
+    "glyphs": 4263,
+    "silent_seq": 0,
+    "silent": 0
+   },
+   "substituted_by_class": {},
+   "substituted_top": {}
+  },
+  "ml_q": {
+   "counts": {
+    "correct": 3921,
+    "substituted": 49,
+    "unassigned": 213,
+    "missing": 156,
+    "extra": 80,
+    "moved": 0,
+    "truth_chars": 4207,
+    "bag_truth_chars": 4207,
+    "bag_matched": 3921,
+    "bag_short": 286,
+    "bag_over": 129,
+    "bag_unassigned": 213,
+    "pages": 11,
+    "glyphs": 4263,
+    "silent_seq": 129,
+    "silent": 129
+   },
+   "substituted_by_class": {
+    "kana": 41,
+    "digit": 6,
+    "punct/other": 2
+   },
+   "substituted_top": {
+    "フ->ワ": 14,
+    "コ->ロ": 11,
+    "チ->デ": 8,
+    "ェ->エ": 8,
+    "１->1": 5,
+    "－->ー": 1,
+    "，->,": 1,
+    "３->Ｓ": 1
+   }
+  },
+  "ml_q_conf": {
+   "counts": {
+    "correct": 3921,
+    "unassigned": 342,
+    "missing": 156,
+    "moved": 0,
+    "truth_chars": 4207,
+    "bag_truth_chars": 4207,
+    "bag_matched": 3921,
+    "bag_short": 286,
+    "bag_over": 0,
+    "bag_unassigned": 342,
+    "pages": 11,
+    "glyphs": 4263,
+    "silent_seq": 0,
+    "silent": 0
+   },
+   "substituted_by_class": {},
+   "substituted_top": {}
+  },
+  "ml_all": {
+   "counts": {
+    "correct": 3921,
+    "substituted": 49,
+    "unassigned": 213,
+    "missing": 156,
+    "extra": 80,
+    "moved": 0,
+    "truth_chars": 4207,
+    "bag_truth_chars": 4207,
+    "bag_matched": 3921,
+    "bag_short": 286,
+    "bag_over": 129,
+    "bag_unassigned": 213,
+    "pages": 11,
+    "glyphs": 4263,
+    "silent_seq": 129,
+    "silent": 129
+   },
+   "substituted_by_class": {
+    "kana": 41,
+    "digit": 6,
+    "punct/other": 2
+   },
+   "substituted_top": {
+    "フ->ワ": 14,
+    "コ->ロ": 11,
+    "チ->デ": 8,
+    "ェ->エ": 8,
+    "１->1": 5,
+    "－->ー": 1,
+    "，->,": 1,
+    "３->Ｓ": 1
+   }
+  },
+  "ml_all_conf": {
+   "counts": {
+    "correct": 3921,
+    "unassigned": 342,
+    "missing": 156,
+    "moved": 0,
+    "truth_chars": 4207,
+    "bag_truth_chars": 4207,
+    "bag_matched": 3921,
+    "bag_short": 286,
+    "bag_over": 0,
+    "bag_unassigned": 342,
+    "pages": 11,
+    "glyphs": 4263,
+    "silent_seq": 0,
+    "silent": 0
+   },
+   "substituted_by_class": {},
+   "substituted_top": {}
+  }
+ },
+ "ja-vertical": {
+  "table": {
+   "counts": {
+    "correct": 3893,
+    "unassigned": 314,
+    "moved": 0,
+    "truth_chars": 4207,
+    "bag_truth_chars": 4207,
+    "bag_matched": 3893,
+    "bag_short": 314,
+    "bag_over": 0,
+    "bag_unassigned": 314,
+    "pages": 11,
+    "glyphs": 4207,
+    "silent_seq": 0,
+    "silent": 0
+   },
+   "substituted_by_class": {},
+   "substituted_top": {}
+  },
+  "ml_q": {
+   "counts": {
+    "correct": 3923,
+    "substituted": 284,
+    "moved": 0,
+    "truth_chars": 4207,
+    "bag_truth_chars": 4207,
+    "bag_matched": 3923,
+    "bag_short": 284,
+    "bag_over": 284,
+    "bag_unassigned": 0,
+    "pages": 11,
+    "glyphs": 4207,
+    "silent_seq": 284,
+    "silent": 284
+   },
+   "substituted_by_class": {
+    "kana": 117,
+    "kanji": 95,
+    "punct/other": 26,
+    "digit": 33,
+    "latin": 13
+   },
+   "substituted_top": {
+    "ッ->ワ": 19,
+    "チ->デ": 19,
+    "フ->ワ": 14,
+    "ァ->日": 14,
+    "青->量": 14,
+    "込->八": 12,
+    "備->書": 11,
+    "考->黒": 11,
+    "：->1": 11,
+    "税->番": 11,
+    "％->額": 11,
+    "キ->番": 11,
+    "コ->ロ": 11,
+    "ピ->Ｂ": 11,
+    "用->明": 11,
+    "紙->細": 11,
+    "Ａ->八": 11,
+    "４->4": 11,
+    "８->Ｓ": 8,
+    "ェ->エ": 8
+   }
+  },
+  "ml_q_conf": {
+   "counts": {
+    "correct": 3923,
+    "unassigned": 282,
+    "moved": 0,
+    "truth_chars": 4207,
+    "bag_truth_chars": 4207,
+    "bag_matched": 3923,
+    "bag_short": 284,
+    "bag_over": 2,
+    "bag_unassigned": 282,
+    "pages": 11,
+    "glyphs": 4207,
+    "substituted": 2,
+    "silent_seq": 2,
+    "silent": 2
+   },
+   "substituted_by_class": {
+    "punct/other": 2
+   },
+   "substituted_top": {
+    "－->一": 2
+   }
+  },
+  "ml_all": {
+   "counts": {
+    "correct": 3923,
+    "substituted": 284,
+    "moved": 0,
+    "truth_chars": 4207,
+    "bag_truth_chars": 4207,
+    "bag_matched": 3923,
+    "bag_short": 284,
+    "bag_over": 284,
+    "bag_unassigned": 0,
+    "pages": 11,
+    "glyphs": 4207,
+    "silent_seq": 284,
+    "silent": 284
+   },
+   "substituted_by_class": {
+    "kana": 117,
+    "kanji": 95,
+    "punct/other": 26,
+    "digit": 33,
+    "latin": 13
+   },
+   "substituted_top": {
+    "ッ->ワ": 19,
+    "チ->デ": 19,
+    "フ->ワ": 14,
+    "ァ->日": 14,
+    "青->量": 14,
+    "込->八": 12,
+    "備->書": 11,
+    "考->黒": 11,
+    "：->1": 11,
+    "税->番": 11,
+    "％->額": 11,
+    "キ->番": 11,
+    "コ->ロ": 11,
+    "ピ->Ｂ": 11,
+    "用->明": 11,
+    "紙->細": 11,
+    "Ａ->八": 11,
+    "４->4": 11,
+    "８->Ｓ": 8,
+    "ェ->エ": 8
+   }
+  },
+  "ml_all_conf": {
+   "counts": {
+    "correct": 3923,
+    "unassigned": 282,
+    "moved": 0,
+    "truth_chars": 4207,
+    "bag_truth_chars": 4207,
+    "bag_matched": 3923,
+    "bag_short": 284,
+    "bag_over": 2,
+    "bag_unassigned": 282,
+    "pages": 11,
+    "glyphs": 4207,
+    "substituted": 2,
+    "silent_seq": 2,
+    "silent": 2
+   },
+   "substituted_by_class": {
+    "punct/other": 2
+   },
+   "substituted_top": {
+    "－->一": 2
+   }
+  }
+ },
+ "jitter0.02": {
+  "table": {
+   "counts": {
+    "correct": 5035,
+    "unassigned": 224,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5035,
+    "bag_short": 224,
+    "bag_over": 0,
+    "bag_unassigned": 224,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 0,
+    "silent": 0
+   },
+   "substituted_by_class": {},
+   "substituted_top": {}
+  },
+  "ml_q": {
+   "counts": {
+    "correct": 5218,
+    "substituted": 41,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5218,
+    "bag_short": 41,
+    "bag_over": 41,
+    "bag_unassigned": 0,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 41,
+    "silent": 41
+   },
+   "substituted_by_class": {
+    "punct/other": 28,
+    "latin": 13
+   },
+   "substituted_top": {
+    ":->l": 12,
+    "%->x": 11,
+    "f->t": 4,
+    "R->P": 3,
+    "#->p": 3,
+    "w->W": 2,
+    "v->M": 2,
+    "I->l": 1,
+    "J->3": 1,
+    ";->i": 1,
+    ".->,": 1
+   }
+  },
+  "ml_q_conf": {
+   "counts": {
+    "correct": 5213,
+    "unassigned": 43,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5213,
+    "bag_short": 46,
+    "bag_over": 3,
+    "bag_unassigned": 43,
+    "pages": 11,
+    "glyphs": 5259,
+    "substituted": 3,
+    "silent_seq": 3,
+    "silent": 3
+   },
+   "substituted_by_class": {
+    "latin": 3
+   },
+   "substituted_top": {
+    "w->W": 2,
+    "I->l": 1
+   }
+  },
+  "ml_all": {
+   "counts": {
+    "correct": 5213,
+    "substituted": 46,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5218,
+    "bag_short": 41,
+    "bag_over": 41,
+    "bag_unassigned": 0,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 46,
+    "silent": 46
+   },
+   "substituted_by_class": {
+    "punct/other": 28,
+    "latin": 18
+   },
+   "substituted_top": {
+    ":->l": 12,
+    "%->x": 11,
+    "l->I": 5,
+    "f->t": 4,
+    "R->P": 3,
+    "#->p": 3,
+    "w->W": 2,
+    "v->M": 2,
+    "I->l": 1,
+    "J->3": 1,
+    ";->i": 1,
+    ".->,": 1
+   }
+  },
+  "ml_all_conf": {
+   "counts": {
+    "correct": 5175,
+    "unassigned": 81,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5176,
+    "bag_short": 83,
+    "bag_over": 2,
+    "bag_unassigned": 81,
+    "pages": 11,
+    "glyphs": 5259,
+    "substituted": 3,
+    "silent_seq": 3,
+    "silent": 3
+   },
+   "substituted_by_class": {
+    "latin": 3
+   },
+   "substituted_top": {
+    "w->W": 2,
+    "I->l": 1
+   }
+  }
+ },
+ "jitter0.1": {
+  "table": {
+   "counts": {
+    "correct": 2851,
+    "unassigned": 2382,
+    "substituted": 23,
+    "moved": 1,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 2853,
+    "bag_short": 2406,
+    "bag_over": 24,
+    "bag_unassigned": 2382,
+    "pages": 11,
+    "glyphs": 5259,
+    "extra": 3,
+    "missing": 14,
+    "silent_seq": 26,
+    "silent": 26
+   },
+   "substituted_by_class": {
+    "digit": 23
+   },
+   "substituted_top": {
+    "6->5": 23
+   }
+  },
+  "ml_q": {
+   "counts": {
+    "correct": 5086,
+    "substituted": 171,
+    "moved": 1,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5176,
+    "bag_short": 83,
+    "bag_over": 83,
+    "bag_unassigned": 0,
+    "pages": 11,
+    "glyphs": 5259,
+    "extra": 2,
+    "missing": 2,
+    "silent_seq": 173,
+    "silent": 173
+   },
+   "substituted_by_class": {
+    "latin": 119,
+    "digit": 24,
+    "punct/other": 28
+   },
+   "substituted_top": {
+    "I->l": 59,
+    "l->I": 48,
+    "6->5": 24,
+    ":->l": 12,
+    "%->x": 11,
+    "f->t": 4,
+    "R->P": 3,
+    "#->4": 2,
+    "w->W": 2,
+    "v->M": 2,
+    "J->d": 1,
+    "#->p": 1,
+    ";->l": 1,
+    ".->a": 1
+   }
+  },
+  "ml_q_conf": {
+   "counts": {
+    "correct": 4664,
+    "substituted": 37,
+    "unassigned": 557,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 4675,
+    "bag_short": 584,
+    "bag_over": 27,
+    "bag_unassigned": 557,
+    "pages": 11,
+    "glyphs": 5259,
+    "missing": 2,
+    "extra": 1,
+    "silent_seq": 38,
+    "silent": 38
+   },
+   "substituted_by_class": {
+    "digit": 24,
+    "latin": 13
+   },
+   "substituted_top": {
+    "6->5": 24,
+    "I->l": 9,
+    "w->W": 2,
+    "l->I": 2
+   }
+  },
+  "ml_all": {
+   "counts": {
+    "correct": 5111,
+    "substituted": 147,
+    "moved": 1,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5201,
+    "bag_short": 58,
+    "bag_over": 58,
+    "bag_unassigned": 0,
+    "pages": 11,
+    "glyphs": 5259,
+    "extra": 1,
+    "missing": 1,
+    "silent_seq": 148,
+    "silent": 148
+   },
+   "substituted_by_class": {
+    "latin": 119,
+    "punct/other": 28
+   },
+   "substituted_top": {
+    "I->l": 59,
+    "l->I": 48,
+    ":->l": 12,
+    "%->x": 11,
+    "f->t": 4,
+    "R->P": 3,
+    "#->4": 2,
+    "w->W": 2,
+    "v->M": 2,
+    "J->d": 1,
+    "#->p": 1,
+    ";->l": 1,
+    ".->a": 1
+   }
+  },
+  "ml_all_conf": {
+   "counts": {
+    "correct": 4402,
+    "unassigned": 844,
+    "substituted": 13,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 4413,
+    "bag_short": 846,
+    "bag_over": 2,
+    "bag_unassigned": 844,
+    "pages": 11,
+    "glyphs": 5259,
+    "missing": 6,
+    "silent_seq": 13,
+    "silent": 13
+   },
+   "substituted_by_class": {
+    "latin": 13
+   },
+   "substituted_top": {
+    "I->l": 9,
+    "w->W": 2,
+    "l->I": 2
+   }
+  }
+ },
+ "liberation-mono": {
+  "table": {
+   "counts": {
+    "correct": 5145,
+    "unassigned": 114,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5145,
+    "bag_short": 114,
+    "bag_over": 0,
+    "bag_unassigned": 114,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 0,
+    "silent": 0
+   },
+   "substituted_by_class": {},
+   "substituted_top": {}
+  },
+  "ml_q": {
+   "counts": {
+    "correct": 5219,
+    "substituted": 40,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 40,
+    "bag_unassigned": 0,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 40,
+    "silent": 40
+   },
+   "substituted_by_class": {
+    "punct/other": 28,
+    "latin": 12
+   },
+   "substituted_top": {
+    ":->)": 12,
+    "%->x": 11,
+    "f->t": 4,
+    "R->P": 3,
+    "#->A": 3,
+    "w->W": 2,
+    "v->U": 2,
+    "J->d": 1,
+    ";->7": 1,
+    ".->,": 1
+   }
+  },
+  "ml_q_conf": {
+   "counts": {
+    "correct": 5198,
+    "unassigned": 61,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5198,
+    "bag_short": 61,
+    "bag_over": 0,
+    "bag_unassigned": 61,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 0,
+    "silent": 0
+   },
+   "substituted_by_class": {},
+   "substituted_top": {}
+  },
+  "ml_all": {
+   "counts": {
+    "correct": 5219,
+    "substituted": 40,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 40,
+    "bag_unassigned": 0,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 40,
+    "silent": 40
+   },
+   "substituted_by_class": {
+    "punct/other": 28,
+    "latin": 12
+   },
+   "substituted_top": {
+    ":->)": 12,
+    "%->x": 11,
+    "f->t": 4,
+    "R->P": 3,
+    "#->A": 3,
+    "w->W": 2,
+    "v->U": 2,
+    "J->d": 1,
+    ";->7": 1,
+    ".->,": 1
+   }
+  },
+  "ml_all_conf": {
+   "counts": {
+    "correct": 5198,
+    "unassigned": 61,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5198,
+    "bag_short": 61,
+    "bag_over": 0,
+    "bag_unassigned": 61,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 0,
+    "silent": 0
+   },
+   "substituted_by_class": {},
+   "substituted_top": {}
+  }
+ },
+ "liberation-serif": {
+  "table": {
+   "counts": {
+    "correct": 5145,
+    "unassigned": 114,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5145,
+    "bag_short": 114,
+    "bag_over": 0,
+    "bag_unassigned": 114,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 0,
+    "silent": 0
+   },
+   "substituted_by_class": {},
+   "substituted_top": {}
+  },
+  "ml_q": {
+   "counts": {
+    "correct": 5219,
+    "substituted": 40,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 40,
+    "bag_unassigned": 0,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 40,
+    "silent": 40
+   },
+   "substituted_by_class": {
+    "punct/other": 28,
+    "latin": 12
+   },
+   "substituted_top": {
+    ":->I": 12,
+    "%->x": 11,
+    "f->t": 4,
+    "R->n": 3,
+    "#->p": 3,
+    "w->W": 2,
+    "v->Y": 2,
+    "J->I": 1,
+    ";->i": 1,
+    ".->e": 1
+   }
+  },
+  "ml_q_conf": {
+   "counts": {
+    "correct": 5203,
+    "unassigned": 56,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5203,
+    "bag_short": 56,
+    "bag_over": 0,
+    "bag_unassigned": 56,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 0,
+    "silent": 0
+   },
+   "substituted_by_class": {},
+   "substituted_top": {}
+  },
+  "ml_all": {
+   "counts": {
+    "correct": 5219,
+    "substituted": 40,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 40,
+    "bag_unassigned": 0,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 40,
+    "silent": 40
+   },
+   "substituted_by_class": {
+    "punct/other": 28,
+    "latin": 12
+   },
+   "substituted_top": {
+    ":->I": 12,
+    "%->x": 11,
+    "f->t": 4,
+    "R->n": 3,
+    "#->p": 3,
+    "w->W": 2,
+    "v->Y": 2,
+    "J->I": 1,
+    ";->i": 1,
+    ".->e": 1
+   }
+  },
+  "ml_all_conf": {
+   "counts": {
+    "correct": 5203,
+    "unassigned": 56,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5203,
+    "bag_short": 56,
+    "bag_over": 0,
+    "bag_unassigned": 56,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 0,
+    "silent": 0
+   },
+   "substituted_by_class": {},
+   "substituted_top": {}
+  }
+ },
+ "outline-merged": {
+  "table": {
+   "counts": {
+    "correct": 5145,
+    "unassigned": 114,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5145,
+    "bag_short": 114,
+    "bag_over": 0,
+    "bag_unassigned": 114,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 0,
+    "silent": 0
+   },
+   "substituted_by_class": {},
+   "substituted_top": {}
+  },
+  "ml_q": {
+   "counts": {
+    "correct": 5219,
+    "unassigned": 30,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 10,
+    "bag_unassigned": 30,
+    "pages": 11,
+    "glyphs": 5259,
+    "substituted": 10,
+    "silent_seq": 10,
+    "silent": 10
+   },
+   "substituted_by_class": {
+    "latin": 9,
+    "punct/other": 1
+   },
+   "substituted_top": {
+    "f->t": 4,
+    "w->W": 2,
+    "v->M": 2,
+    "J->3": 1,
+    ".->,": 1
+   }
+  },
+  "ml_q_conf": {
+   "counts": {
+    "correct": 5219,
+    "unassigned": 38,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 2,
+    "bag_unassigned": 38,
+    "pages": 11,
+    "glyphs": 5259,
+    "substituted": 2,
+    "silent_seq": 2,
+    "silent": 2
+   },
+   "substituted_by_class": {
+    "latin": 2
+   },
+   "substituted_top": {
+    "w->W": 2
+   }
+  },
+  "ml_all": {
+   "counts": {
+    "correct": 5219,
+    "unassigned": 30,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 10,
+    "bag_unassigned": 30,
+    "pages": 11,
+    "glyphs": 5259,
+    "substituted": 10,
+    "silent_seq": 10,
+    "silent": 10
+   },
+   "substituted_by_class": {
+    "latin": 9,
+    "punct/other": 1
+   },
+   "substituted_top": {
+    "f->t": 4,
+    "w->W": 2,
+    "v->M": 2,
+    "J->3": 1,
+    ".->,": 1
+   }
+  },
+  "ml_all_conf": {
+   "counts": {
+    "correct": 5219,
+    "unassigned": 38,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 2,
+    "bag_unassigned": 38,
+    "pages": 11,
+    "glyphs": 5259,
+    "substituted": 2,
+    "silent_seq": 2,
+    "silent": 2
+   },
+   "substituted_by_class": {
+    "latin": 2
+   },
+   "substituted_top": {
+    "w->W": 2
+   }
+  }
+ },
+ "outline": {
+  "table": {
+   "counts": {
+    "correct": 5145,
+    "unassigned": 114,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5145,
+    "bag_short": 114,
+    "bag_over": 0,
+    "bag_unassigned": 114,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 0,
+    "silent": 0
+   },
+   "substituted_by_class": {},
+   "substituted_top": {}
+  },
+  "ml_q": {
+   "counts": {
+    "correct": 5219,
+    "substituted": 40,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 40,
+    "bag_unassigned": 0,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 40,
+    "silent": 40
+   },
+   "substituted_by_class": {
+    "punct/other": 28,
+    "latin": 12
+   },
+   "substituted_top": {
+    ":->I": 12,
+    "%->x": 11,
+    "f->t": 4,
+    "R->P": 3,
+    "#->d": 3,
+    "w->W": 2,
+    "v->M": 2,
+    "J->3": 1,
+    ";->i": 1,
+    ".->,": 1
+   }
+  },
+  "ml_q_conf": {
+   "counts": {
+    "correct": 5219,
+    "unassigned": 38,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 2,
+    "bag_unassigned": 38,
+    "pages": 11,
+    "glyphs": 5259,
+    "substituted": 2,
+    "silent_seq": 2,
+    "silent": 2
+   },
+   "substituted_by_class": {
+    "latin": 2
+   },
+   "substituted_top": {
+    "w->W": 2
+   }
+  },
+  "ml_all": {
+   "counts": {
+    "correct": 5219,
+    "substituted": 40,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 40,
+    "bag_unassigned": 0,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 40,
+    "silent": 40
+   },
+   "substituted_by_class": {
+    "punct/other": 28,
+    "latin": 12
+   },
+   "substituted_top": {
+    ":->I": 12,
+    "%->x": 11,
+    "f->t": 4,
+    "R->P": 3,
+    "#->d": 3,
+    "w->W": 2,
+    "v->M": 2,
+    "J->3": 1,
+    ";->i": 1,
+    ".->,": 1
+   }
+  },
+  "ml_all_conf": {
+   "counts": {
+    "correct": 5219,
+    "unassigned": 38,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 2,
+    "bag_unassigned": 38,
+    "pages": 11,
+    "glyphs": 5259,
+    "substituted": 2,
+    "silent_seq": 2,
+    "silent": 2
+   },
+   "substituted_by_class": {
+    "latin": 2
+   },
+   "substituted_top": {
+    "w->W": 2
+   }
+  }
+ },
+ "quotes-merged": {
+  "table": {
+   "counts": {
+    "correct": 5420,
+    "unassigned": 114,
+    "moved": 0,
+    "truth_chars": 5534,
+    "bag_truth_chars": 5534,
+    "bag_matched": 5420,
+    "bag_short": 114,
+    "bag_over": 0,
+    "bag_unassigned": 114,
+    "pages": 11,
+    "glyphs": 5534,
+    "silent_seq": 0,
+    "silent": 0
+   },
+   "substituted_by_class": {},
+   "substituted_top": {}
+  },
+  "ml_q": {
+   "counts": {
+    "correct": 5494,
+    "unassigned": 30,
+    "moved": 0,
+    "truth_chars": 5534,
+    "bag_truth_chars": 5534,
+    "bag_matched": 5494,
+    "bag_short": 40,
+    "bag_over": 10,
+    "bag_unassigned": 30,
+    "pages": 11,
+    "glyphs": 5534,
+    "substituted": 10,
+    "silent_seq": 10,
+    "silent": 10
+   },
+   "substituted_by_class": {
+    "latin": 9,
+    "punct/other": 1
+   },
+   "substituted_top": {
+    "f->t": 4,
+    "w->W": 2,
+    "v->M": 2,
+    "J->3": 1,
+    ".->,": 1
+   }
+  },
+  "ml_q_conf": {
+   "counts": {
+    "correct": 5494,
+    "unassigned": 38,
+    "moved": 0,
+    "truth_chars": 5534,
+    "bag_truth_chars": 5534,
+    "bag_matched": 5494,
+    "bag_short": 40,
+    "bag_over": 2,
+    "bag_unassigned": 38,
+    "pages": 11,
+    "glyphs": 5534,
+    "substituted": 2,
+    "silent_seq": 2,
+    "silent": 2
+   },
+   "substituted_by_class": {
+    "latin": 2
+   },
+   "substituted_top": {
+    "w->W": 2
+   }
+  },
+  "ml_all": {
+   "counts": {
+    "correct": 5494,
+    "unassigned": 30,
+    "moved": 0,
+    "truth_chars": 5534,
+    "bag_truth_chars": 5534,
+    "bag_matched": 5494,
+    "bag_short": 40,
+    "bag_over": 10,
+    "bag_unassigned": 30,
+    "pages": 11,
+    "glyphs": 5534,
+    "substituted": 10,
+    "silent_seq": 10,
+    "silent": 10
+   },
+   "substituted_by_class": {
+    "latin": 9,
+    "punct/other": 1
+   },
+   "substituted_top": {
+    "f->t": 4,
+    "w->W": 2,
+    "v->M": 2,
+    "J->3": 1,
+    ".->,": 1
+   }
+  },
+  "ml_all_conf": {
+   "counts": {
+    "correct": 5494,
+    "unassigned": 38,
+    "moved": 0,
+    "truth_chars": 5534,
+    "bag_truth_chars": 5534,
+    "bag_matched": 5494,
+    "bag_short": 40,
+    "bag_over": 2,
+    "bag_unassigned": 38,
+    "pages": 11,
+    "glyphs": 5534,
+    "substituted": 2,
+    "silent_seq": 2,
+    "silent": 2
+   },
+   "substituted_by_class": {
+    "latin": 2
+   },
+   "substituted_top": {
+    "w->W": 2
+   }
+  }
+ },
+ "quotes": {
+  "table": {
+   "counts": {
+    "correct": 5420,
+    "unassigned": 114,
+    "moved": 0,
+    "truth_chars": 5534,
+    "bag_truth_chars": 5534,
+    "bag_matched": 5420,
+    "bag_short": 114,
+    "bag_over": 0,
+    "bag_unassigned": 114,
+    "pages": 11,
+    "glyphs": 5534,
+    "silent_seq": 0,
+    "silent": 0
+   },
+   "substituted_by_class": {},
+   "substituted_top": {}
+  },
+  "ml_q": {
+   "counts": {
+    "correct": 5494,
+    "substituted": 40,
+    "moved": 0,
+    "truth_chars": 5534,
+    "bag_truth_chars": 5534,
+    "bag_matched": 5494,
+    "bag_short": 40,
+    "bag_over": 40,
+    "bag_unassigned": 0,
+    "pages": 11,
+    "glyphs": 5534,
+    "silent_seq": 40,
+    "silent": 40
+   },
+   "substituted_by_class": {
+    "punct/other": 28,
+    "latin": 12
+   },
+   "substituted_top": {
+    ":->I": 12,
+    "%->x": 11,
+    "f->t": 4,
+    "R->P": 3,
+    "#->4": 3,
+    "w->W": 2,
+    "v->M": 2,
+    "J->3": 1,
+    ";->i": 1,
+    ".->,": 1
+   }
+  },
+  "ml_q_conf": {
+   "counts": {
+    "correct": 5494,
+    "unassigned": 38,
+    "moved": 0,
+    "truth_chars": 5534,
+    "bag_truth_chars": 5534,
+    "bag_matched": 5494,
+    "bag_short": 40,
+    "bag_over": 2,
+    "bag_unassigned": 38,
+    "pages": 11,
+    "glyphs": 5534,
+    "substituted": 2,
+    "silent_seq": 2,
+    "silent": 2
+   },
+   "substituted_by_class": {
+    "latin": 2
+   },
+   "substituted_top": {
+    "w->W": 2
+   }
+  },
+  "ml_all": {
+   "counts": {
+    "correct": 5494,
+    "substituted": 40,
+    "moved": 0,
+    "truth_chars": 5534,
+    "bag_truth_chars": 5534,
+    "bag_matched": 5494,
+    "bag_short": 40,
+    "bag_over": 40,
+    "bag_unassigned": 0,
+    "pages": 11,
+    "glyphs": 5534,
+    "silent_seq": 40,
+    "silent": 40
+   },
+   "substituted_by_class": {
+    "punct/other": 28,
+    "latin": 12
+   },
+   "substituted_top": {
+    ":->I": 12,
+    "%->x": 11,
+    "f->t": 4,
+    "R->P": 3,
+    "#->4": 3,
+    "w->W": 2,
+    "v->M": 2,
+    "J->3": 1,
+    ";->i": 1,
+    ".->,": 1
+   }
+  },
+  "ml_all_conf": {
+   "counts": {
+    "correct": 5494,
+    "unassigned": 38,
+    "moved": 0,
+    "truth_chars": 5534,
+    "bag_truth_chars": 5534,
+    "bag_matched": 5494,
+    "bag_short": 40,
+    "bag_over": 2,
+    "bag_unassigned": 38,
+    "pages": 11,
+    "glyphs": 5534,
+    "substituted": 2,
+    "silent_seq": 2,
+    "silent": 2
+   },
+   "substituted_by_class": {
+    "latin": 2
+   },
+   "substituted_top": {
+    "w->W": 2
+   }
+  }
+ },
+ "rules-merged": {
+  "table": {
+   "counts": {
+    "correct": 5145,
+    "unassigned": 114,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5145,
+    "bag_short": 114,
+    "bag_over": 0,
+    "bag_unassigned": 114,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 0,
+    "silent": 0
+   },
+   "substituted_by_class": {},
+   "substituted_top": {}
+  },
+  "ml_q": {
+   "counts": {
+    "correct": 5219,
+    "unassigned": 30,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 10,
+    "bag_unassigned": 30,
+    "pages": 11,
+    "glyphs": 5259,
+    "substituted": 10,
+    "silent_seq": 10,
+    "silent": 10
+   },
+   "substituted_by_class": {
+    "latin": 9,
+    "punct/other": 1
+   },
+   "substituted_top": {
+    "f->t": 4,
+    "w->W": 2,
+    "v->M": 2,
+    "J->3": 1,
+    ".->,": 1
+   }
+  },
+  "ml_q_conf": {
+   "counts": {
+    "correct": 5219,
+    "unassigned": 38,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 2,
+    "bag_unassigned": 38,
+    "pages": 11,
+    "glyphs": 5259,
+    "substituted": 2,
+    "silent_seq": 2,
+    "silent": 2
+   },
+   "substituted_by_class": {
+    "latin": 2
+   },
+   "substituted_top": {
+    "w->W": 2
+   }
+  },
+  "ml_all": {
+   "counts": {
+    "correct": 5219,
+    "unassigned": 30,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 10,
+    "bag_unassigned": 30,
+    "pages": 11,
+    "glyphs": 5259,
+    "substituted": 10,
+    "silent_seq": 10,
+    "silent": 10
+   },
+   "substituted_by_class": {
+    "latin": 9,
+    "punct/other": 1
+   },
+   "substituted_top": {
+    "f->t": 4,
+    "w->W": 2,
+    "v->M": 2,
+    "J->3": 1,
+    ".->,": 1
+   }
+  },
+  "ml_all_conf": {
+   "counts": {
+    "correct": 5219,
+    "unassigned": 38,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 2,
+    "bag_unassigned": 38,
+    "pages": 11,
+    "glyphs": 5259,
+    "substituted": 2,
+    "silent_seq": 2,
+    "silent": 2
+   },
+   "substituted_by_class": {
+    "latin": 2
+   },
+   "substituted_top": {
+    "w->W": 2
+   }
+  }
+ },
+ "rules-separate": {
+  "table": {
+   "counts": {
+    "correct": 5145,
+    "unassigned": 114,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5145,
+    "bag_short": 114,
+    "bag_over": 0,
+    "bag_unassigned": 114,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 0,
+    "silent": 0
+   },
+   "substituted_by_class": {},
+   "substituted_top": {}
+  },
+  "ml_q": {
+   "counts": {
+    "correct": 5219,
+    "substituted": 40,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 40,
+    "bag_unassigned": 0,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 40,
+    "silent": 40
+   },
+   "substituted_by_class": {
+    "punct/other": 28,
+    "latin": 12
+   },
+   "substituted_top": {
+    ":->I": 12,
+    "%->x": 11,
+    "f->t": 4,
+    "R->P": 3,
+    "#->d": 3,
+    "w->W": 2,
+    "v->M": 2,
+    "J->3": 1,
+    ";->i": 1,
+    ".->,": 1
+   }
+  },
+  "ml_q_conf": {
+   "counts": {
+    "correct": 5219,
+    "unassigned": 38,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 2,
+    "bag_unassigned": 38,
+    "pages": 11,
+    "glyphs": 5259,
+    "substituted": 2,
+    "silent_seq": 2,
+    "silent": 2
+   },
+   "substituted_by_class": {
+    "latin": 2
+   },
+   "substituted_top": {
+    "w->W": 2
+   }
+  },
+  "ml_all": {
+   "counts": {
+    "correct": 5219,
+    "substituted": 40,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 40,
+    "bag_unassigned": 0,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 40,
+    "silent": 40
+   },
+   "substituted_by_class": {
+    "punct/other": 28,
+    "latin": 12
+   },
+   "substituted_top": {
+    ":->I": 12,
+    "%->x": 11,
+    "f->t": 4,
+    "R->P": 3,
+    "#->d": 3,
+    "w->W": 2,
+    "v->M": 2,
+    "J->3": 1,
+    ";->i": 1,
+    ".->,": 1
+   }
+  },
+  "ml_all_conf": {
+   "counts": {
+    "correct": 5219,
+    "unassigned": 38,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 2,
+    "bag_unassigned": 38,
+    "pages": 11,
+    "glyphs": 5259,
+    "substituted": 2,
+    "silent_seq": 2,
+    "silent": 2
+   },
+   "substituted_by_class": {
+    "latin": 2
+   },
+   "substituted_top": {
+    "w->W": 2
+   }
+  }
+ },
+ "tight-merged": {
+  "table": {
+   "counts": {
+    "correct": 5145,
+    "unassigned": 114,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5145,
+    "bag_short": 114,
+    "bag_over": 0,
+    "bag_unassigned": 114,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 0,
+    "silent": 0
+   },
+   "substituted_by_class": {},
+   "substituted_top": {}
+  },
+  "ml_q": {
+   "counts": {
+    "correct": 5219,
+    "unassigned": 30,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 10,
+    "bag_unassigned": 30,
+    "pages": 11,
+    "glyphs": 5259,
+    "substituted": 10,
+    "silent_seq": 10,
+    "silent": 10
+   },
+   "substituted_by_class": {
+    "latin": 9,
+    "punct/other": 1
+   },
+   "substituted_top": {
+    "f->t": 4,
+    "w->W": 2,
+    "v->M": 2,
+    "J->3": 1,
+    ".->,": 1
+   }
+  },
+  "ml_q_conf": {
+   "counts": {
+    "correct": 5219,
+    "unassigned": 38,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 2,
+    "bag_unassigned": 38,
+    "pages": 11,
+    "glyphs": 5259,
+    "substituted": 2,
+    "silent_seq": 2,
+    "silent": 2
+   },
+   "substituted_by_class": {
+    "latin": 2
+   },
+   "substituted_top": {
+    "w->W": 2
+   }
+  },
+  "ml_all": {
+   "counts": {
+    "correct": 5219,
+    "unassigned": 30,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 10,
+    "bag_unassigned": 30,
+    "pages": 11,
+    "glyphs": 5259,
+    "substituted": 10,
+    "silent_seq": 10,
+    "silent": 10
+   },
+   "substituted_by_class": {
+    "latin": 9,
+    "punct/other": 1
+   },
+   "substituted_top": {
+    "f->t": 4,
+    "w->W": 2,
+    "v->M": 2,
+    "J->3": 1,
+    ".->,": 1
+   }
+  },
+  "ml_all_conf": {
+   "counts": {
+    "correct": 5219,
+    "unassigned": 38,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 2,
+    "bag_unassigned": 38,
+    "pages": 11,
+    "glyphs": 5259,
+    "substituted": 2,
+    "silent_seq": 2,
+    "silent": 2
+   },
+   "substituted_by_class": {
+    "latin": 2
+   },
+   "substituted_top": {
+    "w->W": 2
+   }
+  }
+ },
+ "tight": {
+  "table": {
+   "counts": {
+    "correct": 5145,
+    "unassigned": 114,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5145,
+    "bag_short": 114,
+    "bag_over": 0,
+    "bag_unassigned": 114,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 0,
+    "silent": 0
+   },
+   "substituted_by_class": {},
+   "substituted_top": {}
+  },
+  "ml_q": {
+   "counts": {
+    "correct": 5219,
+    "substituted": 40,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 40,
+    "bag_unassigned": 0,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 40,
+    "silent": 40
+   },
+   "substituted_by_class": {
+    "punct/other": 28,
+    "latin": 12
+   },
+   "substituted_top": {
+    ":->I": 12,
+    "%->x": 11,
+    "f->t": 4,
+    "R->P": 3,
+    "#->d": 3,
+    "w->W": 2,
+    "v->M": 2,
+    "J->3": 1,
+    ";->i": 1,
+    ".->,": 1
+   }
+  },
+  "ml_q_conf": {
+   "counts": {
+    "correct": 5219,
+    "unassigned": 38,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 2,
+    "bag_unassigned": 38,
+    "pages": 11,
+    "glyphs": 5259,
+    "substituted": 2,
+    "silent_seq": 2,
+    "silent": 2
+   },
+   "substituted_by_class": {
+    "latin": 2
+   },
+   "substituted_top": {
+    "w->W": 2
+   }
+  },
+  "ml_all": {
+   "counts": {
+    "correct": 5219,
+    "substituted": 40,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 40,
+    "bag_unassigned": 0,
+    "pages": 11,
+    "glyphs": 5259,
+    "silent_seq": 40,
+    "silent": 40
+   },
+   "substituted_by_class": {
+    "punct/other": 28,
+    "latin": 12
+   },
+   "substituted_top": {
+    ":->I": 12,
+    "%->x": 11,
+    "f->t": 4,
+    "R->P": 3,
+    "#->d": 3,
+    "w->W": 2,
+    "v->M": 2,
+    "J->3": 1,
+    ";->i": 1,
+    ".->,": 1
+   }
+  },
+  "ml_all_conf": {
+   "counts": {
+    "correct": 5219,
+    "unassigned": 38,
+    "moved": 0,
+    "truth_chars": 5259,
+    "bag_truth_chars": 5259,
+    "bag_matched": 5219,
+    "bag_short": 40,
+    "bag_over": 2,
+    "bag_unassigned": 38,
+    "pages": 11,
+    "glyphs": 5259,
+    "substituted": 2,
+    "silent_seq": 2,
+    "silent": 2
+   },
+   "substituted_by_class": {
+    "latin": 2
+   },
+   "substituted_top": {
+    "w->W": 2
+   }
+  }
+ }
+}

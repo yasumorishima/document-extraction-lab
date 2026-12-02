@@ -1,0 +1,397 @@
+{
+ "setting": {
+  "D": 0.3,
+  "rho": 0.5
+ },
+ "public held-out 2026-06..11 p1-5": {
+  "table": {
+   "counts": {
+    "correct": 68683,
+    "unassigned": 13757,
+    "missing": 13007,
+    "extra": 2687,
+    "moved": 2687,
+    "truth_chars": 84174,
+    "bag_truth_chars": 84174,
+    "bag_matched": 71383,
+    "bag_short": 12791,
+    "bag_over": 0,
+    "bag_unassigned": 13757,
+    "pages": 30,
+    "glyphs": 85140,
+    "substituted": 13,
+    "silent_seq": 2700,
+    "silent": 0
+   },
+   "substituted_by_class": {
+    "digit": 12,
+    "punct/other": 1
+   },
+   "substituted_top": {
+    "5->P": 3,
+    "4->-": 1,
+    "-->,": 1,
+    "1->6": 1,
+    "6->1": 1,
+    "2->7": 1,
+    "7->2": 1,
+    "3->8": 1,
+    "8->3": 1,
+    "4->9": 1,
+    "9->4": 1
+   }
+  },
+  "ml_q": {
+   "counts": {
+    "correct": 80984,
+    "missing": 3038,
+    "extra": 4004,
+    "substituted": 152,
+    "moved": 1840,
+    "truth_chars": 84174,
+    "bag_truth_chars": 84174,
+    "bag_matched": 82871,
+    "bag_short": 1303,
+    "bag_over": 2269,
+    "bag_unassigned": 0,
+    "pages": 30,
+    "glyphs": 85140,
+    "silent_seq": 4156,
+    "silent": 2269
+   },
+   "substituted_by_class": {
+    "kanji": 73,
+    "digit": 47,
+    "punct/other": 24,
+    "kana": 3,
+    "latin": 5
+   },
+   "substituted_top": {
+    "6->5": 19,
+    "準->単": 14,
+    "予->千": 10,
+    "1->l": 10,
+    "調->国": 9,
+    "等->算": 9,
+    "5->8": 7,
+    "◇->o": 6,
+    "◇->◆": 6,
+    "査->表": 5,
+    "降->算": 5,
+    "集->東": 5,
+    "3->8": 5,
+    "集->歳": 4,
+    "占->自": 4,
+    ".->8": 3,
+    "5->P": 3,
+    "9->8": 3,
+    "i->l": 3,
+    "\"->o": 2
+   }
+  },
+  "ml_q_conf": {
+   "counts": {
+    "correct": 75691,
+    "missing": 3427,
+    "unassigned": 7729,
+    "extra": 1711,
+    "moved": 1663,
+    "truth_chars": 84174,
+    "bag_truth_chars": 84174,
+    "bag_matched": 77364,
+    "bag_short": 6810,
+    "bag_over": 47,
+    "bag_unassigned": 7729,
+    "pages": 30,
+    "glyphs": 85140,
+    "substituted": 9,
+    "silent_seq": 1720,
+    "silent": 47
+   },
+   "substituted_by_class": {
+    "digit": 3,
+    "latin": 6
+   },
+   "substituted_top": {
+    "5->P": 3,
+    "c->(": 3,
+    "a->i": 3
+   }
+  },
+  "ml_all": {
+   "counts": {
+    "correct": 80828,
+    "missing": 2958,
+    "extra": 3924,
+    "substituted": 388,
+    "moved": 1639,
+    "truth_chars": 84174,
+    "bag_truth_chars": 84174,
+    "bag_matched": 82575,
+    "bag_short": 1599,
+    "bag_over": 2565,
+    "bag_unassigned": 0,
+    "pages": 30,
+    "glyphs": 85140,
+    "silent_seq": 4312,
+    "silent": 2565
+   },
+   "substituted_by_class": {
+    "digit": 236,
+    "kanji": 73,
+    "punct/other": 46,
+    "latin": 30,
+    "kana": 3
+   },
+   "substituted_top": {
+    "1->l": 111,
+    "6->5": 66,
+    "9->8": 23,
+    "i->l": 18,
+    ".->y": 15,
+    "準->単": 14,
+    "予->千": 10,
+    "調->国": 9,
+    "等->算": 9,
+    "4->8": 8,
+    "3->P": 8,
+    "◇->o": 6,
+    "◇->◆": 6,
+    "m->日": 6,
+    "査->表": 5,
+    "-->=": 5,
+    "降->算": 5,
+    "集->東": 5,
+    "4->P": 5,
+    "r->L": 5
+   }
+  },
+  "ml_all_conf": {
+   "counts": {
+    "correct": 72286,
+    "unassigned": 11326,
+    "missing": 4201,
+    "extra": 1495,
+    "substituted": 33,
+    "moved": 1447,
+    "truth_chars": 84174,
+    "bag_truth_chars": 84174,
+    "bag_matched": 73767,
+    "bag_short": 10407,
+    "bag_over": 47,
+    "bag_unassigned": 11326,
+    "pages": 30,
+    "glyphs": 85140,
+    "silent_seq": 1528,
+    "silent": 47
+   },
+   "substituted_by_class": {
+    "punct/other": 2,
+    "digit": 25,
+    "latin": 6
+   },
+   "substituted_top": {
+    "3->P": 8,
+    "3->2": 6,
+    "4->P": 4,
+    "5->P": 3,
+    "c->(": 3,
+    "a->i": 3,
+    "-->【": 2,
+    "6->P": 2,
+    "7->P": 1,
+    "8->P": 1
+   }
+  }
+ },
+ "public 2026-11 p1-5": {
+  "table": {
+   "counts": {
+    "correct": 2144,
+    "unassigned": 11312,
+    "missing": 10480,
+    "extra": 1243,
+    "moved": 1243,
+    "truth_chars": 14676,
+    "bag_truth_chars": 14676,
+    "bag_matched": 3397,
+    "bag_short": 11279,
+    "bag_over": 0,
+    "bag_unassigned": 11312,
+    "pages": 5,
+    "glyphs": 14709,
+    "substituted": 10,
+    "silent_seq": 1253,
+    "silent": 0
+   },
+   "substituted_by_class": {
+    "digit": 9,
+    "punct/other": 1
+   },
+   "substituted_top": {
+    "4->-": 1,
+    "-->,": 1,
+    "1->6": 1,
+    "6->1": 1,
+    "2->7": 1,
+    "7->2": 1,
+    "3->8": 1,
+    "8->3": 1,
+    "4->9": 1,
+    "9->4": 1
+   }
+  },
+  "ml_q": {
+   "counts": {
+    "correct": 14077,
+    "missing": 543,
+    "extra": 576,
+    "substituted": 56,
+    "moved": 329,
+    "truth_chars": 14676,
+    "bag_truth_chars": 14676,
+    "bag_matched": 14422,
+    "bag_short": 254,
+    "bag_over": 287,
+    "bag_unassigned": 0,
+    "pages": 5,
+    "glyphs": 14709,
+    "silent_seq": 632,
+    "silent": 287
+   },
+   "substituted_by_class": {
+    "digit": 20,
+    "kanji": 18,
+    "punct/other": 11,
+    "kana": 2,
+    "latin": 5
+   },
+   "substituted_top": {
+    "1->l": 10,
+    "6->5": 7,
+    "占->自": 4,
+    "調->国": 4,
+    "準->単": 4,
+    "9->8": 3,
+    "i->l": 3,
+    "\"->o": 2,
+    "※->未": 1,
+    "行->n": 1,
+    "ま->未": 1,
+    "較->表": 1,
+    ".->・": 1,
+    "備->値": 1,
+    "づ->移": 1,
+    "改->及": 1,
+    "『->r": 1,
+    "冊->滞": 1,
+    "』->」": 1,
+    "-->・": 1
+   }
+  },
+  "ml_q_conf": {
+   "counts": {
+    "correct": 9002,
+    "unassigned": 5474,
+    "missing": 900,
+    "extra": 227,
+    "moved": 219,
+    "truth_chars": 14676,
+    "bag_truth_chars": 14676,
+    "bag_matched": 9228,
+    "bag_short": 5448,
+    "bag_over": 7,
+    "bag_unassigned": 5474,
+    "pages": 5,
+    "glyphs": 14709,
+    "substituted": 6,
+    "silent_seq": 233,
+    "silent": 7
+   },
+   "substituted_by_class": {
+    "latin": 6
+   },
+   "substituted_top": {
+    "c->(": 3,
+    "a->i": 3
+   }
+  },
+  "ml_all": {
+   "counts": {
+    "correct": 14076,
+    "missing": 543,
+    "extra": 576,
+    "substituted": 57,
+    "moved": 329,
+    "truth_chars": 14676,
+    "bag_truth_chars": 14676,
+    "bag_matched": 14421,
+    "bag_short": 255,
+    "bag_over": 288,
+    "bag_unassigned": 0,
+    "pages": 5,
+    "glyphs": 14709,
+    "silent_seq": 633,
+    "silent": 288
+   },
+   "substituted_by_class": {
+    "digit": 20,
+    "kanji": 18,
+    "punct/other": 12,
+    "kana": 2,
+    "latin": 5
+   },
+   "substituted_top": {
+    "1->l": 10,
+    "6->5": 7,
+    "占->自": 4,
+    "調->国": 4,
+    "準->単": 4,
+    "9->8": 3,
+    "i->l": 3,
+    "\"->o": 2,
+    "※->未": 1,
+    "行->n": 1,
+    "ま->未": 1,
+    "較->表": 1,
+    "-->~": 1,
+    ".->・": 1,
+    "備->値": 1,
+    "づ->移": 1,
+    "改->及": 1,
+    "『->r": 1,
+    "冊->滞": 1,
+    "』->」": 1
+   }
+  },
+  "ml_all_conf": {
+   "counts": {
+    "correct": 7631,
+    "unassigned": 6837,
+    "missing": 940,
+    "extra": 234,
+    "moved": 226,
+    "truth_chars": 14676,
+    "bag_truth_chars": 14676,
+    "bag_matched": 7865,
+    "bag_short": 6811,
+    "bag_over": 7,
+    "bag_unassigned": 6837,
+    "pages": 5,
+    "glyphs": 14709,
+    "substituted": 7,
+    "silent_seq": 241,
+    "silent": 7
+   },
+   "substituted_by_class": {
+    "latin": 6,
+    "digit": 1
+   },
+   "substituted_top": {
+    "c->(": 3,
+    "a->i": 3,
+    "3->2": 1
+   }
+  }
+ }
+}
