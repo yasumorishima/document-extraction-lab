@@ -80,6 +80,6 @@ if __name__ == "__main__":
                "train_vectors": len(KNN.y), "train_chars": len(set(KNN.y)), "train_seconds": round(time.time() - t0, 1),
                "size_tol_px": glyphs.SIZE_TOL, "ml": {k: getattr(ml_knn, k) for k in ("GRID", "ASPECT", "AUG", "CAP", "FLIP")}},
               open(OUT / "_setup.json", "w"), ensure_ascii=False, indent=1)
-    jobs = [(p, n, vertical) for p, n in jobs]
+    jobs = [(p, n, vertical) for p, n in jobs if not (OUT / f"{n}.json").exists()]   # a rerun skips finished pages
     with Pool(4) as pool:                     # fork: workers share TABLE, TH, KNN, OUT
         for n in pool.imap_unordered(read_one, jobs): print(n, flush=True)
