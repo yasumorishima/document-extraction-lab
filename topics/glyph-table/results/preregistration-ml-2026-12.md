@@ -46,3 +46,10 @@ reading every glyph with ML instead of the table add silent errors (as said to t
 - Reported, no threshold: `ml_q` (how often the ML's first answer for a "?" is right, i.e. its use as a suggestion
   for the person), `ml_all_conf`, substitutions by character class (digit, Latin, kana, kanji, other), per set.
 - No API is used.
+
+## Addendum: setting chosen on dev (committed before the held-out run)
+`method/check_ml.py grid` → `results/method/ml/dev-grid.json`. Table alone on dev: 0 silent errors
+(public 2,237 "?", `jitter0.05` 601, `ja` 314). **No setting reached zero added silent errors on dev**:
+the fewest is D = 0.3, rho = 0.5 with +49 (public +40 for 138 "?" filled, `jitter0.05` +9 for 386,
+`ja` 0 for 30). By the rule above this setting is frozen for the held-out run: **D = 0.3, rho = 0.5**.
+Before the run, the public "?" records were checked byte-identical to the stored table output (55/55 pages).

@@ -81,7 +81,7 @@ if __name__ == "__main__":
                     a = c["silent"] - base[s["name"]]["silent"]; f = base[s["name"]]["bag_unassigned"] - c["bag_unassigned"]
                     added += a; filled += f; per[s["name"]] = {"added_silent": a, "filled": f, "unassigned_left": c["bag_unassigned"]}
                 rows.append({"D": D if D != math.inf else "inf", "rho": rho, "added_silent": added, "filled": filled, "per_set": per})
-                print(rows[-1]["D"], rho, added, filled, flush=True)
+                print(rows[-1]["D"], rho, added, filled, file=sys.stderr, flush=True)
         zero = [r for r in rows if r["added_silent"] <= 0]
         key = lambda r: (-r["filled"], r["rho"], float(r["D"]))
         pick = min(zero, key=key) if zero else min(rows, key=lambda r: (r["added_silent"], -r["filled"], r["rho"], float(r["D"])))
