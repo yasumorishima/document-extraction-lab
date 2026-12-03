@@ -1,0 +1,342 @@
+[
+ {
+  "id": "q01",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ },
+ {
+  "id": "q02",
+  "kind": "type",
+  "typed": "7"
+ },
+ {
+  "id": "q03",
+  "kind": "suggest",
+  "verdict": "wrong",
+  "fix": "8"
+ },
+ {
+  "id": "q04",
+  "kind": "type",
+  "typed": "2"
+ },
+ {
+  "id": "q05",
+  "kind": "type",
+  "typed": "o"
+ },
+ {
+  "id": "q06",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ },
+ {
+  "id": "q07",
+  "kind": "type",
+  "typed": "8"
+ },
+ {
+  "id": "q08",
+  "kind": "type",
+  "typed": "社"
+ },
+ {
+  "id": "q09",
+  "kind": "suggest",
+  "verdict": "wrong",
+  "fix": "6"
+ },
+ {
+  "id": "q10",
+  "kind": "type",
+  "typed": "6"
+ },
+ {
+  "id": "q11",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ },
+ {
+  "id": "q12",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ },
+ {
+  "id": "q13",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ },
+ {
+  "id": "q14",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ },
+ {
+  "id": "q15",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ },
+ {
+  "id": "q16",
+  "kind": "type",
+  "typed": "e"
+ },
+ {
+  "id": "q17",
+  "kind": "suggest",
+  "verdict": "wrong",
+  "fix": "9"
+ },
+ {
+  "id": "q18",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ },
+ {
+  "id": "q19",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ },
+ {
+  "id": "q20",
+  "kind": "type",
+  "typed": "NON"
+ },
+ {
+  "id": "q21",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ },
+ {
+  "id": "q22",
+  "kind": "suggest",
+  "verdict": "wrong",
+  "fix": "準"
+ },
+ {
+  "id": "q23",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ },
+ {
+  "id": "q24",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ },
+ {
+  "id": "q25",
+  "kind": "type",
+  "typed": "y"
+ },
+ {
+  "id": "q26",
+  "kind": "suggest",
+  "verdict": "wrong",
+  "fix": "集"
+ },
+ {
+  "id": "q27",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ },
+ {
+  "id": "q28",
+  "kind": "type",
+  "typed": "3"
+ },
+ {
+  "id": "q29",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ },
+ {
+  "id": "q30",
+  "kind": "type",
+  "typed": "0"
+ },
+ {
+  "id": "q31",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ },
+ {
+  "id": "q32",
+  "kind": "type",
+  "typed": "0"
+ },
+ {
+  "id": "q33",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ },
+ {
+  "id": "q34",
+  "kind": "type",
+  "typed": "1"
+ },
+ {
+  "id": "q35",
+  "kind": "type",
+  "typed": "4"
+ },
+ {
+  "id": "q36",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ },
+ {
+  "id": "q37",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ },
+ {
+  "id": "q38",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ },
+ {
+  "id": "q39",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ },
+ {
+  "id": "q40",
+  "kind": "type",
+  "typed": "t"
+ },
+ {
+  "id": "q41",
+  "kind": "type",
+  "typed": "◇"
+ },
+ {
+  "id": "q42",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ },
+ {
+  "id": "q43",
+  "kind": "suggest",
+  "verdict": "wrong",
+  "fix": "m"
+ },
+ {
+  "id": "q44",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ },
+ {
+  "id": "q45",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ },
+ {
+  "id": "q46",
+  "kind": "type",
+  "typed": "2"
+ },
+ {
+  "id": "q47",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ },
+ {
+  "id": "q48",
+  "kind": "type",
+  "typed": "国"
+ },
+ {
+  "id": "q49",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ },
+ {
+  "id": "q50",
+  "kind": "suggest",
+  "verdict": "wrong",
+  "fix": "8"
+ },
+ {
+  "id": "q51",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ },
+ {
+  "id": "q52",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ },
+ {
+  "id": "q53",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ },
+ {
+  "id": "q54",
+  "kind": "type",
+  "typed": "a"
+ },
+ {
+  "id": "q55",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ },
+ {
+  "id": "q56",
+  "kind": "type",
+  "typed": "7"
+ },
+ {
+  "id": "q57",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ },
+ {
+  "id": "q58",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ },
+ {
+  "id": "q59",
+  "kind": "suggest",
+  "verdict": "wrong",
+  "fix": "3"
+ },
+ {
+  "id": "q60",
+  "kind": "suggest",
+  "verdict": "ok",
+  "fix": null
+ }
+]
