@@ -1,10 +1,90 @@
-# glyph-table：文字が取れない PDF を、字形の対応表で読む
+# glyph-table：文字が取れない PDF を、字形の帳簿で読む
 
 *Reading PDFs whose text cannot be extracted, with a one-time, human-checked glyph→character table.*
 
-**プログラムを書かない人向けの説明：[explainer-ja.md](explainer-ja.md)**
+![しくみ：同じ形をまとめ、帳簿を引いて読み、迷ったら「?」、機械学習の候補は前後を見て確かめる](images/readme/how-it-works.gif)
 
-## 考え方
+**ひとことで言うと**
+- 見た目は文字なのに、コピーしても文字が出てこない PDF があります。
+- 同じ字はいつも同じ形で描かれるので、**「形 → 字」の帳簿**を最初の1か月分だけ作れば（AI が下書きし、人が確認）、あとは帳簿を引くだけで読めます。
+- 帳簿にない形は**推測せずに「?」**で残します。だから「黙って別の字になる」間違いが、測ったかぎり 0 字でした。
+
+📖 **プログラムを書かない人向けの説明：[explainer-ja.md](explainer-ja.md)**　／　ブログ：[Zenn](https://zenn.dev/shogaku/articles/glyph-table-pdf-ocr)・[Qiita](https://qiita.com/ussu_ussu_ussu/items/ad5c68cb730a2e655f85)・[DEV.to（英語）](https://dev.to/yasumorishima/reading-pdfs-with-no-extractable-text-from-a-glyph-table-ai-drafts-it-once-then-every-run-is-free-33ek)
+
+---
+
+## どんな困りごと？
+
+![見た目は同じでも、中身が違う](images/blog/fig-problem.png)
+
+画面では読めるのに、中身は「線で囲んだ形」の集まりで、文字の情報がありません。
+コピーしても何も取れないか、記号の羅列になります。
+
+## しくみ
+
+![最初の1か月だけ帳簿を作り、2か月目からは見比べるだけ](images/blog/fig-flow.png)
+
+- 帳簿は最初の1回だけ。4 種類の AI に下書きさせ、**答えが割れた所だけ**人が見ます。
+- 2か月目からは見比べるだけなので、**無料・オフライン・毎回同じ結果**です。
+
+## 結果
+
+### 自作の明細 11 か月分：帳簿方式だけ「黙った誤り」0
+
+![自作の明細での比較](images/blog/fig-selfmade.png)
+
+「黙った誤り」＝何の印もなく別の字に読み違えた数です。文字認識ソフト（OCR）や生成 AI は、似た字を黙って取り違えました。
+
+### 実在の公的資料（総務省統計局「人口推計」月報、約 15 万字）でも 0
+
+![公的資料での比較](images/blog/fig-public.png)
+
+上位の生成 AI（Opus・Fable）も 0 でした。違いは、費用（AI は毎回お金がかかる）と、毎回同じ結果が出ることです。
+
+### 似た字は、人にも AI にも紛らわしい
+
+![似た字の例](images/blog/fig-lookalike.png)
+
+帳簿方式は、こうした字を「?」として残し、勝手に決めません。
+
+### 書式が変わった月は「?」が増える（間違えるのではなく、知らせる）
+
+![月ごとの「?」の割合](images/blog/fig-monthly.png)
+
+### 帳簿の下書きは、確認しないと同じ誤りを毎月くり返す
+
+![AIの下書きをそのまま使った場合](images/blog/fig-draft.png)
+
+下書きに 1 か所でも誤りがあると、毎月その字を間違え続けます。4 つの AI の答えが割れた所だけ人が見れば、誤りは 0 になりました。
+ただし、4 つとも同じ答えで間違えた所が 1 か所ありました（その字が後の月に出てこなかったので誤りにならなかっただけです）。
+
+### ほかの道具と比べると
+
+![doclingのOCR読み直しで起きる置き換わり](images/readme/fig-docling.png)
+
+PDF 読み取りの OSS「docling」は、文字情報のない PDF を見つけて OCR で読み直す機能があります。
+見つけるのは正確でしたが、読み直しで似た字が黙って置き換わりました。結果は docling の issue に報告しています。
+
+### 機械学習を足すと？
+
+![機械学習の3回の試し](images/readme/fig-ml.png)
+
+「?」を機械学習で自動で埋めると、似た字の取り違えが黙って入りました。
+**候補として出し、前後の文字を見て確かめる**使い方なら、間違った候補にはほぼ気づけました（確認役は AI。人の手間はまだ測っていません）。詳しくは [`results/ml-2026-12.md`](results/ml-2026-12.md)。
+
+## 限界（正直に）
+- 帳簿の誤りは毎回くり返されます。だから最初の確認が大事です。
+- 座標が大きく揺れる PDF（±0.1pt）では誤りが出ました（25 字。帳簿を作る時点で兆候が出ます）。
+- 書式が変わると「?」が増え、人の手が要ります。
+- AI の答えがそろっていても、正しいとは限りません（4 つとも同じ間違いをした所が 1 か所）。
+- 人が確認する手間は、まだ実際には測っていません。
+
+---
+
+<details>
+<summary><b>技術的な詳細（ファイル一覧・これまでの結果の全文）</b></summary>
+
+## 考え方（技術的に）
 文字が「文字」として入っていない PDF がある。
 - 文字が図形（塗りつぶしの輪郭）として描かれている
 - フォントは入っているが、文字コードの情報（ToUnicode など）が抜けていて、コピーすると記号の羅列になる
@@ -40,6 +120,7 @@
 | `notes/pdf-glyph-mapping-fixes.patch` | pdf-glyph-mapping の 1 行修正 2 つ（#10 で提案済み） |
 | `results/docling-2026-11.md`、`results/oss/docling/` | docling（文字情報の無い PDF を OCR で読み直す機能）の評価 3 回分 |
 | `results/scorer-selfcheck-2026-11.md`、`tools/check_scorer.py` | 採点器そのものの確かめ（既知の変更を入れて数え直す）と `--realign` |
+| `tools/readme_figures.py`、`tools/readme_charts.py`、`images/readme/` | この README の図（実データの 1 行から作る GIF と、結果の図） |
 | `results/ml-2026-12.md`、`method/ml_knn*.py`、`method/run_ml*.py`、`method/check_ml*.py` | 「?」を小さな機械学習（最近傍法）で埋める試み 2 回分 |
 
 ## これまでの結果（2026-11-21〜22、Claude Code クラウド x86_64 で実行）
@@ -102,3 +183,5 @@ python samples/make_sample.py samples/generated outline
 python samples/make_sample.py samples/generated font
 ```
 Liberation Sans Regular（Debian/Ubuntu の `fonts-liberation`）が `/usr/share/fonts/truetype/liberation/` にある前提。
+
+</details>
