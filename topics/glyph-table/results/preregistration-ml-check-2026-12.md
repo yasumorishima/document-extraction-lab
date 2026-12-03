@@ -47,3 +47,9 @@ suggestions of set A, so the owner checks a **new set B**: same pool and rules, 
 excluded, and the red box drawn 1px around the glyph instead of 3px (set A's q53 box touched the neighbouring
 letter). C1–C3 as written above, now including C3 (time). Set B's answer key stays out of the repo and out of any
 report until the owner has answered.
+
+## Addendum 3 (2026-12-03, before any set-B answer): set B is checked by AI too
+The owner asked Claude to check set B as well ("あなたがチェックしてください"). The building session has not looked at
+set B's key. Set B is checked by **three independent fresh Claude subagents** (same instructions as set A, marked crops
+and suggestions only, key outside their folders), following the practice of 3 or more runs for AI arms.
+C1 and C2 are judged per run and reported for all three; C3 is not judged. A person's checking time stays unmeasured.
