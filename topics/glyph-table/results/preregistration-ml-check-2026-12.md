@@ -40,3 +40,10 @@ crops and the suggestions (`items.json`), with the answer key moved outside its 
 against C1 and C2 as written. **C3 (time) is not judged**: a model's time per item says nothing about a person's
 effort. The result is reported as "a blind AI checker", not as a person's checking effort; that measurement is
 still open.
+
+## Addendum 2 (2026-12-03, before set B is built): a person checks a fresh set
+After the AI-checker result was reported, the owner said "はい" to the person's check. The report named the wrong
+suggestions of set A, so the owner checks a **new set B**: same pool and rules, seed 20261204, every glyph of set A
+excluded, and the red box drawn 1px around the glyph instead of 3px (set A's q53 box touched the neighbouring
+letter). C1–C3 as written above, now including C3 (time). Set B's answer key stays out of the repo and out of any
+report until the owner has answered.

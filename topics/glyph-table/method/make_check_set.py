@@ -4,7 +4,8 @@ Pre-registration: results/preregistration-ml-check-2026-12.md.
 Reads the public pages again with the table (same setup as run_ml.py) only to get each glyph's position,
 checks that the table's answers match the stored round-2 record glyph for glyph, labels each glyph from
 the truth by position, draws the pre-registered sample and renders one crop per item.
-Usage: python make_check_set.py <jinsui dir> <round-2 records dir> <out dir>
+Usage: python make_check_set.py <jinsui dir> <round-2 records dir> <out dir> [seed] [key.json of an earlier set to exclude]
+(Set B, 2026-12-03: seed 20261204, set A excluded, box margin 1px instead of 3px.)
 Writes <out>/items.json (what the page shows: id, kind, suggestion, image file), <out>/key.json (answer
 key, kept out of the page), <out>/pool.json (counts) and <out>/img/<id>.png.
 """
@@ -47,7 +48,13 @@ if __name__ == "__main__":
             if m != ml_knn2.NON:
                 pool.append({**item, "suggestion": m, "right": tc is not None and nfkc(m) == nfkc(tc)})
             if tc is not None: typed_pool.append(item)
-    rng = random.Random(SEED)
+    seed = int(sys.argv[4]) if len(sys.argv) > 4 else SEED
+    margin = 1 if len(sys.argv) > 5 else 3
+    if len(sys.argv) > 5:
+        seen = {(k["page"], k["glyph"]) for k in json.load(open(sys.argv[5]))}
+        pool = [p for p in pool if (p["page"], p["glyph"]) not in seen]
+        typed_pool = [t for t in typed_pool if (t["page"], t["glyph"]) not in seen]
+    rng = random.Random(seed)
     right = [p for p in pool if p["right"]]; wrong = [p for p in pool if not p["right"]]
     pick = rng.sample(right, 32) + rng.sample(wrong, min(8, len(wrong)))
     used = {(p["page"], p["glyph"]) for p in pick}
@@ -67,12 +74,12 @@ if __name__ == "__main__":
         subprocess.run(["pdftoppm", "-png", "-r", str(DPI), "-f", "1", "-l", "1", "-singlefile",
                         "-x", str(int(cx0 * s)), "-y", str(int(cy0 * s)), "-W", str(int((cx1 - cx0) * s)),
                         "-H", str(int((cy1 - cy0) * s)), str(pdf), str(out / "img" / iid)], check=True)
-        box = [round((x0 - cx0) * s) - 3, round((H - y1 - cy0) * s) - 3, round((x1 - x0) * s) + 6, round((y1 - y0) * s) + 6]
+        box = [round((x0 - cx0) * s) - margin, round((H - y1 - cy0) * s) - margin, round((x1 - x0) * s) + 2 * margin, round((y1 - y0) * s) + 2 * margin]
         shown.append({"id": iid, "kind": it["kind"], "suggestion": it.get("suggestion"), "img": f"img/{iid}.png", "box": box})
         key.append({"id": iid, **it})
     json.dump(shown, open(out / "items.json", "w"), ensure_ascii=False, indent=1)
     json.dump(key, open(out / "key.json", "w"), ensure_ascii=False, indent=1)
-    json.dump({"seed": SEED, "beta": BETA, "pages": len(jobs), "suggestions": len(pool), "right": len(right),
+    json.dump({"seed": seed, "beta": BETA, "pages": len(jobs), "suggestions": len(pool), "right": len(right),
                "wrong": len(wrong), "wrong_not_a_character": sum(p["truth"] is None for p in wrong),
                "typed_pool": len(typed_pool), "read_info": info_all}, open(out / "pool.json", "w"), ensure_ascii=False, indent=1)
     print(len(pool), len(right), len(wrong), len(typed_pool))
