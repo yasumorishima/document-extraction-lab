@@ -7,7 +7,7 @@
 **ひとことで言うと**
 - 見た目は文字なのに、コピーしても文字が出てこない PDF があります。
 - 同じ字はいつも同じ形で描かれるので、**「形 → 字」の帳簿**を最初の1か月分だけ作れば（AI が下書きし、人が確認）、あとは帳簿を引くだけで読めます。
-- 帳簿にない形は**推測せずに「?」**で残します。だから「黙って別の字になる」間違いが、測ったかぎり 0 字でした。
+- 帳簿にない形は推測せずに「**?**」で残します。だから「黙って別の字になる」間違いが、測ったかぎり 0 字でした。
 
 📖 **プログラムを書かない人向けの説明：[explainer-ja.md](explainer-ja.md)**　／　ブログ：[Zenn](https://zenn.dev/shogaku/articles/glyph-table-pdf-ocr)・[Qiita](https://qiita.com/ussu_ussu_ussu/items/ad5c68cb730a2e655f85)・[DEV.to（英語）](https://dev.to/yasumorishima/reading-pdfs-with-no-extractable-text-from-a-glyph-table-ai-drafts-it-once-then-every-run-is-free-33ek)
 
