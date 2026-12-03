@@ -1,0 +1,862 @@
+[
+ {
+  "id": "q01",
+  "page": "202611-p2",
+  "glyph": 1581,
+  "bbox": [
+   203.83,
+   401.08,
+   206.69,
+   405.85
+  ],
+  "truth": "6",
+  "suggestion": "6",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q02",
+  "page": "202611-p3",
+  "glyph": 1628,
+  "bbox": [
+   339.24,
+   411.58,
+   341.93,
+   416.35
+  ],
+  "truth": "7",
+  "kind": "type"
+ },
+ {
+  "id": "q03",
+  "page": "202607-p5",
+  "glyph": 470,
+  "bbox": [
+   466.02,
+   465.46,
+   469.45,
+   469.84
+  ],
+  "truth": "8",
+  "suggestion": "0",
+  "right": false,
+  "kind": "suggest"
+ },
+ {
+  "id": "q04",
+  "page": "202611-p4",
+  "glyph": 1014,
+  "bbox": [
+   452.96,
+   513.78,
+   455.71,
+   518.55
+  ],
+  "truth": "2",
+  "kind": "type"
+ },
+ {
+  "id": "q05",
+  "page": "202611-p1",
+  "glyph": 519,
+  "bbox": [
+   486.0,
+   512.8,
+   489.1,
+   516.2
+  ],
+  "truth": "o",
+  "kind": "type"
+ },
+ {
+  "id": "q06",
+  "page": "202611-p4",
+  "glyph": 716,
+  "bbox": [
+   394.72,
+   559.38,
+   397.41,
+   564.15
+  ],
+  "truth": "3",
+  "suggestion": "3",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q07",
+  "page": "202611-p1",
+  "glyph": 902,
+  "bbox": [
+   345.34,
+   413.01,
+   348.44,
+   418.23
+  ],
+  "truth": "8",
+  "kind": "type"
+ },
+ {
+  "id": "q08",
+  "page": "202611-p5",
+  "glyph": 1133,
+  "bbox": [
+   92.02,
+   135.79,
+   99.49,
+   142.81
+  ],
+  "truth": "社",
+  "kind": "type"
+ },
+ {
+  "id": "q09",
+  "page": "202606-p5",
+  "glyph": 362,
+  "bbox": [
+   322.96,
+   488.84,
+   325.5,
+   493.81
+  ],
+  "truth": "6",
+  "suggestion": "5",
+  "right": false,
+  "kind": "suggest"
+ },
+ {
+  "id": "q10",
+  "page": "202611-p2",
+  "glyph": 2159,
+  "bbox": [
+   339.43,
+   306.58,
+   342.29,
+   311.35
+  ],
+  "truth": "6",
+  "kind": "type"
+ },
+ {
+  "id": "q11",
+  "page": "202611-p2",
+  "glyph": 1589,
+  "bbox": [
+   264.13,
+   401.08,
+   266.99,
+   405.85
+  ],
+  "truth": "6",
+  "suggestion": "6",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q12",
+  "page": "202611-p3",
+  "glyph": 3358,
+  "bbox": [
+   99.6,
+   133.2,
+   102.7,
+   137.7
+  ],
+  "truth": "h",
+  "suggestion": "h",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q13",
+  "page": "202611-p3",
+  "glyph": 2068,
+  "bbox": [
+   380.36,
+   338.08,
+   383.11,
+   342.85
+  ],
+  "truth": "2",
+  "suggestion": "2",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q14",
+  "page": "202611-p2",
+  "glyph": 1128,
+  "bbox": [
+   443.03,
+   490.98,
+   445.89,
+   495.75
+  ],
+  "truth": "6",
+  "suggestion": "6",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q15",
+  "page": "202611-p3",
+  "glyph": 1513,
+  "bbox": [
+   517.44,
+   432.58,
+   520.13,
+   437.35
+  ],
+  "truth": "7",
+  "suggestion": "7",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q16",
+  "page": "202611-p4",
+  "glyph": 356,
+  "bbox": [
+   195.8,
+   628.5,
+   198.3,
+   631.6
+  ],
+  "truth": "e",
+  "kind": "type"
+ },
+ {
+  "id": "q17",
+  "page": "202611-p1",
+  "glyph": 112,
+  "bbox": [
+   178.89,
+   679.99,
+   182.64,
+   687.39
+  ],
+  "truth": "9",
+  "suggestion": "0",
+  "right": false,
+  "kind": "suggest"
+ },
+ {
+  "id": "q18",
+  "page": "202607-p2",
+  "glyph": 3176,
+  "bbox": [
+   75.77,
+   37.86,
+   82.47,
+   44.51
+  ],
+  "truth": "準",
+  "suggestion": "準",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q19",
+  "page": "202611-p2",
+  "glyph": 943,
+  "bbox": [
+   320.16,
+   513.78,
+   322.91,
+   518.55
+  ],
+  "truth": "2",
+  "suggestion": "2",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q20",
+  "page": "202608-p5",
+  "glyph": 586,
+  "bbox": [
+   195.6,
+   359.36,
+   387.24,
+   392.36
+  ],
+  "truth": "る",
+  "kind": "type"
+ },
+ {
+  "id": "q21",
+  "page": "202611-p3",
+  "glyph": 3906,
+  "bbox": [
+   423.3,
+   56.8,
+   425.1,
+   60.8
+  ],
+  "truth": "t",
+  "suggestion": "t",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q22",
+  "page": "202611-p1",
+  "glyph": 309,
+  "bbox": [
+   252.89,
+   596.65,
+   259.33,
+   603.07
+  ],
+  "truth": "準",
+  "suggestion": "単",
+  "right": false,
+  "kind": "suggest"
+ },
+ {
+  "id": "q23",
+  "page": "202606-p1",
+  "glyph": 3043,
+  "bbox": [
+   277.31,
+   32.64,
+   282.85,
+   39.18
+  ],
+  "truth": "を",
+  "suggestion": "を",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q24",
+  "page": "202611-p1",
+  "glyph": 1539,
+  "bbox": [
+   439.33,
+   288.39,
+   440.39,
+   290.34
+  ],
+  "truth": ",",
+  "suggestion": ",",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q25",
+  "page": "202611-p2",
+  "glyph": 1916,
+  "bbox": [
+   91.54,
+   336.6,
+   94.87,
+   341.3
+  ],
+  "truth": "y",
+  "kind": "type"
+ },
+ {
+  "id": "q26",
+  "page": "202608-p1",
+  "glyph": 3028,
+  "bbox": [
+   168.4,
+   32.67,
+   174.91,
+   39.23
+  ],
+  "truth": "集",
+  "suggestion": "推",
+  "right": false,
+  "kind": "suggest"
+ },
+ {
+  "id": "q27",
+  "page": "202611-p4",
+  "glyph": 2527,
+  "bbox": [
+   432.43,
+   233.08,
+   435.29,
+   237.85
+  ],
+  "truth": "0",
+  "suggestion": "0",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q28",
+  "page": "202611-p2",
+  "glyph": 2580,
+  "bbox": [
+   302.52,
+   233.08,
+   305.21,
+   237.85
+  ],
+  "truth": "3",
+  "kind": "type"
+ },
+ {
+  "id": "q29",
+  "page": "202611-p2",
+  "glyph": 1429,
+  "bbox": [
+   132.41,
+   422.08,
+   135.23,
+   426.85
+  ],
+  "truth": "8",
+  "suggestion": "8",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q30",
+  "page": "202611-p2",
+  "glyph": 1056,
+  "bbox": [
+   59.43,
+   490.98,
+   62.29,
+   495.75
+  ],
+  "truth": "0",
+  "kind": "type"
+ },
+ {
+  "id": "q31",
+  "page": "202611-p4",
+  "glyph": 724,
+  "bbox": [
+   432.81,
+   559.38,
+   434.83,
+   564.15
+  ],
+  "truth": "1",
+  "suggestion": "1",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q32",
+  "page": "202611-p4",
+  "glyph": 2402,
+  "bbox": [
+   513.73,
+   264.68,
+   516.59,
+   269.45
+  ],
+  "truth": "0",
+  "kind": "type"
+ },
+ {
+  "id": "q33",
+  "page": "202607-p2",
+  "glyph": 3162,
+  "bbox": [
+   370.49,
+   47.68,
+   377.29,
+   54.25
+  ],
+  "truth": "表",
+  "suggestion": "表",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q34",
+  "page": "202611-p2",
+  "glyph": 1357,
+  "bbox": [
+   118.61,
+   432.58,
+   120.63,
+   437.35
+  ],
+  "truth": "1",
+  "kind": "type"
+ },
+ {
+  "id": "q35",
+  "page": "202611-p3",
+  "glyph": 2903,
+  "bbox": [
+   231.85,
+   201.58,
+   234.9,
+   206.35
+  ],
+  "truth": "4",
+  "kind": "type"
+ },
+ {
+  "id": "q36",
+  "page": "202611-p4",
+  "glyph": 1551,
+  "bbox": [
+   428.86,
+   411.58,
+   431.61,
+   416.35
+  ],
+  "truth": "2",
+  "suggestion": "2",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q37",
+  "page": "202611-p4",
+  "glyph": 999,
+  "bbox": [
+   376.82,
+   513.78,
+   379.51,
+   518.55
+  ],
+  "truth": "3",
+  "suggestion": "3",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q38",
+  "page": "202611-p1",
+  "glyph": 1875,
+  "bbox": [
+   371.53,
+   209.79,
+   372.59,
+   211.74
+  ],
+  "truth": ",",
+  "suggestion": ",",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q39",
+  "page": "202611-p4",
+  "glyph": 901,
+  "bbox": [
+   198.85,
+   525.18,
+   201.9,
+   529.95
+  ],
+  "truth": "4",
+  "suggestion": "4",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q40",
+  "page": "202611-p3",
+  "glyph": 3434,
+  "bbox": [
+   339.8,
+   133.1,
+   341.6,
+   137.1
+  ],
+  "truth": "t",
+  "kind": "type"
+ },
+ {
+  "id": "q41",
+  "page": "202608-p2",
+  "glyph": 3116,
+  "bbox": [
+   52.89,
+   47.54,
+   59.81,
+   54.45
+  ],
+  "truth": "◇",
+  "kind": "type"
+ },
+ {
+  "id": "q42",
+  "page": "202611-p1",
+  "glyph": 2700,
+  "bbox": [
+   316.09,
+   84.86,
+   320.88,
+   90.52
+  ],
+  "truth": "る",
+  "suggestion": "る",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q43",
+  "page": "202611-p5",
+  "glyph": 1363,
+  "bbox": [
+   246.33,
+   93.34,
+   249.89,
+   97.54
+  ],
+  "truth": "m",
+  "suggestion": "日",
+  "right": false,
+  "kind": "suggest"
+ },
+ {
+  "id": "q44",
+  "page": "202611-p3",
+  "glyph": 1127,
+  "bbox": [
+   428.83,
+   502.38,
+   431.69,
+   507.15
+  ],
+  "truth": "0",
+  "suggestion": "0",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q45",
+  "page": "202611-p4",
+  "glyph": 289,
+  "bbox": [
+   508.1,
+   645.0,
+   510.6,
+   647.9
+  ],
+  "truth": "a",
+  "suggestion": "a",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q46",
+  "page": "202611-p4",
+  "glyph": 1292,
+  "bbox": [
+   414.56,
+   453.68,
+   417.31,
+   458.45
+  ],
+  "truth": "2",
+  "kind": "type"
+ },
+ {
+  "id": "q47",
+  "page": "202610-p2",
+  "glyph": 3173,
+  "bbox": [
+   439.12,
+   47.75,
+   445.0,
+   54.07
+  ],
+  "truth": "同",
+  "suggestion": "同",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q48",
+  "page": "202611-p2",
+  "glyph": 8,
+  "bbox": [
+   126.93,
+   762.11,
+   135.38,
+   770.96
+  ],
+  "truth": "国",
+  "kind": "type"
+ },
+ {
+  "id": "q49",
+  "page": "202611-p3",
+  "glyph": 1623,
+  "bbox": [
+   310.83,
+   411.58,
+   313.69,
+   416.35
+  ],
+  "truth": "0",
+  "suggestion": "0",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q50",
+  "page": "202608-p5",
+  "glyph": 484,
+  "bbox": [
+   505.02,
+   465.46,
+   508.45,
+   469.84
+  ],
+  "truth": "8",
+  "suggestion": "0",
+  "right": false,
+  "kind": "suggest"
+ },
+ {
+  "id": "q51",
+  "page": "202611-p2",
+  "glyph": 1019,
+  "bbox": [
+   313.06,
+   502.38,
+   315.81,
+   507.15
+  ],
+  "truth": "2",
+  "suggestion": "2",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q52",
+  "page": "202611-p4",
+  "glyph": 1486,
+  "bbox": [
+   421.82,
+   422.08,
+   424.51,
+   426.85
+  ],
+  "truth": "3",
+  "suggestion": "3",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q53",
+  "page": "202611-p3",
+  "glyph": 774,
+  "bbox": [
+   206.16,
+   547.98,
+   208.91,
+   552.75
+  ],
+  "truth": "2",
+  "suggestion": "2",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q54",
+  "page": "202611-p4",
+  "glyph": 1641,
+  "bbox": [
+   85.1,
+   380.1,
+   88.0,
+   383.5
+  ],
+  "truth": "a",
+  "kind": "type"
+ },
+ {
+  "id": "q55",
+  "page": "202611-p3",
+  "glyph": 3735,
+  "bbox": [
+   130.8,
+   75.9,
+   133.9,
+   78.9
+  ],
+  "truth": "n",
+  "suggestion": "n",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q56",
+  "page": "202611-p2",
+  "glyph": 1733,
+  "bbox": [
+   240.84,
+   369.58,
+   243.53,
+   374.35
+  ],
+  "truth": "7",
+  "kind": "type"
+ },
+ {
+  "id": "q57",
+  "page": "202611-p3",
+  "glyph": 1519,
+  "bbox": [
+   90.3,
+   422.1,
+   92.3,
+   426.5
+  ],
+  "truth": "t",
+  "suggestion": "t",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q58",
+  "page": "202611-p3",
+  "glyph": 64,
+  "bbox": [
+   71.33,
+   712.55,
+   74.95,
+   719.5
+  ],
+  "truth": "2",
+  "suggestion": "2",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q59",
+  "page": "202606-p5",
+  "glyph": 550,
+  "bbox": [
+   469.93,
+   447.08,
+   473.51,
+   451.92
+  ],
+  "truth": "3",
+  "suggestion": "0",
+  "right": false,
+  "kind": "suggest"
+ },
+ {
+  "id": "q60",
+  "page": "202611-p4",
+  "glyph": 2227,
+  "bbox": [
+   206.23,
+   285.68,
+   209.09,
+   290.45
+  ],
+  "truth": "0",
+  "suggestion": "0",
+  "right": true,
+  "kind": "suggest"
+ }
+]
