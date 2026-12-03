@@ -1,0 +1,862 @@
+[
+ {
+  "id": "q01",
+  "page": "202611-p2",
+  "glyph": 480,
+  "bbox": [
+   335.92,
+   582.18,
+   338.61,
+   586.95
+  ],
+  "truth": "3",
+  "kind": "type"
+ },
+ {
+  "id": "q02",
+  "page": "202611-p5",
+  "glyph": 1128,
+  "bbox": [
+   504.36,
+   159.85,
+   510.6,
+   165.51
+  ],
+  "truth": "て",
+  "suggestion": "て",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q03",
+  "page": "202611-p3",
+  "glyph": 1932,
+  "bbox": [
+   421.55,
+   359.08,
+   424.6,
+   363.85
+  ],
+  "truth": "4",
+  "suggestion": "4",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q04",
+  "page": "202611-p3",
+  "glyph": 2447,
+  "bbox": [
+   67.1,
+   275.18,
+   69.13,
+   279.95
+  ],
+  "truth": "1",
+  "kind": "type"
+ },
+ {
+  "id": "q05",
+  "page": "202611-p4",
+  "glyph": 385,
+  "bbox": [
+   373.9,
+   628.6,
+   377.0,
+   631.6
+  ],
+  "truth": "n",
+  "suggestion": "n",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q06",
+  "page": "202611-p2",
+  "glyph": 2797,
+  "bbox": [
+   378.75,
+   201.58,
+   381.8,
+   206.35
+  ],
+  "truth": "4",
+  "kind": "type"
+ },
+ {
+  "id": "q07",
+  "page": "202611-p4",
+  "glyph": 2284,
+  "bbox": [
+   152.26,
+   275.18,
+   155.01,
+   279.95
+  ],
+  "truth": "2",
+  "suggestion": "2",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q08",
+  "page": "202611-p2",
+  "glyph": 978,
+  "bbox": [
+   59.43,
+   502.38,
+   62.29,
+   507.15
+  ],
+  "truth": "0",
+  "suggestion": "0",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q09",
+  "page": "202611-p1",
+  "glyph": 923,
+  "bbox": [
+   520.95,
+   413.01,
+   523.91,
+   418.23
+  ],
+  "truth": "3",
+  "kind": "type"
+ },
+ {
+  "id": "q10",
+  "page": "202611-p2",
+  "glyph": 2871,
+  "bbox": [
+   326.49,
+   169.43,
+   332.98,
+   175.65
+  ],
+  "truth": "現",
+  "suggestion": "現",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q11",
+  "page": "202611-p5",
+  "glyph": 1313,
+  "bbox": [
+   218.87,
+   101.29,
+   225.81,
+   108.18
+  ],
+  "truth": "会",
+  "suggestion": "会",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q12",
+  "page": "202611-p2",
+  "glyph": 3167,
+  "bbox": [
+   175.84,
+   75.24,
+   181.36,
+   80.74
+  ],
+  "truth": "に",
+  "kind": "type"
+ },
+ {
+  "id": "q13",
+  "page": "202606-p1",
+  "glyph": 38,
+  "bbox": [
+   166.84,
+   718.54,
+   172.05,
+   725.28
+  ],
+  "truth": "６",
+  "suggestion": "５",
+  "right": false,
+  "kind": "suggest"
+ },
+ {
+  "id": "q14",
+  "page": "202610-p2",
+  "glyph": 3161,
+  "bbox": [
+   347.63,
+   47.5,
+   354.71,
+   54.42
+  ],
+  "truth": "集",
+  "suggestion": "果",
+  "right": false,
+  "kind": "suggest"
+ },
+ {
+  "id": "q15",
+  "page": "202611-p4",
+  "glyph": 1380,
+  "bbox": [
+   92.7,
+   432.6,
+   94.7,
+   437.0
+  ],
+  "truth": "t",
+  "kind": "type"
+ },
+ {
+  "id": "q16",
+  "page": "202611-p3",
+  "glyph": 1924,
+  "bbox": [
+   353.81,
+   359.08,
+   355.83,
+   363.85
+  ],
+  "truth": "1",
+  "suggestion": "1",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q17",
+  "page": "202611-p3",
+  "glyph": 2187,
+  "bbox": [
+   258.83,
+   317.08,
+   261.69,
+   321.85
+  ],
+  "truth": "6",
+  "kind": "type"
+ },
+ {
+  "id": "q18",
+  "page": "202611-p4",
+  "glyph": 2439,
+  "bbox": [
+   273.23,
+   243.58,
+   276.09,
+   248.35
+  ],
+  "truth": "0",
+  "suggestion": "0",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q19",
+  "page": "202611-p3",
+  "glyph": 268,
+  "bbox": [
+   341.01,
+   644.35,
+   347.28,
+   650.87
+  ],
+  "truth": "増",
+  "suggestion": "増",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q20",
+  "page": "202611-p3",
+  "glyph": 2511,
+  "bbox": [
+   467.26,
+   275.18,
+   470.01,
+   279.95
+  ],
+  "truth": "2",
+  "suggestion": "2",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q21",
+  "page": "202611-p2",
+  "glyph": 2925,
+  "bbox": [
+   114.2,
+   150.88,
+   119.07,
+   156.79
+  ],
+  "truth": "月",
+  "kind": "type"
+ },
+ {
+  "id": "q22",
+  "page": "202607-p5",
+  "glyph": 456,
+  "bbox": [
+   394.42,
+   465.46,
+   397.85,
+   469.84
+  ],
+  "truth": "8",
+  "suggestion": "0",
+  "right": false,
+  "kind": "suggest"
+ },
+ {
+  "id": "q23",
+  "page": "202611-p2",
+  "glyph": 136,
+  "bbox": [
+   414.7,
+   702.4,
+   417.9,
+   706.1
+  ],
+  "truth": "a",
+  "suggestion": "a",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q24",
+  "page": "202611-p1",
+  "glyph": 1962,
+  "bbox": [
+   439.33,
+   200.29,
+   440.39,
+   202.24
+  ],
+  "truth": ",",
+  "suggestion": ",",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q25",
+  "page": "202611-p4",
+  "glyph": 883,
+  "bbox": [
+   55.86,
+   525.18,
+   58.61,
+   529.95
+  ],
+  "truth": "2",
+  "suggestion": "2",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q26",
+  "page": "202611-p4",
+  "glyph": 1377,
+  "bbox": [
+   82.5,
+   432.6,
+   85.5,
+   437.6
+  ],
+  "truth": "S",
+  "kind": "type"
+ },
+ {
+  "id": "q27",
+  "page": "202611-p4",
+  "glyph": 786,
+  "bbox": [
+   376.92,
+   547.98,
+   379.61,
+   552.75
+  ],
+  "truth": "5",
+  "suggestion": "5",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q28",
+  "page": "202611-p1",
+  "glyph": 2888,
+  "bbox": [
+   143.75,
+   44.39,
+   149.69,
+   50.73
+  ],
+  "truth": "国",
+  "kind": "type"
+ },
+ {
+  "id": "q29",
+  "page": "202610-p5",
+  "glyph": 379,
+  "bbox": [
+   202.96,
+   488.84,
+   205.5,
+   493.81
+  ],
+  "truth": "6",
+  "suggestion": "5",
+  "right": false,
+  "kind": "suggest"
+ },
+ {
+  "id": "q30",
+  "page": "202611-p2",
+  "glyph": 474,
+  "bbox": [
+   305.92,
+   582.18,
+   308.61,
+   586.95
+  ],
+  "truth": "3",
+  "suggestion": "3",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q31",
+  "page": "202611-p1",
+  "glyph": 1856,
+  "bbox": [
+   258.85,
+   210.81,
+   261.81,
+   216.03
+  ],
+  "truth": "3",
+  "kind": "type"
+ },
+ {
+  "id": "q32",
+  "page": "202611-p3",
+  "glyph": 416,
+  "bbox": [
+   177.11,
+   619.71,
+   179.08,
+   623.16
+  ],
+  "truth": "5",
+  "kind": "type"
+ },
+ {
+  "id": "q33",
+  "page": "202611-p3",
+  "glyph": 353,
+  "bbox": [
+   179.25,
+   628.53,
+   184.0,
+   632.9
+  ],
+  "truth": "N",
+  "kind": "type"
+ },
+ {
+  "id": "q34",
+  "page": "202611-p3",
+  "glyph": 2555,
+  "bbox": [
+   314.41,
+   264.68,
+   317.23,
+   269.45
+  ],
+  "truth": "8",
+  "suggestion": "8",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q35",
+  "page": "202606-p2",
+  "glyph": 3157,
+  "bbox": [
+   325.26,
+   47.65,
+   331.99,
+   54.36
+  ],
+  "truth": "等",
+  "suggestion": "算",
+  "right": false,
+  "kind": "suggest"
+ },
+ {
+  "id": "q36",
+  "page": "202611-p3",
+  "glyph": 215,
+  "bbox": [
+   217.5,
+   661.9,
+   220.0,
+   665.0
+  ],
+  "truth": "e",
+  "suggestion": "e",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q37",
+  "page": "202611-p2",
+  "glyph": 2316,
+  "bbox": [
+   428.94,
+   285.68,
+   431.63,
+   290.45
+  ],
+  "truth": "7",
+  "kind": "type"
+ },
+ {
+  "id": "q38",
+  "page": "202611-p1",
+  "glyph": 2462,
+  "bbox": [
+   53.45,
+   132.38,
+   59.67,
+   138.43
+  ],
+  "truth": "以",
+  "suggestion": "以",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q39",
+  "page": "202611-p3",
+  "glyph": 2874,
+  "bbox": [
+   510.22,
+   212.08,
+   512.91,
+   216.85
+  ],
+  "truth": "3",
+  "suggestion": "3",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q40",
+  "page": "202611-p2",
+  "glyph": 956,
+  "bbox": [
+   385.83,
+   513.78,
+   388.69,
+   518.55
+  ],
+  "truth": "0",
+  "kind": "type"
+ },
+ {
+  "id": "q41",
+  "page": "202611-p2",
+  "glyph": 2527,
+  "bbox": [
+   393.22,
+   243.58,
+   395.91,
+   248.35
+  ],
+  "truth": "3",
+  "kind": "type"
+ },
+ {
+  "id": "q42",
+  "page": "202611-p3",
+  "glyph": 1311,
+  "bbox": [
+   149.0,
+   453.68,
+   151.03,
+   458.45
+  ],
+  "truth": "1",
+  "suggestion": "1",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q43",
+  "page": "202611-p1",
+  "glyph": 2691,
+  "bbox": [
+   254.94,
+   85.09,
+   261.15,
+   90.55
+  ],
+  "truth": "か",
+  "kind": "type"
+ },
+ {
+  "id": "q44",
+  "page": "202611-p4",
+  "glyph": 202,
+  "bbox": [
+   501.62,
+   670.46,
+   507.99,
+   676.76
+  ],
+  "truth": "異",
+  "suggestion": "異",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q45",
+  "page": "202610-p2",
+  "glyph": 3118,
+  "bbox": [
+   52.89,
+   47.54,
+   59.81,
+   54.45
+  ],
+  "truth": "◇",
+  "suggestion": "会",
+  "right": false,
+  "kind": "suggest"
+ },
+ {
+  "id": "q46",
+  "page": "202611-p3",
+  "glyph": 2875,
+  "bbox": [
+   513.73,
+   212.08,
+   516.59,
+   216.85
+  ],
+  "truth": "0",
+  "suggestion": "0",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q47",
+  "page": "202611-p2",
+  "glyph": 45,
+  "bbox": [
+   225.0,
+   747.7,
+   230.3,
+   753.7
+  ],
+  "truth": "E",
+  "suggestion": "E",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q48",
+  "page": "202611-p4",
+  "glyph": 988,
+  "bbox": [
+   310.91,
+   513.78,
+   313.73,
+   518.55
+  ],
+  "truth": "8",
+  "kind": "type"
+ },
+ {
+  "id": "q49",
+  "page": "202611-p3",
+  "glyph": 253,
+  "bbox": [
+   212.31,
+   644.35,
+   218.58,
+   650.87
+  ],
+  "truth": "増",
+  "suggestion": "増",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q50",
+  "page": "202611-p4",
+  "glyph": 503,
+  "bbox": [
+   63.5,
+   593.58,
+   65.53,
+   598.35
+  ],
+  "truth": "1",
+  "suggestion": "1",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q51",
+  "page": "202611-p2",
+  "glyph": 147,
+  "bbox": [
+   451.2,
+   700.9,
+   453.3,
+   707.9
+  ],
+  "truth": ")",
+  "suggestion": ")",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q52",
+  "page": "202611-p4",
+  "glyph": 68,
+  "bbox": [
+   89.88,
+   711.75,
+   97.69,
+   719.82
+  ],
+  "truth": "年",
+  "suggestion": "年",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q53",
+  "page": "202611-p1",
+  "glyph": 536,
+  "bbox": [
+   66.7,
+   499.6,
+   69.9,
+   504.41
+  ],
+  "truth": "g",
+  "suggestion": "g",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q54",
+  "page": "202611-p2",
+  "glyph": 3224,
+  "bbox": [
+   200.4,
+   55.83,
+   206.96,
+   62.16
+  ],
+  "truth": "完",
+  "kind": "type"
+ },
+ {
+  "id": "q55",
+  "page": "202611-p1",
+  "glyph": 216,
+  "bbox": [
+   399.69,
+   645.29,
+   403.44,
+   652.69
+  ],
+  "truth": "9",
+  "suggestion": "0",
+  "right": false,
+  "kind": "suggest"
+ },
+ {
+  "id": "q56",
+  "page": "202611-p2",
+  "glyph": 2905,
+  "bbox": [
+   247.15,
+   159.89,
+   253.62,
+   166.12
+  ],
+  "truth": "調",
+  "suggestion": "調",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q57",
+  "page": "202611-p2",
+  "glyph": 977,
+  "bbox": [
+   55.86,
+   502.38,
+   58.61,
+   507.15
+  ],
+  "truth": "2",
+  "suggestion": "2",
+  "right": true,
+  "kind": "suggest"
+ },
+ {
+  "id": "q58",
+  "page": "202611-p2",
+  "glyph": 3119,
+  "bbox": [
+   81.72,
+   94.07,
+   88.14,
+   100.26
+  ],
+  "truth": "法",
+  "kind": "type"
+ },
+ {
+  "id": "q59",
+  "page": "202609-p1",
+  "glyph": 112,
+  "bbox": [
+   292.84,
+   688.93,
+   301.23,
+   697.46
+  ],
+  "truth": "調",
+  "suggestion": "国",
+  "right": false,
+  "kind": "suggest"
+ },
+ {
+  "id": "q60",
+  "page": "202611-p1",
+  "glyph": 312,
+  "bbox": [
+   275.2,
+   597.3,
+   280.06,
+   602.31
+  ],
+  "truth": "口",
+  "suggestion": "口",
+  "right": true,
+  "kind": "suggest"
+ }
+]
