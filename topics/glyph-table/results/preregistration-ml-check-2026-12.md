@@ -32,3 +32,11 @@ Owner: measure the real checking effort ("はい", 2026-12-03).
   (count × median time; expected wrong ones left = wrong count × share of wrong ones missed), stated as a
   rough estimate from one person and 60 items.
 - Not claimed: anything about other checkers, other documents, or the self-made samples. No API is used.
+
+## Addendum (2026-12-03, before any answer): the checker changes
+The owner asked Claude to do the check instead ("あなたで確認してください"). The Claude session that built the set
+has seen the answer key, so it does not answer. The checker is a **fresh Claude subagent** given only the 60 marked
+crops and the suggestions (`items.json`), with the answer key moved outside its folders. Its answers are scored
+against C1 and C2 as written. **C3 (time) is not judged**: a model's time per item says nothing about a person's
+effort. The result is reported as "a blind AI checker", not as a person's checking effort; that measurement is
+still open.
