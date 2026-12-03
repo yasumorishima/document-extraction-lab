@@ -1,0 +1,722 @@
+[
+ {
+  "id": "q01",
+  "kind": "type",
+  "suggestion": null,
+  "img": "img/q01.png",
+  "box": [
+   247,
+   36,
+   13,
+   19
+  ]
+ },
+ {
+  "id": "q02",
+  "kind": "suggest",
+  "suggestion": "て",
+  "img": "img/q02.png",
+  "box": [
+   247,
+   36,
+   23,
+   22
+  ]
+ },
+ {
+  "id": "q03",
+  "kind": "suggest",
+  "suggestion": "4",
+  "img": "img/q03.png",
+  "box": [
+   247,
+   36,
+   14,
+   19
+  ]
+ },
+ {
+  "id": "q04",
+  "kind": "type",
+  "suggestion": null,
+  "img": "img/q04.png",
+  "box": [
+   183,
+   36,
+   12,
+   19
+  ]
+ },
+ {
+  "id": "q05",
+  "kind": "suggest",
+  "suggestion": "n",
+  "img": "img/q05.png",
+  "box": [
+   247,
+   36,
+   15,
+   14
+  ]
+ },
+ {
+  "id": "q06",
+  "kind": "type",
+  "suggestion": null,
+  "img": "img/q06.png",
+  "box": [
+   247,
+   36,
+   14,
+   19
+  ]
+ },
+ {
+  "id": "q07",
+  "kind": "suggest",
+  "suggestion": "2",
+  "img": "img/q07.png",
+  "box": [
+   247,
+   36,
+   14,
+   19
+  ]
+ },
+ {
+  "id": "q08",
+  "kind": "suggest",
+  "suggestion": "0",
+  "img": "img/q08.png",
+  "box": [
+   162,
+   36,
+   14,
+   19
+  ]
+ },
+ {
+  "id": "q09",
+  "kind": "type",
+  "suggestion": null,
+  "img": "img/q09.png",
+  "box": [
+   247,
+   36,
+   14,
+   21
+  ]
+ },
+ {
+  "id": "q10",
+  "kind": "suggest",
+  "suggestion": "現",
+  "img": "img/q10.png",
+  "box": [
+   247,
+   36,
+   24,
+   23
+  ]
+ },
+ {
+  "id": "q11",
+  "kind": "suggest",
+  "suggestion": "会",
+  "img": "img/q11.png",
+  "box": [
+   247,
+   36,
+   25,
+   25
+  ]
+ },
+ {
+  "id": "q12",
+  "kind": "type",
+  "suggestion": null,
+  "img": "img/q12.png",
+  "box": [
+   247,
+   36,
+   21,
+   21
+  ]
+ },
+ {
+  "id": "q13",
+  "kind": "suggest",
+  "suggestion": "５",
+  "img": "img/q13.png",
+  "box": [
+   247,
+   36,
+   20,
+   25
+  ]
+ },
+ {
+  "id": "q14",
+  "kind": "suggest",
+  "suggestion": "果",
+  "img": "img/q14.png",
+  "box": [
+   247,
+   36,
+   26,
+   25
+  ]
+ },
+ {
+  "id": "q15",
+  "kind": "type",
+  "suggestion": null,
+  "img": "img/q15.png",
+  "box": [
+   247,
+   36,
+   12,
+   18
+  ]
+ },
+ {
+  "id": "q16",
+  "kind": "suggest",
+  "suggestion": "1",
+  "img": "img/q16.png",
+  "box": [
+   247,
+   36,
+   12,
+   19
+  ]
+ },
+ {
+  "id": "q17",
+  "kind": "type",
+  "suggestion": null,
+  "img": "img/q17.png",
+  "box": [
+   247,
+   36,
+   14,
+   19
+  ]
+ },
+ {
+  "id": "q18",
+  "kind": "suggest",
+  "suggestion": "0",
+  "img": "img/q18.png",
+  "box": [
+   247,
+   36,
+   14,
+   19
+  ]
+ },
+ {
+  "id": "q19",
+  "kind": "suggest",
+  "suggestion": "増",
+  "img": "img/q19.png",
+  "box": [
+   247,
+   36,
+   23,
+   24
+  ]
+ },
+ {
+  "id": "q20",
+  "kind": "suggest",
+  "suggestion": "2",
+  "img": "img/q20.png",
+  "box": [
+   247,
+   36,
+   14,
+   19
+  ]
+ },
+ {
+  "id": "q21",
+  "kind": "type",
+  "suggestion": null,
+  "img": "img/q21.png",
+  "box": [
+   247,
+   36,
+   20,
+   22
+  ]
+ },
+ {
+  "id": "q22",
+  "kind": "suggest",
+  "suggestion": "0",
+  "img": "img/q22.png",
+  "box": [
+   247,
+   36,
+   16,
+   18
+  ]
+ },
+ {
+  "id": "q23",
+  "kind": "suggest",
+  "suggestion": "a",
+  "img": "img/q23.png",
+  "box": [
+   247,
+   36,
+   15,
+   16
+  ]
+ },
+ {
+  "id": "q24",
+  "kind": "suggest",
+  "suggestion": ",",
+  "img": "img/q24.png",
+  "box": [
+   247,
+   36,
+   9,
+   11
+  ]
+ },
+ {
+  "id": "q25",
+  "kind": "suggest",
+  "suggestion": "2",
+  "img": "img/q25.png",
+  "box": [
+   152,
+   36,
+   14,
+   19
+  ]
+ },
+ {
+  "id": "q26",
+  "kind": "type",
+  "suggestion": null,
+  "img": "img/q26.png",
+  "box": [
+   226,
+   36,
+   14,
+   20
+  ]
+ },
+ {
+  "id": "q27",
+  "kind": "suggest",
+  "suggestion": "5",
+  "img": "img/q27.png",
+  "box": [
+   247,
+   36,
+   13,
+   19
+  ]
+ },
+ {
+  "id": "q28",
+  "kind": "type",
+  "suggestion": null,
+  "img": "img/q28.png",
+  "box": [
+   247,
+   36,
+   22,
+   24
+  ]
+ },
+ {
+  "id": "q29",
+  "kind": "suggest",
+  "suggestion": "5",
+  "img": "img/q29.png",
+  "box": [
+   247,
+   36,
+   13,
+   20
+  ]
+ },
+ {
+  "id": "q30",
+  "kind": "suggest",
+  "suggestion": "3",
+  "img": "img/q30.png",
+  "box": [
+   247,
+   36,
+   13,
+   19
+  ]
+ },
+ {
+  "id": "q31",
+  "kind": "type",
+  "suggestion": null,
+  "img": "img/q31.png",
+  "box": [
+   247,
+   36,
+   14,
+   20
+  ]
+ },
+ {
+  "id": "q32",
+  "kind": "type",
+  "suggestion": null,
+  "img": "img/q32.png",
+  "box": [
+   247,
+   36,
+   11,
+   16
+  ]
+ },
+ {
+  "id": "q33",
+  "kind": "type",
+  "suggestion": null,
+  "img": "img/q33.png",
+  "box": [
+   247,
+   36,
+   19,
+   18
+  ]
+ },
+ {
+  "id": "q34",
+  "kind": "suggest",
+  "suggestion": "8",
+  "img": "img/q34.png",
+  "box": [
+   247,
+   36,
+   14,
+   19
+  ]
+ },
+ {
+  "id": "q35",
+  "kind": "suggest",
+  "suggestion": "算",
+  "img": "img/q35.png",
+  "box": [
+   247,
+   36,
+   25,
+   25
+  ]
+ },
+ {
+  "id": "q36",
+  "kind": "suggest",
+  "suggestion": "e",
+  "img": "img/q36.png",
+  "box": [
+   247,
+   36,
+   13,
+   15
+  ]
+ },
+ {
+  "id": "q37",
+  "kind": "type",
+  "suggestion": null,
+  "img": "img/q37.png",
+  "box": [
+   247,
+   36,
+   13,
+   19
+  ]
+ },
+ {
+  "id": "q38",
+  "kind": "suggest",
+  "suggestion": "以",
+  "img": "img/q38.png",
+  "box": [
+   145,
+   36,
+   23,
+   23
+  ]
+ },
+ {
+  "id": "q39",
+  "kind": "suggest",
+  "suggestion": "3",
+  "img": "img/q39.png",
+  "box": [
+   247,
+   36,
+   13,
+   19
+  ]
+ },
+ {
+  "id": "q40",
+  "kind": "type",
+  "suggestion": null,
+  "img": "img/q40.png",
+  "box": [
+   247,
+   36,
+   14,
+   19
+  ]
+ },
+ {
+  "id": "q41",
+  "kind": "type",
+  "suggestion": null,
+  "img": "img/q41.png",
+  "box": [
+   247,
+   36,
+   13,
+   19
+  ]
+ },
+ {
+  "id": "q42",
+  "kind": "suggest",
+  "suggestion": "1",
+  "img": "img/q42.png",
+  "box": [
+   247,
+   36,
+   12,
+   19
+  ]
+ },
+ {
+  "id": "q43",
+  "kind": "type",
+  "suggestion": null,
+  "img": "img/q43.png",
+  "box": [
+   247,
+   36,
+   23,
+   21
+  ]
+ },
+ {
+  "id": "q44",
+  "kind": "suggest",
+  "suggestion": "異",
+  "img": "img/q44.png",
+  "box": [
+   247,
+   36,
+   24,
+   23
+  ]
+ },
+ {
+  "id": "q45",
+  "kind": "suggest",
+  "suggestion": "会",
+  "img": "img/q45.png",
+  "box": [
+   144,
+   36,
+   25,
+   25
+  ]
+ },
+ {
+  "id": "q46",
+  "kind": "suggest",
+  "suggestion": "0",
+  "img": "img/q46.png",
+  "box": [
+   247,
+   36,
+   14,
+   19
+  ]
+ },
+ {
+  "id": "q47",
+  "kind": "suggest",
+  "suggestion": "E",
+  "img": "img/q47.png",
+  "box": [
+   247,
+   36,
+   21,
+   23
+  ]
+ },
+ {
+  "id": "q48",
+  "kind": "type",
+  "suggestion": null,
+  "img": "img/q48.png",
+  "box": [
+   247,
+   36,
+   14,
+   19
+  ]
+ },
+ {
+  "id": "q49",
+  "kind": "suggest",
+  "suggestion": "増",
+  "img": "img/q49.png",
+  "box": [
+   247,
+   36,
+   23,
+   24
+  ]
+ },
+ {
+  "id": "q50",
+  "kind": "suggest",
+  "suggestion": "1",
+  "img": "img/q50.png",
+  "box": [
+   173,
+   36,
+   12,
+   19
+  ]
+ },
+ {
+  "id": "q51",
+  "kind": "suggest",
+  "suggestion": ")",
+  "img": "img/q51.png",
+  "box": [
+   247,
+   36,
+   12,
+   25
+  ]
+ },
+ {
+  "id": "q52",
+  "kind": "suggest",
+  "suggestion": "年",
+  "img": "img/q52.png",
+  "box": [
+   247,
+   36,
+   28,
+   28
+  ]
+ },
+ {
+  "id": "q53",
+  "kind": "suggest",
+  "suggestion": "g",
+  "img": "img/q53.png",
+  "box": [
+   182,
+   36,
+   15,
+   19
+  ]
+ },
+ {
+  "id": "q54",
+  "kind": "type",
+  "suggestion": null,
+  "img": "img/q54.png",
+  "box": [
+   247,
+   36,
+   24,
+   24
+  ]
+ },
+ {
+  "id": "q55",
+  "kind": "suggest",
+  "suggestion": "0",
+  "img": "img/q55.png",
+  "box": [
+   247,
+   36,
+   16,
+   27
+  ]
+ },
+ {
+  "id": "q56",
+  "kind": "suggest",
+  "suggestion": "調",
+  "img": "img/q56.png",
+  "box": [
+   247,
+   36,
+   24,
+   23
+  ]
+ },
+ {
+  "id": "q57",
+  "kind": "suggest",
+  "suggestion": "2",
+  "img": "img/q57.png",
+  "box": [
+   152,
+   36,
+   14,
+   19
+  ]
+ },
+ {
+  "id": "q58",
+  "kind": "type",
+  "suggestion": null,
+  "img": "img/q58.png",
+  "box": [
+   224,
+   36,
+   24,
+   23
+  ]
+ },
+ {
+  "id": "q59",
+  "kind": "suggest",
+  "suggestion": "国",
+  "img": "img/q59.png",
+  "box": [
+   247,
+   36,
+   29,
+   30
+  ]
+ },
+ {
+  "id": "q60",
+  "kind": "suggest",
+  "suggestion": "口",
+  "img": "img/q60.png",
+  "box": [
+   247,
+   36,
+   20,
+   20
+  ]
+ }
+]
