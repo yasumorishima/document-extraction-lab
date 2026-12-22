@@ -1,0 +1,62 @@
+{
+ "202504": {
+  "base": {
+   "wrong": [],
+   "over": 0,
+   "q": 437,
+   "truth_chars": 13697,
+   "seq": 278
+  },
+  "truth": {
+   "wrong": [],
+   "over": 0,
+   "q": 432,
+   "truth_chars": 13697,
+   "seq": 278
+  },
+  "ai1": {
+   "wrong": [],
+   "over": 0,
+   "q": 444,
+   "truth_chars": 13697,
+   "seq": 278
+  },
+  "ai3": {
+   "wrong": [],
+   "over": 0,
+   "q": 444,
+   "truth_chars": 13697,
+   "seq": 278
+  }
+ },
+ "202511": {
+  "base": {
+   "wrong": [],
+   "over": 0,
+   "q": 400,
+   "truth_chars": 13679,
+   "seq": 277
+  },
+  "truth": {
+   "wrong": [],
+   "over": 0,
+   "q": 404,
+   "truth_chars": 13679,
+   "seq": 277
+  },
+  "ai1": {
+   "wrong": [],
+   "over": 0,
+   "q": 412,
+   "truth_chars": 13679,
+   "seq": 277
+  },
+  "ai3": {
+   "wrong": [],
+   "over": 0,
+   "q": 412,
+   "truth_chars": 13679,
+   "seq": 277
+  }
+ }
+}
