@@ -1,0 +1,264 @@
+{
+ "s2-dejavu": {
+  "pages": 11,
+  "complete": true,
+  "api": {
+   "asked": 704,
+   "broken": 0,
+   "said_wrong": 115,
+   "usd": 0.09823650000000002
+  },
+  "arms": {
+   "table": {
+    "silent": 0,
+    "silent_seq": 0,
+    "over": 0,
+    "q": 815,
+    "truth_chars": 5204,
+    "short": 815
+   },
+   "ml": {
+    "silent": 128,
+    "silent_seq": 128,
+    "over": 128,
+    "q": 0,
+    "truth_chars": 5204,
+    "short": 128
+   },
+   "rule": {
+    "silent": 115,
+    "silent_seq": 115,
+    "over": 115,
+    "q": 111,
+    "truth_chars": 5204,
+    "short": 226
+   },
+   "checked": {
+    "silent": 0,
+    "silent_seq": 0,
+    "over": 0,
+    "q": 226,
+    "truth_chars": 5204,
+    "short": 226
+   },
+   "checked_fix": {
+    "silent": 0,
+    "silent_seq": 0,
+    "over": 0,
+    "q": 111,
+    "truth_chars": 5204,
+    "short": 111
+   }
+  },
+  "wrong": {
+   "table": [],
+   "ml": 128,
+   "rule": 115,
+   "checked": [],
+   "checked_fix": []
+  }
+ },
+ "s2-ja": {
+  "pages": 11,
+  "complete": true,
+  "api": {
+   "asked": 395,
+   "broken": 0,
+   "said_wrong": 223,
+   "usd": 0.0616715
+  },
+  "arms": {
+   "table": {
+    "silent": 3,
+    "silent_seq": 3,
+    "over": 2,
+    "q": 682,
+    "truth_chars": 4219,
+    "short": 684
+   },
+   "ml": {
+    "silent": 335,
+    "silent_seq": 335,
+    "over": 331,
+    "q": 0,
+    "truth_chars": 4219,
+    "short": 331
+   },
+   "rule": {
+    "silent": 222,
+    "silent_seq": 222,
+    "over": 221,
+    "q": 287,
+    "truth_chars": 4219,
+    "short": 508
+   },
+   "checked": {
+    "silent": 3,
+    "silent_seq": 3,
+    "over": 2,
+    "q": 510,
+    "truth_chars": 4219,
+    "short": 512
+   },
+   "checked_fix": {
+    "silent": 7,
+    "silent_seq": 7,
+    "over": 6,
+    "q": 288,
+    "truth_chars": 4219,
+    "short": 294
+   }
+  },
+  "wrong": {
+   "table": [],
+   "ml": 336,
+   "rule": 223,
+   "checked": [
+    [
+     "s2-ja-2026-02",
+     31,
+     "8",
+     null
+    ]
+   ],
+   "checked_fix": [
+    [
+     "s2-ja-2026-02",
+     31,
+     "8",
+     null
+    ],
+    [
+     "s2-ja-2026-02",
+     225,
+     "ェ",
+     "チ"
+    ],
+    [
+     "s2-ja-2026-02",
+     359,
+     "税",
+     "："
+    ]
+   ]
+  }
+ },
+ "s2-sans": {
+  "pages": 11,
+  "complete": true,
+  "api": {
+   "asked": 406,
+   "broken": 0,
+   "said_wrong": 109,
+   "usd": 0.05617949999999999
+  },
+  "arms": {
+   "table": {
+    "silent": 0,
+    "silent_seq": 0,
+    "over": 0,
+    "q": 630,
+    "truth_chars": 5204,
+    "short": 630
+   },
+   "ml": {
+    "silent": 137,
+    "silent_seq": 137,
+    "over": 126,
+    "q": 0,
+    "truth_chars": 5204,
+    "short": 126
+   },
+   "rule": {
+    "silent": 109,
+    "silent_seq": 109,
+    "over": 109,
+    "q": 224,
+    "truth_chars": 5204,
+    "short": 333
+   },
+   "checked": {
+    "silent": 0,
+    "silent_seq": 0,
+    "over": 0,
+    "q": 333,
+    "truth_chars": 5204,
+    "short": 333
+   },
+   "checked_fix": {
+    "silent": 0,
+    "silent_seq": 0,
+    "over": 0,
+    "q": 224,
+    "truth_chars": 5204,
+    "short": 224
+   }
+  },
+  "wrong": {
+   "table": [],
+   "ml": 137,
+   "rule": 109,
+   "checked": [],
+   "checked_fix": []
+  }
+ },
+ "s2-serif": {
+  "pages": 11,
+  "complete": true,
+  "api": {
+   "asked": 453,
+   "broken": 0,
+   "said_wrong": 107,
+   "usd": 0.06434800000000002
+  },
+  "arms": {
+   "table": {
+    "silent": 0,
+    "silent_seq": 0,
+    "over": 0,
+    "q": 504,
+    "truth_chars": 5204,
+    "short": 504
+   },
+   "ml": {
+    "silent": 121,
+    "silent_seq": 121,
+    "over": 121,
+    "q": 0,
+    "truth_chars": 5204,
+    "short": 121
+   },
+   "rule": {
+    "silent": 107,
+    "silent_seq": 107,
+    "over": 107,
+    "q": 51,
+    "truth_chars": 5204,
+    "short": 158
+   },
+   "checked": {
+    "silent": 0,
+    "silent_seq": 0,
+    "over": 0,
+    "q": 158,
+    "truth_chars": 5204,
+    "short": 158
+   },
+   "checked_fix": {
+    "silent": 0,
+    "silent_seq": 0,
+    "over": 0,
+    "q": 51,
+    "truth_chars": 5204,
+    "short": 51
+   }
+  },
+  "wrong": {
+   "table": [],
+   "ml": 121,
+   "rule": 107,
+   "checked": [],
+   "checked_fix": []
+  }
+ }
+}

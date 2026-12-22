@@ -9,7 +9,7 @@ Usage:
   python run_checked.py score <out.json> <set.json> ...
 set.json: {"name", "records": dir, "pdf": "<path with {name}>", "truth": "<path with {name}>", "months": regex or null, "kind": "public" | "sample", "nfkc": bool}
 """
-import glob, json, re, subprocess, sys, tempfile, threading, time, unicodedata
+import glob, json, math, re, subprocess, sys, tempfile, threading, time, unicodedata
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from multiprocessing import Pool
@@ -56,6 +56,15 @@ def read_one(job):
     q = [i for i, (_, c) in enumerate(items) if c is None]
     ml = dict(zip(q, (r[0] for r in KNN.classify_many([items[i][0] for i in q])))) if q else {}
     import ml_knn2
+    # boxes are in the straightened page; turn them back so that they point at the glyph on the original one (fixed 2026-12-22)
+    tilt = info.get("skew") or 0; items = [(b[:4], c) for b, c in items]
+    if info.get("turn"): raise ValueError(f"{name}: page turned by {info['turn']}, boxes not mapped back")
+    if abs(tilt) > read_page.SKEW_MIN_DEG:
+        co, si = math.cos(math.radians(tilt)), math.sin(math.radians(tilt)); back = []
+        for b, c in items:
+            x, y, w, h = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2, b[2] - b[0], b[3] - b[1]
+            X, Y = co * x - si * y, si * x + co * y; back.append(([X - w / 2, Y - h / 2, X + w / 2, Y + h / 2], c))
+        items = back
     recs = [[c, None if ml.get(i) in (None, ml_knn2.NON) else ml[i], [round(v, 2) for v in b[:4]]] for i, (b, c) in enumerate(items)]
     json.dump({"text": text, "info": info, "glyphs": recs}, open(OUT / f"{name}.json", "w"), ensure_ascii=False)
     return name
