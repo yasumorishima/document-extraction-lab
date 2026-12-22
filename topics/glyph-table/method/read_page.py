@@ -45,6 +45,10 @@ class Table(list):
         for i, e in enumerate(self): self.index.setdefault((e[0][4], e[0][5]), []).append(i)
     def append(self, e):
         super().append(e); self.index.setdefault((e[0][4], e[0][5]), []).append(len(self) - 1)
+    def possible(self, subs):
+        """False if no entry has about this size, so that nothing can match (drawings: hatching, dotted lines)."""
+        t = glyphs.SIZE_TOL; w, h = glyphs.size(subs)
+        return any((w + dw, h + dh) in self.index for dw in range(-t, t + 1) for dh in range(-t, t + 1))
     def candidates(self, b):
         t = glyphs.SIZE_TOL; w, h = b[4], b[5]
         for dw in range(-t, t + 1):
@@ -120,14 +124,24 @@ def same_char(a, b):
     as the scoring does."""
     return unicodedata.normalize("NFKC", a) == unicodedata.normalize("NFKC", b)
 
-def add(table, b, c, th):
+BARS = set("|lI1!ー一－-‐―—–_＿￣=＝二三.．・･,:：■▪●")   # characters that can be drawn as a plain filled rectangle (or as several)
+
+def solid(b):
+    """A filled rectangle, or several of the same width on top of each other: a dot of a dotted line, a piece of a dashed rule."""
+    full = (1 << b[4]) - 1
+    return any(b[6]) and all(r in (0, full) for r in b[6])
+
+def add(table, b, c, th, bars=False):
+    """bars (added 2026-12-22): a filled rectangle that lay in the box of some other character is a drawing, not that
+    character; a person labelling the shape would see that. It enters as "?"."""
     s, k = nearest(table, b)
     if k >= 0 and s >= th:                                 # building: grouping uses the global threshold
         e = table[k]; e[2] += 1; e[3].add(c); e[4] = min(e[4], s)
         if len({unicodedata.normalize("NFKC", x) for x in e[3]}) > 1:
             e[1] = "?"                                     # look-alikes the table cannot tell apart
+        if bars and c not in BARS and solid(b): e[1] = "?"
     else:
-        table.append([b, c, 1, {c}, 1.0])
+        table.append([b, "?" if bars and c not in BARS and solid(b) else c, 1, {c}, 1.0])
 
 def build(pdf, truth_path, th, table=None):
     table = Table() if table is None else table
@@ -149,6 +163,11 @@ def _match(table, b, th):
     s, k = nearest(table, b)
     return (k, s) if k >= 0 and accepts(table[k], s, th) and table[k][1] != "?" else (-1, s)
 
+def _draw(table, subs, th, evenodd=None):
+    """(bitmap, k) of these pieces as one glyph; (None, -1) without drawing them if no entry has about their size."""
+    if isinstance(table, Table) and not table.possible(subs): return None, -1
+    b = glyphs.bitmap(subs, evenodd=evenodd); return b, _match(table, b, th)[0]
+
 def _split(table, subs, th):
     """Best split of a fill's pieces into glyphs: maximise the width covered by
     accepted matches. Returns [(bitmap, k)] with k = -1 for unmatched pieces."""
@@ -159,14 +178,17 @@ def _split(table, subs, th):
     for j in range(1, n + 1):
         for i in range(j - 1, max(0, j - MAXPIECES) - 1, -1):
             if j - i > 1 and max(r for _, r in span[i:j]) - min(l for l, _ in span[i:j]) > MAXWIDTH * tallest: break
-            b = glyphs.bitmap(units[i:j], evenodd=getattr(subs, "evenodd", False)); k, s = _match(table, b, th)
+            b, k = _draw(table, units[i:j], th, getattr(subs, "evenodd", False))
             gain = (b[2] - b[0]) if k >= 0 else 0.0
             if j - i > 1 and k < 0: continue          # unmatched pieces are reported one by one
+            if b is None: b = glyphs.bitmap(units[i:j], evenodd=getattr(subs, "evenodd", False))
             cand = (best[i][0] + gain, best[i][1] + [(b, k)])
             if best[j] is None or cand[0] > best[j][0] + 1e-9 or (abs(cand[0] - best[j][0]) <= 1e-9 and len(cand[1]) < len(best[j][1])):
                 best[j] = cand
-    out = []
-    for b, k in best[n][1]:                           # merge neighbouring unmatched pieces that overlap in x
+    out = []; parts = best[n][1]; lost = [b for b, k in parts if k < 0]
+    # an accepted part inside an unmatched one is its hole or its dot (the inside of an unknown "8" looks like "・"): not a character (2026-12-22)
+    parts = [(b, -1 if k >= 0 and any(u[0] <= b[0] + 0.1 and b[2] <= u[2] + 0.1 for u in lost) else k) for b, k in parts]
+    for b, k in parts:                                # merge neighbouring unmatched pieces that overlap in x
         if k < 0 and out and out[-1][1] < 0 and b[0] < out[-1][0][2]:
             prev = out[-1][0]; out[-1] = ((min(prev[0], b[0]), min(prev[1], b[1]), max(prev[2], b[2]), max(prev[3], b[3]), 0, 0, []), -1)
         else: out.append((b, k))
@@ -231,6 +253,16 @@ def rotate(fills, deg):
         g = glyphs.Fill([(c * x - s_ * y, s_ * x + c * y) for x, y in sub] for sub in fl); g.evenodd = fl.evenodd; out.append(g)
     return out
 
+def enlarge(fills, z):
+    out = []
+    for fl in fills:
+        g = glyphs.Fill([(x * z, y * z) for x, y in s] for s in fl); g.evenodd = fl.evenodd; out.append(g)
+    return out
+
+def accepted(table, fills, th):
+    """How many of about SAMPLE fills the table accepts whole."""
+    return sum(_draw(table, fl, th)[1] >= 0 for fl in fills[::max(1, len(fills) // SAMPLE)])
+
 def orientation(table, fills, th):
     """The turn (0/90/180/270) under which the table accepts the most glyphs. A fill counts
     once if it matches whole, otherwise each of its x-overlap groups that matches counts."""
@@ -239,20 +271,26 @@ def orientation(table, fills, th):
     for deg in TURNS:
         n = 0
         for fl in turn(sample, deg):
-            if _match(table, glyphs.bitmap(fl), th)[0] >= 0: n += 1; continue
+            if _draw(table, fl, th)[1] >= 0: n += 1; continue
             if len(fl) > 1:
-                n += sum(_match(table, glyphs.bitmap(glyphs.Fill(g), evenodd=fl.evenodd), th)[0] >= 0
+                n += sum(_draw(table, glyphs.Fill(g), th, fl.evenodd)[1] >= 0
                          for g in glyphs.split_glyphs(list(fl)))
         if best is None or n > best[1]: best = (deg, n)
     return best[0]
 
-def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallback=None):
+def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallback=None, scales=(1.0,)):
     """info, if a dict, receives: turn (degrees the page was turned back), unknown_share, held.
     fallback (added 2026-12-02, off by default): called as fallback(bitmap, table_char or None) for
-    every glyph; its return value is written instead of the table's character or "?"."""
+    every glyph; its return value is written instead of the table's character or "?".
+    scales (added 2026-12-22): enlargements to try; the page is enlarged by the one under which the table accepts the most
+    glyphs (a page printed on another paper size is the same page, shrunk). info["scale"] says which. Boxes are then in the
+    enlarged page."""
     fills, _ = glyphs.page_fills(pdf)
     tilt = skew(fills) if orient else None
     if tilt is not None and abs(tilt) > SKEW_MIN_DEG: fills = rotate(fills, -tilt)
+    zoom = scales[0]
+    if len(scales) > 1: zoom = max(scales, key=lambda z: accepted(table, enlarge(fills, z), th))    # a tie keeps the first
+    if zoom != 1.0: fills = enlarge(fills, zoom)
     deg = orientation(table, fills, th) if orient else 0
     if deg: fills = turn(fills, deg)
     if tilt is not None and abs(tilt) > SKEW_MIN_DEG:   # rules that were tilted are straight now
@@ -263,9 +301,9 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
         fills = kept
     items = []
     for subs in fills:
-        whole = glyphs.bitmap(subs); k, s = _match(table, whole, th)
+        whole, k = _draw(table, subs, th)
         if k >= 0 or table.one_per_fill or len(subs) == 1:
-            parts = [(whole, k)]
+            parts = [(whole or glyphs.bitmap(subs), k)]
         else:
             parts = _split(table, subs, th)
         for b, k in parts:
@@ -285,7 +323,7 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     if info is not None:
         unknown = sum(k < 0 for _, k, _ in items) / max(1, len(items))
         big = tilt is not None and abs(tilt) > SKEW_HOLD_DEG
-        info.update(skew=None if tilt is None else round(tilt, 3), turn=deg, unknown_share=round(unknown, 4),
+        info.update(skew=None if tilt is None else round(tilt, 3), turn=deg, scale=round(zoom, 4), unknown_share=round(unknown, 4),
                     held=unknown > HOLD or big)
     lines, flags = [], []
     for row in rows:
