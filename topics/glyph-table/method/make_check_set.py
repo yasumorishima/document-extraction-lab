@@ -6,10 +6,14 @@ checks that the table's answers match the stored round-2 record glyph for glyph,
 the truth by position, draws the pre-registered sample and renders one crop per item.
 Usage: python make_check_set.py <jinsui dir> <round-2 records dir> <out dir> [seed] [key.json of an earlier set to exclude]
 (Set B, 2026-12-03: seed 20261204, set A excluded, box margin 1px instead of 3px.)
+(Set C, 2026-12-22, addendum 4: python make_check_set.py <jinsui> <records> <out> 20261222 <key A> <key B>. With two or
+more keys: all are excluded, a shape larger than the character box it sits in is "not a character", page numbers
+are left out, the box in items.json is the glyph itself (margin 0; the page marks it above and below), crops at 400 dpi.)
 Writes <out>/items.json (what the page shows: id, kind, suggestion, image file), <out>/key.json (answer
 key, kept out of the page), <out>/pool.json (counts) and <out>/img/<id>.png.
 """
 import json, random, re, subprocess, sys, unicodedata
+from multiprocessing import Pool
 from pathlib import Path
 here = Path(__file__).parent
 sys.path.insert(0, str(here))
@@ -25,33 +29,50 @@ def truth_char(boxes, b):
     hit = [ch for ch, x, adv, y, size, *_ in boxes if x <= cx <= x + adv and y - 0.35 * size <= cy <= y + size]
     return hit[0] if len(hit) == 1 else None
 
+def too_big(boxes, b):
+    """The shape is more than 1.5 em wide or high for the character whose box holds its centre (set B's q20: a title frame)."""
+    cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+    size = [size for ch, x, adv, y, size, *_ in boxes if x <= cx <= x + adv and y - 0.35 * size <= cy <= y + size]
+    return len(size) == 1 and max(b[2] - b[0], b[3] - b[1]) > 1.5 * size[0]
+
+def footer(b):
+    """Page number at the foot of the page: its font is not embedded, so its shape depends on the machine
+    (public/truth_from_text.py leaves it out of the truth too)."""
+    return b[3] < 35 and b[0] > 285 and b[2] < 315
+
+def read_page_glyphs(job):
+    got, info = [], {}
+    read_page.read(job[0], TABLE, TH, info=info, fallback=lambda b, c: got.append((b[:4], c)) or "x")
+    return got, info
+
 def nfkc(s): return unicodedata.normalize("NFKC", s)
 
 if __name__ == "__main__":
     d, rec_dir, out = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])
     (out / "img").mkdir(parents=True, exist_ok=True)
-    th, _, table, _, jobs = run_ml.setup_public(d, MONTHS.split(","), {"1", "2", "3", "4", "5"})
+    TH, _, TABLE, _, jobs = run_ml.setup_public(d, MONTHS.split(","), {"1", "2", "3", "4", "5"})
     pool, typed_pool, info_all = [], [], {}
-    for pdf, name in jobs:
+    SETC = len(sys.argv) > 6; big = 0
+    if SETC: DPI = 400
+    with Pool(4) as mp: reads = mp.map(read_page_glyphs, jobs, chunksize=1)
+    for (pdf, name), (got, info) in zip(jobs, reads):
         rec = json.load(open(rec_dir / f"{name}.json"))
-        got = []
-        info = {}
-        read_page.read(pdf, table, th, info=info, fallback=lambda b, c: got.append((b[:4], c)) or "x")
         info_all[name] = info
         assert [c for _, c in got] == [g[0] for g in rec["glyphs"]], name   # same reading as the record
         boxes = [c for l in json.load(open(d / f"{name}-truth.json"))["lines"] for c in l["chars"]]
         for i, ((bb, t), g) in enumerate(zip(got, rec["glyphs"])):
-            if t is not None: continue
+            if t is not None or (SETC and footer(bb)): continue
             m = g[1][BETA][0]
             tc = truth_char(boxes, bb)
+            if SETC and too_big(boxes, bb): tc = None; big += 1
             item = {"page": name, "glyph": i, "bbox": [round(v, 2) for v in bb], "truth": tc}
             if m != ml_knn2.NON:
                 pool.append({**item, "suggestion": m, "right": tc is not None and nfkc(m) == nfkc(tc)})
             if tc is not None: typed_pool.append(item)
     seed = int(sys.argv[4]) if len(sys.argv) > 4 else SEED
-    margin = 1 if len(sys.argv) > 5 else 3
+    margin = 0 if SETC else 1 if len(sys.argv) > 5 else 3
     if len(sys.argv) > 5:
-        seen = {(k["page"], k["glyph"]) for k in json.load(open(sys.argv[5]))}
+        seen = {(k["page"], k["glyph"]) for f in sys.argv[5:] for k in json.load(open(f))}
         pool = [p for p in pool if (p["page"], p["glyph"]) not in seen]
         typed_pool = [t for t in typed_pool if (t["page"], t["glyph"]) not in seen]
     rng = random.Random(seed)
@@ -81,5 +102,5 @@ if __name__ == "__main__":
     json.dump(key, open(out / "key.json", "w"), ensure_ascii=False, indent=1)
     json.dump({"seed": seed, "beta": BETA, "pages": len(jobs), "suggestions": len(pool), "right": len(right),
                "wrong": len(wrong), "wrong_not_a_character": sum(p["truth"] is None for p in wrong),
-               "typed_pool": len(typed_pool), "read_info": info_all}, open(out / "pool.json", "w"), ensure_ascii=False, indent=1)
+               "typed_pool": len(typed_pool), "too_big": big, "read_info": info_all}, open(out / "pool.json", "w"), ensure_ascii=False, indent=1)
     print(len(pool), len(right), len(wrong), len(typed_pool))

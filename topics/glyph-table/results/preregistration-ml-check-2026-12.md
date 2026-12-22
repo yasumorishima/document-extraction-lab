@@ -53,3 +53,38 @@ The owner asked Claude to check set B as well ("あなたがチェックして�
 set B's key. Set B is checked by **three independent fresh Claude subagents** (same instructions as set A, marked crops
 and suggestions only, key outside their folders), following the practice of 3 or more runs for AI arms.
 C1 and C2 are judged per run and reported for all three; C3 is not judged. A person's checking time stays unmeasured.
+
+## Addendum 4 (2026-12-22, before set C is built): the owner checks a fresh set C
+Sets A and B were both checked by AI and their wrong items are public, so a person's effort is still unmeasured.
+The check is prepared for the owner. Same pool, counts and shuffling as the original (32 right + 8 wrong + 20 typed), with:
+- seed 20261222; every glyph of sets A and B excluded.
+- A shape more than 1.5 em wide or high for the character box that holds its centre is labelled "not a character"
+  (set B's q20 was a title frame labelled as the letter under its centre).
+- No box over the glyph. The page puts a red bar above and below it, clear of the glyph (A's and B's boxes touched a
+  neighbour or the digit). Crops are rendered at 400 dpi instead of 200, and the page shows an enlarged view plus the line.
+- The page has a "back" button for slips of the finger. The last answer counts; a redone item keeps its first time and is
+  marked, and redone items are counted in the report.
+- Times over 120 s are treated as an interruption: left out of the medians and counted in the report. The device
+  (touch or not, window width) is recorded, because typing on a phone is slower than on a keyboard.
+- C1-C3 as written, with a person as the checker; C3 is judged on the median of all suggestion items (right and wrong)
+  against the median of the typed items.
+- The building session does not look at the key, and set C's key stays out of the repo and out of any report until the owner has
+  answered. One person, 60 items: a rough estimate, not a general claim.
+- Added 2026-12-22 after a first build and before any answer: page numbers at the foot of the page are left out of the pool. Their font
+  is not embedded, so on this machine they came out as shapes the truth does not have, and right readings counted as wrong
+  suggestions (9 in the pool). The filter is a small area at the foot (x 285-315 pt, y under 35 pt) and also drops a few
+  characters of the notes there. The set was drawn again with the same seed; the first draw was not shown to anyone.
+
+## Addendum 5 (2026-12-22, before any set-C answer): set C is answered through the API
+The owner asked Claude to answer set C through the API instead of answering it. So a person's time stays unmeasured, and
+**C3 is not judged**. What set C can add to sets A and B is whether a cheaper model is a good enough checker, and the cost.
+- `tools/check_ml_api.py`: one call per item with the enlarged glyph, its line and the suggestion, as on the check page. The key is
+  never given to the script. Opus 5.5, Sonnet 5.5 and Haiku 5.5, 3 runs each, effort high, no server-side fallback.
+- **D1**: C1 (at least 7 of 8 wrong suggestions caught) in all 3 runs of a model. **D2**: C2 (at most 2 of 32 right ones flagged) in
+  all 3 runs. A model "passes as a checker" only when it meets both.
+- Reported, no threshold: typed accuracy, cost per item, and a rough extrapolation of cost to all suggestions in the pool.
+- Broken replies (API error, cut off, not parsable) are counted and shown; a run with any broken reply on a suggestion item is
+  reported as incomplete, not scored as right or wrong.
+- Checked after the answers: every wrong-by-key item an arm misses or right-by-key item it flags is looked at in the image, and
+  label errors are reported beside the score, not corrected in it.
+- Cost cap for the batch: USD 5 (list price); the remainder of the owner's budget is about USD 33.

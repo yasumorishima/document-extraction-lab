@@ -1,0 +1,193 @@
+{
+ "seed": 20261222,
+ "beta": "2.0",
+ "pages": 30,
+ "suggestions": 11410,
+ "right": 11235,
+ "wrong": 175,
+ "wrong_not_a_character": 1,
+ "typed_pool": 11418,
+ "too_big": 17,
+ "read_info": {
+  "202606-p1": {
+   "skew": -0.0,
+   "turn": 0,
+   "unknown_share": 0.0965,
+   "held": false
+  },
+  "202606-p2": {
+   "skew": -0.0,
+   "turn": 0,
+   "unknown_share": 0.0066,
+   "held": false
+  },
+  "202606-p3": {
+   "skew": -0.0,
+   "turn": 0,
+   "unknown_share": 0.0008,
+   "held": false
+  },
+  "202606-p4": {
+   "skew": -0.0,
+   "turn": 0,
+   "unknown_share": 0.0007,
+   "held": false
+  },
+  "202606-p5": {
+   "skew": -0.0,
+   "turn": 0,
+   "unknown_share": 0.138,
+   "held": false
+  },
+  "202607-p1": {
+   "skew": -0.0,
+   "turn": 0,
+   "unknown_share": 0.0964,
+   "held": false
+  },
+  "202607-p2": {
+   "skew": -0.0,
+   "turn": 0,
+   "unknown_share": 0.0066,
+   "held": false
+  },
+  "202607-p3": {
+   "skew": -0.0,
+   "turn": 0,
+   "unknown_share": 0.0008,
+   "held": false
+  },
+  "202607-p4": {
+   "skew": -0.0,
+   "turn": 0,
+   "unknown_share": 0.0007,
+   "held": false
+  },
+  "202607-p5": {
+   "skew": -0.0,
+   "turn": 0,
+   "unknown_share": 0.1395,
+   "held": false
+  },
+  "202608-p1": {
+   "skew": -0.0,
+   "turn": 0,
+   "unknown_share": 0.0968,
+   "held": false
+  },
+  "202608-p2": {
+   "skew": -0.0,
+   "turn": 0,
+   "unknown_share": 0.0066,
+   "held": false
+  },
+  "202608-p3": {
+   "skew": -0.0,
+   "turn": 0,
+   "unknown_share": 0.0008,
+   "held": false
+  },
+  "202608-p4": {
+   "skew": -0.0,
+   "turn": 0,
+   "unknown_share": 0.0007,
+   "held": false
+  },
+  "202608-p5": {
+   "skew": -0.0,
+   "turn": 0,
+   "unknown_share": 0.138,
+   "held": false
+  },
+  "202609-p1": {
+   "skew": -0.0,
+   "turn": 0,
+   "unknown_share": 0.0973,
+   "held": false
+  },
+  "202609-p2": {
+   "skew": -0.0,
+   "turn": 0,
+   "unknown_share": 0.0066,
+   "held": false
+  },
+  "202609-p3": {
+   "skew": -0.0,
+   "turn": 0,
+   "unknown_share": 0.0008,
+   "held": false
+  },
+  "202609-p4": {
+   "skew": -0.0,
+   "turn": 0,
+   "unknown_share": 0.0007,
+   "held": false
+  },
+  "202609-p5": {
+   "skew": -0.0,
+   "turn": 0,
+   "unknown_share": 0.1387,
+   "held": false
+  },
+  "202610-p1": {
+   "skew": -0.0,
+   "turn": 0,
+   "unknown_share": 0.0973,
+   "held": false
+  },
+  "202610-p2": {
+   "skew": -0.0,
+   "turn": 0,
+   "unknown_share": 0.0066,
+   "held": false
+  },
+  "202610-p3": {
+   "skew": -0.0,
+   "turn": 0,
+   "unknown_share": 0.0008,
+   "held": false
+  },
+  "202610-p4": {
+   "skew": -0.0,
+   "turn": 0,
+   "unknown_share": 0.0007,
+   "held": false
+  },
+  "202610-p5": {
+   "skew": -0.0,
+   "turn": 0,
+   "unknown_share": 0.1376,
+   "held": false
+  },
+  "202611-p1": {
+   "skew": -0.0,
+   "turn": 0,
+   "unknown_share": 0.617,
+   "held": true
+  },
+  "202611-p2": {
+   "skew": -0.0,
+   "turn": 0,
+   "unknown_share": 0.846,
+   "held": true
+  },
+  "202611-p3": {
+   "skew": -0.0,
+   "turn": 0,
+   "unknown_share": 0.8815,
+   "held": true
+  },
+  "202611-p4": {
+   "skew": -0.0,
+   "turn": 0,
+   "unknown_share": 0.8598,
+   "held": true
+  },
+  "202611-p5": {
+   "skew": -0.0,
+   "turn": 0,
+   "unknown_share": 0.4137,
+   "held": true
+  }
+ }
+}

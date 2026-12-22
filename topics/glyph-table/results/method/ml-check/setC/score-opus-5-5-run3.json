@@ -1,0 +1,496 @@
+{
+ "wrong_caught": 8,
+ "wrong_total": 8,
+ "wrong_fix_right": 8,
+ "right_flagged": 0,
+ "right_total": 32,
+ "typed_right": 20,
+ "typed_wrong": 0,
+ "typed_non": 0,
+ "typed_unknown": 0,
+ "typed_total": 20,
+ "items": [
+  {
+   "id": "q01",
+   "kind": "suggest",
+   "truth": "0",
+   "suggestion": "0",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  },
+  {
+   "id": "q02",
+   "kind": "suggest",
+   "truth": "◇",
+   "suggestion": "金",
+   "right": false,
+   "verdict": "wrong",
+   "fix": "◇"
+  },
+  {
+   "id": "q03",
+   "kind": "suggest",
+   "truth": "4",
+   "suggestion": "4",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  },
+  {
+   "id": "q04",
+   "kind": "suggest",
+   "truth": "「",
+   "suggestion": "「",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  },
+  {
+   "id": "q05",
+   "kind": "type",
+   "truth": "8",
+   "typed": "8"
+  },
+  {
+   "id": "q06",
+   "kind": "type",
+   "truth": "人",
+   "typed": "人"
+  },
+  {
+   "id": "q07",
+   "kind": "type",
+   "truth": "7",
+   "typed": "7"
+  },
+  {
+   "id": "q08",
+   "kind": "suggest",
+   "truth": "6",
+   "suggestion": "6",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  },
+  {
+   "id": "q09",
+   "kind": "suggest",
+   "truth": "3",
+   "suggestion": "3",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  },
+  {
+   "id": "q10",
+   "kind": "suggest",
+   "truth": "n",
+   "suggestion": "n",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  },
+  {
+   "id": "q11",
+   "kind": "type",
+   "truth": "9",
+   "typed": "9"
+  },
+  {
+   "id": "q12",
+   "kind": "suggest",
+   "truth": "集",
+   "suggestion": "歳",
+   "right": false,
+   "verdict": "wrong",
+   "fix": "集"
+  },
+  {
+   "id": "q13",
+   "kind": "suggest",
+   "truth": "致",
+   "suggestion": "致",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  },
+  {
+   "id": "q14",
+   "kind": "type",
+   "truth": "7",
+   "typed": "7"
+  },
+  {
+   "id": "q15",
+   "kind": "suggest",
+   "truth": "0",
+   "suggestion": "0",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  },
+  {
+   "id": "q16",
+   "kind": "suggest",
+   "truth": "a",
+   "suggestion": "a",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  },
+  {
+   "id": "q17",
+   "kind": "suggest",
+   "truth": "0",
+   "suggestion": "0",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  },
+  {
+   "id": "q18",
+   "kind": "type",
+   "truth": "6",
+   "typed": "6"
+  },
+  {
+   "id": "q19",
+   "kind": "type",
+   "truth": "う",
+   "typed": "う"
+  },
+  {
+   "id": "q20",
+   "kind": "suggest",
+   "truth": "0",
+   "suggestion": "0",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  },
+  {
+   "id": "q21",
+   "kind": "suggest",
+   "truth": "等",
+   "suggestion": "考",
+   "right": false,
+   "verdict": "wrong",
+   "fix": "等"
+  },
+  {
+   "id": "q22",
+   "kind": "type",
+   "truth": "t",
+   "typed": "t"
+  },
+  {
+   "id": "q23",
+   "kind": "type",
+   "truth": "s",
+   "typed": "s"
+  },
+  {
+   "id": "q24",
+   "kind": "suggest",
+   "truth": "e",
+   "suggestion": "e",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  },
+  {
+   "id": "q25",
+   "kind": "suggest",
+   "truth": "準",
+   "suggestion": "単",
+   "right": false,
+   "verdict": "wrong",
+   "fix": "準"
+  },
+  {
+   "id": "q26",
+   "kind": "suggest",
+   "truth": "0",
+   "suggestion": "0",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  },
+  {
+   "id": "q27",
+   "kind": "type",
+   "truth": "3",
+   "typed": "3"
+  },
+  {
+   "id": "q28",
+   "kind": "suggest",
+   "truth": "i",
+   "suggestion": "i",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  },
+  {
+   "id": "q29",
+   "kind": "type",
+   "truth": "9",
+   "typed": "9"
+  },
+  {
+   "id": "q30",
+   "kind": "type",
+   "truth": "s",
+   "typed": "s"
+  },
+  {
+   "id": "q31",
+   "kind": "suggest",
+   "truth": "然",
+   "suggestion": "然",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  },
+  {
+   "id": "q32",
+   "kind": "suggest",
+   "truth": "集",
+   "suggestion": "東",
+   "right": false,
+   "verdict": "wrong",
+   "fix": "集"
+  },
+  {
+   "id": "q33",
+   "kind": "suggest",
+   "truth": "9",
+   "suggestion": "9",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  },
+  {
+   "id": "q34",
+   "kind": "suggest",
+   "truth": "6",
+   "suggestion": "6",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  },
+  {
+   "id": "q35",
+   "kind": "suggest",
+   "truth": "6",
+   "suggestion": "6",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  },
+  {
+   "id": "q36",
+   "kind": "suggest",
+   "truth": "0",
+   "suggestion": "0",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  },
+  {
+   "id": "q37",
+   "kind": "type",
+   "truth": "）",
+   "typed": "）"
+  },
+  {
+   "id": "q38",
+   "kind": "suggest",
+   "truth": "9",
+   "suggestion": "9",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  },
+  {
+   "id": "q39",
+   "kind": "type",
+   "truth": "6",
+   "typed": "6"
+  },
+  {
+   "id": "q40",
+   "kind": "suggest",
+   "truth": "e",
+   "suggestion": "e",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  },
+  {
+   "id": "q41",
+   "kind": "suggest",
+   "truth": "7",
+   "suggestion": "7",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  },
+  {
+   "id": "q42",
+   "kind": "type",
+   "truth": "3",
+   "typed": "3"
+  },
+  {
+   "id": "q43",
+   "kind": "type",
+   "truth": "7",
+   "typed": "7"
+  },
+  {
+   "id": "q44",
+   "kind": "suggest",
+   "truth": "g",
+   "suggestion": "g",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  },
+  {
+   "id": "q45",
+   "kind": "suggest",
+   "truth": "国",
+   "suggestion": "国",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  },
+  {
+   "id": "q46",
+   "kind": "suggest",
+   "truth": "と",
+   "suggestion": "と",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  },
+  {
+   "id": "q47",
+   "kind": "suggest",
+   "truth": "調",
+   "suggestion": "国",
+   "right": false,
+   "verdict": "wrong",
+   "fix": "調"
+  },
+  {
+   "id": "q48",
+   "kind": "type",
+   "truth": "す",
+   "typed": "す"
+  },
+  {
+   "id": "q49",
+   "kind": "type",
+   "truth": "p",
+   "typed": "p"
+  },
+  {
+   "id": "q50",
+   "kind": "suggest",
+   "truth": "6",
+   "suggestion": "6",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  },
+  {
+   "id": "q51",
+   "kind": "suggest",
+   "truth": "5",
+   "suggestion": "8",
+   "right": false,
+   "verdict": "wrong",
+   "fix": "5"
+  },
+  {
+   "id": "q52",
+   "kind": "suggest",
+   "truth": "d",
+   "suggestion": "d",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  },
+  {
+   "id": "q53",
+   "kind": "suggest",
+   "truth": "0",
+   "suggestion": "0",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  },
+  {
+   "id": "q54",
+   "kind": "type",
+   "truth": "者",
+   "typed": "者"
+  },
+  {
+   "id": "q55",
+   "kind": "suggest",
+   "truth": "等",
+   "suggestion": "算",
+   "right": false,
+   "verdict": "wrong",
+   "fix": "等"
+  },
+  {
+   "id": "q56",
+   "kind": "type",
+   "truth": "4",
+   "typed": "4"
+  },
+  {
+   "id": "q57",
+   "kind": "suggest",
+   "truth": "3",
+   "suggestion": "3",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  },
+  {
+   "id": "q58",
+   "kind": "suggest",
+   "truth": "o",
+   "suggestion": "o",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  },
+  {
+   "id": "q59",
+   "kind": "suggest",
+   "truth": "1",
+   "suggestion": "1",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  },
+  {
+   "id": "q60",
+   "kind": "suggest",
+   "truth": "e",
+   "suggestion": "e",
+   "right": true,
+   "verdict": "ok",
+   "fix": null
+  }
+ ],
+ "C1_pass": true,
+ "C2_pass": true
+}
