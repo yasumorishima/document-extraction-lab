@@ -9,7 +9,7 @@ Usage:
   python run_checked.py score <out.json> <set.json> ...
 set.json: {"name", "records": dir, "pdf": "<path with {name}>", "truth": "<path with {name}>", "months": regex or null, "kind": "public" | "sample", "nfkc": bool}
 """
-import glob, json, re, subprocess, sys, tempfile, threading, time, unicodedata
+import glob, json, math, re, subprocess, sys, tempfile, threading, time, unicodedata
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from multiprocessing import Pool
@@ -19,6 +19,35 @@ sys.path.insert(0, str(here)); sys.path.insert(0, str(here.parent / "tools"))
 BASE = 0xF0000
 MODEL = "claude-haiku-5-5"
 
+# Round 2 (2026-12-22, results/preregistration-checked2-2026-12.md). A set with "round": 2 leaves look-alikes as "?" without
+# asking and marks the glyph with "mark" instead of the red bars above and below it.
+LOOKALIKE = {unicodedata.normalize("NFKC", c) for c in
+             "Il|!" "一ー-―—–−二ニ=三ミ~〜" "ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ" "あいうえおつやゆよわアイウエオツヤユヨワカケ"
+             "力カ口ロ夕タ工エ八ハ卜トヘへべベぺペ"}
+HEADS = {
+    "dim": "画像は公的資料や表の一部です。上段は拡大、下段は同じ字を含む前後の行です。どちらも、黒く濃い字 1 つが対象で、薄い灰色の字は前後の文字です。\n",
+    "arrow": "画像は公的資料や表の一部です。上段は拡大、下段は同じ字を含む前後の行です。どちらも、赤い三角が下から指している字 1 つが対象です。三角は印で、字の一部ではありません。\n"}
+
+def marked(im, box, mark, span, W, H):
+    """One view of the glyph: 'dim' greys everything outside its box, 'arrow' puts a small red triangle below it."""
+    from PIL import Image, ImageDraw
+    x, y, w, h = box; im = im.copy()
+    if mark == "dim":
+        inner = im.crop((x - 1, y - 1, x + w + 1, y + h + 1)); im = im.point(lambda v: 255 - (255 - v) * 3 // 10); im.paste(inner, (x - 1, y - 1))
+    k = min(W / (span * 400 / 72 + w), (H - 36) / h); cx, cy = x + w / 2, y + h / 2
+    out = Image.new("RGB", (W, H), "white")
+    out.paste(im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS), (round(W / 2 - cx * k), round(H / 2 - cy * k)))
+    if mark == "arrow":
+        b = H / 2 + h * k / 2 + 5; ImageDraw.Draw(out).polygon([(W / 2, b), (W / 2 - 7, b + 12), (W / 2 + 7, b + 12)], fill="#e0302b")
+    return out
+
+def picture2(im, box, mark):
+    import base64, io
+    from PIL import Image
+    out = Image.new("RGB", (800, 350), "#888888")
+    out.paste(marked(im, box, mark, 44, 800, 220), (0, 0)); out.paste(marked(im, box, mark, 150, 800, 124), (0, 226))
+    f = io.BytesIO(); out.save(f, "PNG"); return base64.standard_b64encode(f.getvalue()).decode()
+
 def read_one(job):
     import read_page
     pdf, name = job; items = []
@@ -27,6 +56,15 @@ def read_one(job):
     q = [i for i, (_, c) in enumerate(items) if c is None]
     ml = dict(zip(q, (r[0] for r in KNN.classify_many([items[i][0] for i in q])))) if q else {}
     import ml_knn2
+    # boxes are in the straightened page; turn them back so that they point at the glyph on the original one (fixed 2026-12-22)
+    tilt = info.get("skew") or 0; items = [(b[:4], c) for b, c in items]
+    if info.get("turn"): raise ValueError(f"{name}: page turned by {info['turn']}, boxes not mapped back")
+    if abs(tilt) > read_page.SKEW_MIN_DEG:
+        co, si = math.cos(math.radians(tilt)), math.sin(math.radians(tilt)); back = []
+        for b, c in items:
+            x, y, w, h = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2, b[2] - b[0], b[3] - b[1]
+            X, Y = co * x - si * y, si * x + co * y; back.append(([X - w / 2, Y - h / 2, X + w / 2, Y + h / 2], c))
+        items = back
     recs = [[c, None if ml.get(i) in (None, ml_knn2.NON) else ml[i], [round(v, 2) for v in b[:4]]] for i, (b, c) in enumerate(items)]
     json.dump({"text": text, "info": info, "glyphs": recs}, open(OUT / f"{name}.json", "w"), ensure_ascii=False)
     return name
@@ -37,14 +75,15 @@ def pages(s):
     for p in sorted(glob.glob(f"{s['records']}/*.json")):
         name = Path(p).stem
         if s.get("months") and not re.match(s["months"], name): continue
-        yield name, json.load(open(p))
+        rec = json.load(open(p)); rec["name"] = name; yield name, rec
 
 def path(s, key, name):
     if s["kind"] == "sample": pre, ym = name.rsplit("-2026-", 1); return s[key].format(prefix=pre, ym="2026-" + ym)
     return s[key].format(name=name)
 
 def todo(s, rec):
-    return [i for i, (t, m, b) in enumerate(rec["glyphs"]) if t is None and m and not (s["kind"] == "public" and footer(b))]
+    return [i for i, (t, m, b) in enumerate(rec["glyphs"]) if t is None and m and not (s["kind"] == "public" and footer(b))
+            and not (s.get("round") == 2 and nf(m) in LOOKALIKE) and (s.get("only") is None or i in s["only"].get(rec["name"], ()))]
 
 def ask(cap, sets):
     import anthropic, check_ml_api as api
@@ -53,7 +92,7 @@ def ask(cap, sets):
     client = anthropic.Anthropic(max_retries=8); spent = 0.0; lock = threading.Lock(); pi, po = api.PRICE[MODEL]
     for s in sets:
         for name, rec in pages(s):
-            dest = Path(s["records"]) / "haiku" / f"{name}.json"; dest.parent.mkdir(exist_ok=True)
+            dest = Path(s["records"]) / s.get("replies", "haiku") / f"{name}.json"; dest.parent.mkdir(exist_ok=True)
             got = json.load(open(dest)) if dest.exists() else {}
             idx = [i for i in todo(s, rec) if str(i) not in got]
             if idx and spent < cap:
@@ -68,12 +107,14 @@ def ask(cap, sets):
                     x0, y0, x1, y1 = rec["glyphs"][i][2]
                     L, T = int(max(0, x0 - 90) * k), int(max(0, H - y1 - 14) * k); R, B = int((x1 + 90) * k), int((H - y0 + 14) * k)
                     crop = im.crop((L, T, R, B)); f = Crop(crop)
-                    pic = api.picture(f, {"img": "x", "box": [round(x0 * k) - L, round((H - y1) * k) - T, round((x1 - x0) * k), round((y1 - y0) * k)]})
+                    box = [round(x0 * k) - L, round((H - y1) * k) - T, round((x1 - x0) * k), round((y1 - y0) * k)]
+                    pic = picture2(crop, box, s["mark"]) if s.get("round") == 2 else api.picture(f, {"img": "x", "box": box})
+                    prompt = api.SUGGEST.replace(api.HEAD, HEADS[s["mark"]]) if s.get("round") == 2 else api.SUGGEST
                     sug = rec["glyphs"][i][1]; out = {"suggestion": sug}
                     try:
                         r = client.messages.create(model=MODEL, max_tokens=4000, thinking={"type": "adaptive"}, output_config={"effort": "high"},
                             messages=[{"role": "user", "content": [{"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": pic}},
-                                                                   {"type": "text", "text": api.SUGGEST.format(s=sug)}]}])
+                                                                   {"type": "text", "text": prompt.format(s=sug)}]}])
                         u = r.usage; out.update(usd=round((u.input_tokens * pi + u.output_tokens * po) / 1e6, 7), served=r.model, stop=r.stop_reason)
                         text = "".join(b.text for b in r.content if b.type == "text")
                         try: out.update(api.parse(text, "suggest"))
@@ -91,7 +132,7 @@ class Crop:
     def __init__(self, im): import io; self.f = io.BytesIO(); im.save(self.f, "PNG")
     def __truediv__(self, _): self.f.seek(0); return self.f
 
-ARMS = ("table", "ml", "checked", "checked_fix")
+ARMS = ("table", "ml", "rule", "checked", "checked_fix")   # rule: suggestions without look-alikes, no AI check
 def nf(c): return unicodedata.normalize("NFKC", c)
 
 def final(s, arm, i, g, hk):
@@ -99,6 +140,7 @@ def final(s, arm, i, g, hk):
     if t: return t
     if arm == "table" or not m or (s["kind"] == "public" and footer(b)): return "?"
     if arm == "ml": return m
+    if arm == "rule": return "?" if nf(m) in LOOKALIKE else m
     a = hk.get(str(i), {})
     if a.get("verdict") == "ok": return m
     f = a.get("fix")
@@ -107,7 +149,7 @@ def final(s, arm, i, g, hk):
 def one_page(job):
     from score_text import score, bag
     from make_check_set import truth_char
-    s, name, rec = job; tr = path(s, "truth", name); hk_p = Path(s["records"]) / "haiku" / f"{name}.json"
+    s, name, rec = job; tr = path(s, "truth", name); hk_p = Path(s["records"]) / s.get("replies", "haiku") / f"{name}.json"
     hk = json.load(open(hk_p)) if hk_p.exists() else {}
     boxes = [c for l in json.load(open(tr))["lines"] for c in l["chars"]]; out = {}
     done = all(str(i) in hk for i in todo(s, rec))

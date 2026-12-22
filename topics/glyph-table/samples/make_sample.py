@@ -22,6 +22,7 @@ Options (after the positional arguments, all off by default):
                    points above the right one ("the" -> "wkh" for N=3): a broken text layer that looks like text.
                    N=0 writes a correct ToUnicode (a normal, extractable text layer)
   --keep-space     (with --tounicode-shift) map the space glyph to a space, shift only the other glyphs
+  --seed=N         other amounts, item choices and jitter noise (default 0 = the original samples)
   --notes=N        (English) N lines of fixed self-made English sentences under the total (a longer page)
   --stable-codes   (font mode) keep each glyph's code from month to month; by default
                    every file numbers its glyphs afresh in first-use order, as print drivers do
@@ -42,7 +43,8 @@ OUT = Path(sys.argv[1]); MODE = sys.argv[2] if len(sys.argv) > 2 else "outline"
 PREFIX = OPTS.get("prefix", MODE)
 MONTHS = int(sys.argv[3]) if len(sys.argv) > 3 else 3
 JITTER = float(sys.argv[4]) if len(sys.argv) > 4 else 0.0
-NOISE = random.Random(7)
+SEED = int(OPTS.get("seed", 0))   # 0 = the original samples
+NOISE = random.Random(7 + SEED)
 tt = TTFont(FONT); gs = tt.getGlyphSet(); cmap = tt.getBestCmap(); UPM = tt["head"].unitsPerEm
 VERTICAL = "vertical" in OPTS
 VERT = {}                       # glyph -> its vertical form (GSUB 'vert')
@@ -269,7 +271,7 @@ EXTRA[9] = ["Note: rate 10% applies", "Credit: -1,200 (returned item)"]
 EXTRA[11] = ["Note: rate 10% applies", "Ref #Q7; next visit Dec. 3rd"]
 QUOTE_LINE = 'Item "Desk lamp" isn\'t listed' if LANG == "en" else "品名「デスクライト」は'未掲載'"
 for m in range(1, MONTHS + 1):
-    r = random.Random(2026 * 100 + m)
+    r = random.Random(2026 * 100 + m + SEED * 1000003)
     if "stable-codes" not in OPTS: USED.clear()
     extra = (EXTRA_JA if LANG == "ja" else EXTRA)[m] + ([QUOTE_LINE] if QUOTES else [])
     content, truth = (page_ja if LANG == "ja" else page)(2026, m, r, extra)
