@@ -132,3 +132,9 @@ Added 2026-11-28 from Anthropic, "Migrating our Messages API to Rust" (2026-11-2
 4. (Done 2026-11-22) Public. Do not push anything based on the old history (re-clone if a working copy predates `71d8c11`).
 6. (Posted 2026-11-24) docling #2963 comment 7120958919 (https://github.com/docling-project/docling/issues/2963#issuecomment-7120958919). Do not reply to responses without the owner's OK.
 
+
+## 一時ファイルの置き方（2026-12-20）
+
+- 一時ファイル（確認用スクリプト・画面写真・ログ・PR の本文の下書き）はリポジトリに置かず、セッションの一時フォルダ（クラウドは scratchpad、ローカルは決めた作業用フォルダ）に置く。
+- 一時フォルダの直下にはファイルを置かない。`tasks/<作業名>/` を作り、その中だけに置く。何度も使う道具は `bin/`、終わった作業は `archive/` に移す。
+- 一時フォルダの `README.md` にこの決まりを書いておき、作業の前に読む。
