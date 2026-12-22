@@ -53,3 +53,20 @@ The owner asked Claude to check set B as well ("あなたがチェックして�
 set B's key. Set B is checked by **three independent fresh Claude subagents** (same instructions as set A, marked crops
 and suggestions only, key outside their folders), following the practice of 3 or more runs for AI arms.
 C1 and C2 are judged per run and reported for all three; C3 is not judged. A person's checking time stays unmeasured.
+
+## Addendum 4 (2026-12-22, before set C is built): the owner checks a fresh set C
+Sets A and B were both checked by AI and their wrong items are public, so a person's effort is still unmeasured.
+The check is prepared for the owner. Same pool, counts and shuffling as the original (32 right + 8 wrong + 20 typed), with:
+- seed 20261222; every glyph of sets A and B excluded.
+- A shape more than 1.5 em wide or high for the character box that holds its centre is labelled "not a character"
+  (set B's q20 was a title frame labelled as the letter under its centre).
+- No box over the glyph. The page puts a red bar above and below it, clear of the glyph (A's and B's boxes touched a
+  neighbour or the digit). Crops are rendered at 400 dpi instead of 200, and the page shows an enlarged view plus the line.
+- The page has a "back" button for slips of the finger. The last answer counts; a redone item keeps its first time and is
+  marked, and redone items are counted in the report.
+- Times over 120 s are treated as an interruption: left out of the medians and counted in the report. The device
+  (touch or not, window width) is recorded, because typing on a phone is slower than on a keyboard.
+- C1-C3 as written, with a person as the checker; C3 is judged on the median of all suggestion items (right and wrong)
+  against the median of the typed items.
+- The building session does not look at the key, and set C's key stays out of the repo and out of any report until the owner has
+  answered. One person, 60 items: a rough estimate, not a general claim.
