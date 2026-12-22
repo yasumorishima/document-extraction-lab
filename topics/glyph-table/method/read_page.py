@@ -143,6 +143,43 @@ def add(table, b, c, th, bars=False):
     else:
         table.append([b, "?" if bars and c not in BARS and solid(b) else c, 1, {c}, 1.0])
 
+LOW, MID = set(".．,，、。"), set("・･-－‐―—–")          # small marks a drawing can look like: on the baseline / at mid height
+
+def alone(items):
+    """Added 2026-12-22 (results/preregistration-dots-2026-12.md). items = [(box, char or None)]; returns the indexes of small marks (LOW, MID)
+    that have no character beside them on their line. A mark counts as beside a character that is accepted and at least DOT_RATIO times as high as
+    the mark is thick, when the gap is at most DOT_GAP times the character's height and the mark sits where such a mark is printed. A row of
+    the same mark (leaders "・・・・") is kept when one of its marks is beside a character."""
+    small = LOW | MID; cells = {}
+    for i, (b, c) in enumerate(items):
+        if c is None or c in small: continue
+        h = b[3] - b[1]
+        for gx in range(int((b[0] - DOT_GAP * h) // DOT_CELL), int((b[2] + DOT_GAP * h) // DOT_CELL) + 1):
+            for gy in range(int((b[1] - h) // DOT_CELL), int((b[3] + h) // DOT_CELL) + 1): cells.setdefault((gx, gy), []).append(i)
+    marks = [i for i, (b, c) in enumerate(items) if c in small]; ok = set()
+    for i in marks:
+        b, c = items[i]; cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+        for j in cells.get((int(cx // DOT_CELL), int(cy // DOT_CELL)), ()):
+            n = items[j][0]; h = n[3] - n[1]
+            if h < DOT_RATIO * (b[3] - b[1]) or max(n[0] - b[2], b[0] - n[2]) > DOT_GAP * h or (n[0] < cx < n[2]): continue
+            lo, hi = DOT_LOW if c in LOW else DOT_MID
+            if lo <= (cy - n[1]) / h <= hi: ok.add(i); break
+    rows = {}
+    for i in marks: rows.setdefault((items[i][1], round((items[i][0][1] + items[i][0][3]) / 2)), []).append(i)
+    todo = list(ok)
+    while todo:                                        # leaders: walk along equal marks at the same height
+        i = todo.pop(); b, c = items[i]; y = round((b[1] + b[3]) / 2)
+        for j in (j for dy in (-1, 0, 1) for j in rows.get((c, y + dy), ())):
+            a = items[j][0]
+            if j not in ok and abs(a[1] - b[1]) < 0.3 and max(a[0] - b[2], b[0] - a[2]) < LEADER_GAP * (b[2] - b[0]): ok.add(j); todo.append(j)
+    out = [i for i in marks if i not in ok]
+    for i in list(out):                                # the voicing mark of an unknown "で" read as "、": the "て" it belongs to is not a character either
+        b = items[i][0]
+        out += [j for j, (n, c) in enumerate(items) if c is not None and j not in out and items[i][1] in "、。,，.．" and n[0] < (b[0] + b[2]) / 2 < n[2] and n[1] + 0.35 * (n[3] - n[1]) < (b[1] + b[3]) / 2 < n[3]]
+    return out
+DOT_CELL, DOT_GAP, DOT_RATIO, LEADER_GAP = 10.0, 1.2, 2.5, 8.0
+DOT_LOW, DOT_MID = (-0.25, 0.35), (0.2, 0.8)
+
 def build(pdf, truth_path, th, table=None):
     table = Table() if table is None else table
     gl, stray, per_fill = labelled_glyphs(pdf, truth_path)
@@ -278,13 +315,15 @@ def orientation(table, fills, th):
         if best is None or n > best[1]: best = (deg, n)
     return best[0]
 
-def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallback=None, scales=(1.0,)):
+def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallback=None, scales=(1.0,), beside=False):
     """info, if a dict, receives: turn (degrees the page was turned back), unknown_share, held.
     fallback (added 2026-12-02, off by default): called as fallback(bitmap, table_char or None) for
     every glyph; its return value is written instead of the table's character or "?".
     scales (added 2026-12-22): enlargements to try; the page is enlarged by the one under which the table accepts the most
     glyphs (a page printed on another paper size is the same page, shrunk). info["scale"] says which. Boxes are then in the
-    enlarged page."""
+    enlarged page.
+    beside (added 2026-12-22): small marks with no character beside them are written "?" (see `alone`). The share of "?" that
+    decides whether the page is held is measured before that."""
     fills, _ = glyphs.page_fills(pdf)
     tilt = skew(fills) if orient else None
     if tilt is not None and abs(tilt) > SKEW_MIN_DEG: fills = rotate(fills, -tilt)
@@ -311,6 +350,9 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
             if k >= 0:
                 s = glyphs.dice(table[k][0], b); flag = risky(table, b, k, s, thin)
             items.append((b, k, flag))
+    unknown = sum(k < 0 for _, k, _ in items) / max(1, len(items))
+    if beside:
+        for i in alone([(b, None if k < 0 else table[k][1]) for b, k, _ in items]): items[i] = (items[i][0], -1, False)
     # rows top to bottom, each left to right; vertical writing: columns right to left, each top to bottom
     across = (lambda b: -(b[0] + b[2]) / 2) if vertical else (lambda b: -(b[1] + b[3]) / 2)
     along = (lambda b: -b[3]) if vertical else (lambda b: b[0])
@@ -321,7 +363,6 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
         if top is None or c - top > 6: rows.append([]); top = c
         rows[-1].append((b, k, flag))
     if info is not None:
-        unknown = sum(k < 0 for _, k, _ in items) / max(1, len(items))
         big = tilt is not None and abs(tilt) > SKEW_HOLD_DEG
         info.update(skew=None if tilt is None else round(tilt, 3), turn=deg, scale=round(zoom, 4), unknown_share=round(unknown, 4),
                     held=unknown > HOLD or big)

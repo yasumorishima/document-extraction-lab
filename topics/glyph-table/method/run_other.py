@@ -1,11 +1,13 @@
 """The table on other public reports, issue by issue (added 2026-12-22).
-Pre-registration: results/preregistration-other-2026-12.md.
+Pre-registration: results/preregistration-other-2026-12.md (and preregistration-dots-2026-12.md for --beside).
 Usage: python run_other.py <prepared-dir> <out.json> <issue 1> <issue 2> ...     (issue = file prefix, oldest first, e.g. geppo-202605)
 The table is built from issue 1; every later issue is read. No setting is chosen per report: TH and TOL are the values of the population report.
 Arms: once = the table of issue 1. plain = once, without undoing a change of paper size. grow = after each issue is read, its glyphs are confirmed
 (here from the text layer) and added, so issue n is read with a table from issues 1 .. n-1.
+--beside (results/preregistration-dots-2026-12.md): arms once+ and grow+ as well, = small marks need a character beside them, and a shape too big to be
+the small mark whose box it lies in is not labelled as that mark. ITEMS=<dir> also stores every glyph read.
 """
-import glob, json, re, sys, time
+import glob, json, os, pickle, re, sys, time
 from collections import Counter
 from multiprocessing import Pool
 from pathlib import Path
@@ -42,22 +44,31 @@ def labels_scaled(job):
     old = glyphs.page_fills; glyphs.page_fills = lambda p: (seen(p, z), 0)
     try:
         with tempfile.NamedTemporaryFile("w", suffix=".json") as f:
-            json.dump(t, f); f.flush(); gl, stray, per = read_page.labelled_glyphs(pdf, f.name)
+            json.dump(t, f); f.flush(); gl, stray, per = read_page.labelled_glyphs(pdf, f.name, with_size=True)
     finally: glyphs.page_fills = old
-    return gl, per
+    return [(b, c[0], c[0] in read_page.LOW | read_page.MID and b[3] - b[1] > 0.4 * c[1]) for b, c in gl], per
 
-def extend(table, labelled):
+def broken(r, n):
+    """The page was read (not held) but its text layer says something else for more than 5% of the characters: the text layer is wrong, not the
+    shapes (a person labelling from the print would not be misled), so its labels are not added."""
+    p = r["pages"][n].get("grow+", r["pages"][n].get("once+")); arm = "grow+" if "grow+" in r["pages"][n] else "once+"
+    bad = sum(1 for w in r["wrong"].get(arm, []) if w[0] == n and w[2] is not None); n_read = p["glyphs"] - p["q_character"] - p["q_not_character"]
+    if p["held"] or bad <= 0.05 * n_read: return False
+    r.setdefault("text_layer_not_used", []).append(n); return True
+
+def extend(table, labelled, plus=False):
     for gl, per in labelled:
         if per and max(per) > 1: table.one_per_fill = False
-        for b, c in gl: read_page.add(table, b, c, TH, bars=True)
+        for b, c, big in gl: read_page.add(table, b, "?" if plus and big else c, TH, bars=True)
     return table
 
 def read_one(job):
-    from score_text import bag
+    from score_text import bag, norm, _prep
     from make_check_set import truth_char
     pdf, arm, scales = job; tr = pdf.replace("-outline.pdf", "-truth.json"); items = []; info = {}
     def fb(b, c): items.append((b[:4], c)); return c or "?"
-    text, _ = read_page.read(pdf, TABLE[arm], TH, info=info, fallback=fb, scales=scales)
+    text, _ = read_page.read(pdf, TABLE[arm], TH, info=info, fallback=fb, scales=scales, beside=arm.endswith("+"))
+    if os.environ.get("ITEMS"): pickle.dump((items, info), open(f"{os.environ['ITEMS']}/{Path(pdf).name[:-12]}{arm}.pickle", "wb"))
     b = bag(text, tr, nfkc=True, loose=True)
     boxes = [x for l in json.load(open(tr))["lines"] for x in l["chars"]]; z = info["scale"]; wrong = []; blank = Counter(); left = Counter()
     w, h = [float(v) for v in re.search(rb"/MediaBox\s*\[\s*[-\d.]+\s+[-\d.]+\s+([-\d.]+)\s+([-\d.]+)", open(pdf, "rb").read()).groups()]
@@ -66,15 +77,20 @@ def read_one(job):
         bx = [bx[0] / z + dx, bx[1] / z + dy, bx[2] / z + dx, bx[3] / z + dy]; t = truth_char(boxes, bx)
         if ch is None: blank["not a character" if t is None else "character"] += 1; left[t] += t is not None
         elif t is None or nf(t) != nf(ch): wrong.append([ch, t, [round(v, 2) for v in bx]])
-    return Path(pdf).name[:-12], arm, {"over": b["over"], "q": b["unassigned"], "short": b["short"], "truth_chars": b["truth_chars"], "glyphs": len(items),
+    # the same count character by character: bag() joins the text first, and NFKC then joins a half-width kana and its voicing mark when they
+    # happen to be neighbours in one of the two texts only (2 "extra" characters on a page that was read right)
+    one = lambda c: norm(_prep(c, True, True)); over_char = sum((Counter(one(c) for _, c in items if c) - Counter(one(x[0]) for x in boxes)).values())
+    return Path(pdf).name[:-12], arm, {"over": b["over"], "over_char": over_char, "q": b["unassigned"], "short": b["short"], "truth_chars": b["truth_chars"], "glyphs": len(items),
         "q_character": blank["character"], "q_not_character": blank["not a character"],
         "held": info["held"], "turn": info["turn"], "skew": info["skew"], "scale": z, "left": dict(left.most_common(40)), "wrong": wrong}
 
 if __name__ == "__main__":
-    d, out, issues = Path(sys.argv[1]), sys.argv[2], sys.argv[3:]; t0 = time.time(); W = 4
+    PLUS = "--beside" in sys.argv; sys.argv = [a for a in sys.argv if a != "--beside"]
+    d, out, issues = Path(sys.argv[1]), sys.argv[2], sys.argv[3:]; t0 = time.time(); W = int(os.environ.get("W", 4))
     H = height(pages(d, issues[0])[0])
     with Pool(W) as p: lab = p.map(labels_scaled, [(x, 1.0) for x in pages(d, issues[0])], chunksize=1)
     base = extend(read_page.Table(), lab); TABLE = {"once": base, "plain": base, "grow": read_page.copy(base)}
+    if PLUS: TABLE["once+"] = extend(read_page.Table(), lab, True); TABLE["grow+"] = read_page.copy(TABLE["once+"])
     res = {"threshold": TH, "size_tol_px": TOL, "first": issues[0], "table": len(base), "table_ambiguous": ["".join(sorted(e[3])) for e in base if e[1] == "?"],
            "first_glyphs": sum(len(g) for g, _ in lab), "issues": {}}
     for ym in issues[1:]:
@@ -83,6 +99,7 @@ if __name__ == "__main__":
             jobs.append((p, "once", sc[p]))
             if len(sc[p]) > 1: jobs.append((p, "plain", (1.0,)))
             if ym != issues[1]: jobs.append((p, "grow", sc[p]))
+            if PLUS: jobs += [(p, a, sc[p]) for a in ("once+", "grow+")[:1 if ym == issues[1] else 2]]
         with Pool(W) as pool:
             rows = pool.map(read_one, jobs, chunksize=1)
             zs = {n: r["scale"] for n, a, r in rows if a == "once"}
@@ -90,11 +107,11 @@ if __name__ == "__main__":
         r = {"pages": {}, "arms": {}, "wrong": {}}
         for n, a, x in rows:
             r["wrong"].setdefault(a, []).extend([[n, *w] for w in x.pop("wrong")]); r["pages"].setdefault(n, {})[a] = x
-        for a in ("once", "plain", "grow"):                             # where an arm is the same reading as "once", it is not read twice
-            x = [v.get(a, v["once"]) for v in r["pages"].values()]; r["arms"][a] = {k: sum(y[k] for y in x) for k in ("over", "q", "short", "truth_chars", "glyphs", "q_character", "q_not_character", "held")}
-            r["arms"][a]["wrong_by_position"] = sum(len([w for w in r["wrong"].get(a if a in v else "once", []) if w[0] == n]) for n, v in r["pages"].items())
-        n0 = len(TABLE["grow"]); extend(TABLE["grow"], lab); r["new_shapes"] = len(TABLE["grow"]) - n0; r["scales"] = sorted(set(zs.values())); res["issues"][ym] = r
+        for a in ("once", "plain", "grow") + (("once+", "grow+") if PLUS else ()):                             # where an arm is the same reading as "once", it is not read twice
+            f = "once+" if a[-1] == "+" else "once"; x = [v.get(a, v[f]) for v in r["pages"].values()]; r["arms"][a] = {k: sum(y[k] for y in x) for k in ("over", "over_char", "q", "short", "truth_chars", "glyphs", "q_character", "q_not_character", "held")}
+            r["arms"][a]["wrong_by_position"] = sum(len([w for w in r["wrong"].get(a if a in v else f, []) if w[0] == n]) for n, v in r["pages"].items())
+        n0 = len(TABLE["grow"]); extend(TABLE["grow"], lab); PLUS and extend(TABLE["grow+"], [l for l, p in zip(lab, ps) if not broken(r, Path(p).name[:-12])], True); r["new_shapes"] = len(TABLE["grow"]) - n0; r["scales"] = sorted(set(zs.values())); res["issues"][ym] = r
         json.dump(res, open(out, "w"), ensure_ascii=False, indent=1)
-        print(ym, "scale", r["scales"], "new shapes", r["new_shapes"], {a: {k: v[k] for k in ("over", "wrong_by_position", "q_character", "q_not_character", "held")} for a, v in r["arms"].items()}, "chars", r["arms"]["once"]["truth_chars"], round(time.time() - t0), "s", flush=True)
+        print(ym, "scale", r["scales"], "new shapes", r["new_shapes"], {a: {k: v[k] for k in ("over", "over_char", "wrong_by_position", "q_character", "q_not_character", "held")} for a, v in r["arms"].items()}, "chars", r["arms"]["once"]["truth_chars"], round(time.time() - t0), "s", flush=True)
         print("   once wrong", Counter(f"{w[2]}→{w[1]}" for w in r["wrong"].get("once", [])).most_common(15), flush=True)
     print("table", len(base), "ambiguous", res["table_ambiguous"][:30])
