@@ -1,0 +1,1270 @@
+{
+ "pass": true,
+ "changed_without_pattern": [],
+ "sets": {
+  "glyph-table cumulative (loose)": {
+   "pages": 55,
+   "P": 100,
+   "off": {
+    "correct": 142560,
+    "substituted": 0,
+    "extra": 3246,
+    "missing": 7407,
+    "unassigned": 9344,
+    "silent": 3246
+   },
+   "on": {
+    "correct": 142555,
+    "substituted": 10,
+    "extra": 3241,
+    "missing": 7402,
+    "unassigned": 9344,
+    "silent": 3251
+   },
+   "changed": [
+    {
+     "page": "202605-p5",
+     "P": 10,
+     "off": {
+      "correct": 961,
+      "substituted": 0,
+      "extra": 80,
+      "missing": 126,
+      "unassigned": 152
+     },
+     "on": {
+      "correct": 960,
+      "substituted": 2,
+      "extra": 79,
+      "missing": 125,
+      "unassigned": 152
+     },
+     "new_substitutions": {
+      ".->4": 1,
+      "4->P": 1
+     }
+    },
+    {
+     "page": "202606-p5",
+     "P": 10,
+     "off": {
+      "correct": 962,
+      "substituted": 0,
+      "extra": 80,
+      "missing": 126,
+      "unassigned": 152
+     },
+     "on": {
+      "correct": 961,
+      "substituted": 2,
+      "extra": 79,
+      "missing": 125,
+      "unassigned": 152
+     },
+     "new_substitutions": {
+      ".->4": 1,
+      "4->P": 1
+     }
+    },
+    {
+     "page": "202607-p5",
+     "P": 10,
+     "off": {
+      "correct": 961,
+      "substituted": 0,
+      "extra": 80,
+      "missing": 126,
+      "unassigned": 154
+     },
+     "on": {
+      "correct": 960,
+      "substituted": 2,
+      "extra": 79,
+      "missing": 125,
+      "unassigned": 154
+     },
+     "new_substitutions": {
+      ".->4": 1,
+      "4->P": 1
+     }
+    },
+    {
+     "page": "202608-p5",
+     "P": 10,
+     "off": {
+      "correct": 964,
+      "substituted": 0,
+      "extra": 83,
+      "missing": 129,
+      "unassigned": 154
+     },
+     "on": {
+      "correct": 963,
+      "substituted": 2,
+      "extra": 82,
+      "missing": 128,
+      "unassigned": 154
+     },
+     "new_substitutions": {
+      ".->4": 1,
+      "4->P": 1
+     }
+    },
+    {
+     "page": "202610-p5",
+     "P": 10,
+     "off": {
+      "correct": 975,
+      "substituted": 0,
+      "extra": 81,
+      "missing": 127,
+      "unassigned": 156
+     },
+     "on": {
+      "correct": 974,
+      "substituted": 2,
+      "extra": 80,
+      "missing": 126,
+      "unassigned": 156
+     },
+     "new_substitutions": {
+      ".->4": 1,
+      "4->P": 1
+     }
+    }
+   ]
+  },
+  "glyph-table first_only (loose)": {
+   "pages": 55,
+   "P": 70,
+   "off": {
+    "correct": 135098,
+    "substituted": 13,
+    "extra": 4045,
+    "missing": 15388,
+    "unassigned": 15994,
+    "silent": 4058
+   },
+   "on": {
+    "correct": 135093,
+    "substituted": 23,
+    "extra": 4040,
+    "missing": 15383,
+    "unassigned": 15994,
+    "silent": 4063
+   },
+   "changed": [
+    {
+     "page": "202605-p5",
+     "P": 8,
+     "off": {
+      "correct": 953,
+      "substituted": 0,
+      "extra": 80,
+      "missing": 132,
+      "unassigned": 160
+     },
+     "on": {
+      "correct": 952,
+      "substituted": 2,
+      "extra": 79,
+      "missing": 131,
+      "unassigned": 160
+     },
+     "new_substitutions": {
+      ".->4": 1,
+      "4->P": 1
+     }
+    },
+    {
+     "page": "202606-p5",
+     "P": 6,
+     "off": {
+      "correct": 951,
+      "substituted": 0,
+      "extra": 80,
+      "missing": 135,
+      "unassigned": 163
+     },
+     "on": {
+      "correct": 950,
+      "substituted": 2,
+      "extra": 79,
+      "missing": 134,
+      "unassigned": 163
+     },
+     "new_substitutions": {
+      ".->4": 1,
+      "4->P": 1
+     }
+    },
+    {
+     "page": "202607-p5",
+     "P": 4,
+     "off": {
+      "correct": 950,
+      "substituted": 0,
+      "extra": 80,
+      "missing": 137,
+      "unassigned": 165
+     },
+     "on": {
+      "correct": 949,
+      "substituted": 2,
+      "extra": 79,
+      "missing": 136,
+      "unassigned": 165
+     },
+     "new_substitutions": {
+      ".->4": 1,
+      "4->P": 1
+     }
+    },
+    {
+     "page": "202608-p5",
+     "P": 4,
+     "off": {
+      "correct": 954,
+      "substituted": 1,
+      "extra": 82,
+      "missing": 134,
+      "unassigned": 164
+     },
+     "on": {
+      "correct": 953,
+      "substituted": 3,
+      "extra": 81,
+      "missing": 133,
+      "unassigned": 164
+     },
+     "new_substitutions": {
+      ".->4": 1,
+      "4->P": 1
+     }
+    },
+    {
+     "page": "202610-p5",
+     "P": 6,
+     "off": {
+      "correct": 966,
+      "substituted": 1,
+      "extra": 80,
+      "missing": 129,
+      "unassigned": 165
+     },
+     "on": {
+      "correct": 965,
+      "substituted": 3,
+      "extra": 79,
+      "missing": 128,
+      "unassigned": 165
+     },
+     "new_substitutions": {
+      ".->4": 1,
+      "4->P": 1
+     }
+    }
+   ]
+  },
+  "OCRmyPDF --force-ocr (CUNY) (loose)": {
+   "pages": 55,
+   "P": 3,
+   "off": {
+    "correct": 143220,
+    "substituted": 1294,
+    "extra": 6066,
+    "missing": 8731,
+    "unassigned": 93,
+    "silent": 7360
+   },
+   "on": {
+    "correct": 143220,
+    "substituted": 1294,
+    "extra": 6066,
+    "missing": 8731,
+    "unassigned": 93,
+    "silent": 7360
+   },
+   "changed": []
+  },
+  "fable-5-2 run1 (loose)": {
+   "pages": 22,
+   "P": 0,
+   "off": {
+    "correct": 68049,
+    "substituted": 0,
+    "extra": 698,
+    "missing": 698,
+    "unassigned": 0,
+    "silent": 698
+   },
+   "on": {
+    "correct": 68049,
+    "substituted": 0,
+    "extra": 698,
+    "missing": 698,
+    "unassigned": 0,
+    "silent": 698
+   },
+   "changed": []
+  },
+  "haiku-5-5 run1 (loose)": {
+   "pages": 55,
+   "P": 4,
+   "off": {
+    "correct": 145897,
+    "substituted": 67,
+    "extra": 7349,
+    "missing": 7283,
+    "unassigned": 0,
+    "silent": 7416
+   },
+   "on": {
+    "correct": 145897,
+    "substituted": 67,
+    "extra": 7349,
+    "missing": 7283,
+    "unassigned": 0,
+    "silent": 7416
+   },
+   "changed": []
+  },
+  "haiku-5-5 run2 (loose)": {
+   "pages": 55,
+   "P": 1,
+   "off": {
+    "correct": 146256,
+    "substituted": 59,
+    "extra": 7154,
+    "missing": 6932,
+    "unassigned": 0,
+    "silent": 7213
+   },
+   "on": {
+    "correct": 146256,
+    "substituted": 59,
+    "extra": 7154,
+    "missing": 6932,
+    "unassigned": 0,
+    "silent": 7213
+   },
+   "changed": []
+  },
+  "haiku-5-5 run3 (loose)": {
+   "pages": 55,
+   "P": 2,
+   "off": {
+    "correct": 146242,
+    "substituted": 58,
+    "extra": 6997,
+    "missing": 6947,
+    "unassigned": 0,
+    "silent": 7055
+   },
+   "on": {
+    "correct": 146240,
+    "substituted": 62,
+    "extra": 6995,
+    "missing": 6945,
+    "unassigned": 0,
+    "silent": 7057
+   },
+   "changed": [
+    {
+     "page": "202611-p2",
+     "P": 2,
+     "off": {
+      "correct": 3210,
+      "substituted": 0,
+      "extra": 120,
+      "missing": 125,
+      "unassigned": 0
+     },
+     "on": {
+      "correct": 3208,
+      "substituted": 4,
+      "extra": 118,
+      "missing": 123,
+      "unassigned": 0
+     },
+     "new_substitutions": {
+      "年->)": 2,
+      ")->年": 2
+     }
+    }
+   ]
+  },
+  "opus-5-5 run1 (loose)": {
+   "pages": 55,
+   "P": 0,
+   "off": {
+    "correct": 150145,
+    "substituted": 2,
+    "extra": 3100,
+    "missing": 3100,
+    "unassigned": 0,
+    "silent": 3102
+   },
+   "on": {
+    "correct": 150145,
+    "substituted": 2,
+    "extra": 3100,
+    "missing": 3100,
+    "unassigned": 0,
+    "silent": 3102
+   },
+   "changed": []
+  },
+  "opus-5-5 run2 (loose)": {
+   "pages": 55,
+   "P": 0,
+   "off": {
+    "correct": 150091,
+    "substituted": 16,
+    "extra": 3140,
+    "missing": 3140,
+    "unassigned": 0,
+    "silent": 3156
+   },
+   "on": {
+    "correct": 150091,
+    "substituted": 16,
+    "extra": 3140,
+    "missing": 3140,
+    "unassigned": 0,
+    "silent": 3156
+   },
+   "changed": []
+  },
+  "opus-5-5 run3 (loose)": {
+   "pages": 55,
+   "P": 2,
+   "off": {
+    "correct": 150113,
+    "substituted": 0,
+    "extra": 3134,
+    "missing": 3134,
+    "unassigned": 0,
+    "silent": 3134
+   },
+   "on": {
+    "correct": 150111,
+    "substituted": 4,
+    "extra": 3132,
+    "missing": 3132,
+    "unassigned": 0,
+    "silent": 3136
+   },
+   "changed": [
+    {
+     "page": "202609-p5",
+     "P": 1,
+     "off": {
+      "correct": 1033,
+      "substituted": 0,
+      "extra": 60,
+      "missing": 60,
+      "unassigned": 0
+     },
+     "on": {
+      "correct": 1032,
+      "substituted": 2,
+      "extra": 59,
+      "missing": 59,
+      "unassigned": 0
+     },
+     "new_substitutions": {
+      "5->2": 1,
+      "0->5": 1
+     }
+    },
+    {
+     "page": "202610-p5",
+     "P": 1,
+     "off": {
+      "correct": 1040,
+      "substituted": 0,
+      "extra": 62,
+      "missing": 62,
+      "unassigned": 0
+     },
+     "on": {
+      "correct": 1039,
+      "substituted": 2,
+      "extra": 61,
+      "missing": 61,
+      "unassigned": 0
+     },
+     "new_substitutions": {
+      "5->2": 1,
+      "0->5": 1
+     }
+    }
+   ]
+  },
+  "sonnet-5-5 run1 (loose)": {
+   "pages": 55,
+   "P": 1,
+   "off": {
+    "correct": 147262,
+    "substituted": 80,
+    "extra": 5893,
+    "missing": 5905,
+    "unassigned": 0,
+    "silent": 5973
+   },
+   "on": {
+    "correct": 147261,
+    "substituted": 82,
+    "extra": 5892,
+    "missing": 5904,
+    "unassigned": 0,
+    "silent": 5974
+   },
+   "changed": [
+    {
+     "page": "202606-p5",
+     "P": 1,
+     "off": {
+      "correct": 945,
+      "substituted": 6,
+      "extra": 137,
+      "missing": 137,
+      "unassigned": 0
+     },
+     "on": {
+      "correct": 944,
+      "substituted": 8,
+      "extra": 136,
+      "missing": 136,
+      "unassigned": 0
+     },
+     "new_substitutions": {
+      "9->8": 1,
+      "8->6": 1
+     }
+    }
+   ]
+  },
+  "sonnet-5-5 run2 (loose)": {
+   "pages": 55,
+   "P": 1,
+   "off": {
+    "correct": 147588,
+    "substituted": 85,
+    "extra": 5585,
+    "missing": 5574,
+    "unassigned": 0,
+    "silent": 5670
+   },
+   "on": {
+    "correct": 147587,
+    "substituted": 87,
+    "extra": 5584,
+    "missing": 5573,
+    "unassigned": 0,
+    "silent": 5671
+   },
+   "changed": [
+    {
+     "page": "202606-p5",
+     "P": 1,
+     "off": {
+      "correct": 945,
+      "substituted": 6,
+      "extra": 137,
+      "missing": 137,
+      "unassigned": 0
+     },
+     "on": {
+      "correct": 944,
+      "substituted": 8,
+      "extra": 136,
+      "missing": 136,
+      "unassigned": 0
+     },
+     "new_substitutions": {
+      "9->8": 1,
+      "8->6": 1
+     }
+    }
+   ]
+  },
+  "sonnet-5-5 run3 (loose)": {
+   "pages": 55,
+   "P": 1,
+   "off": {
+    "correct": 147547,
+    "substituted": 94,
+    "extra": 5612,
+    "missing": 5606,
+    "unassigned": 0,
+    "silent": 5706
+   },
+   "on": {
+    "correct": 147546,
+    "substituted": 96,
+    "extra": 5611,
+    "missing": 5605,
+    "unassigned": 0,
+    "silent": 5707
+   },
+   "changed": [
+    {
+     "page": "202606-p5",
+     "P": 1,
+     "off": {
+      "correct": 945,
+      "substituted": 6,
+      "extra": 137,
+      "missing": 137,
+      "unassigned": 0
+     },
+     "on": {
+      "correct": 944,
+      "substituted": 8,
+      "extra": 136,
+      "missing": 136,
+      "unassigned": 0
+     },
+     "new_substitutions": {
+      "9->8": 1,
+      "8->6": 1
+     }
+    }
+   ]
+  },
+  "glyph-table cumulative (strict)": {
+   "pages": 55,
+   "P": 100,
+   "off": {
+    "correct": 142559,
+    "substituted": 0,
+    "extra": 3247,
+    "missing": 7408,
+    "unassigned": 9344,
+    "silent": 3247
+   },
+   "on": {
+    "correct": 142554,
+    "substituted": 10,
+    "extra": 3242,
+    "missing": 7403,
+    "unassigned": 9344,
+    "silent": 3252
+   },
+   "changed": [
+    {
+     "page": "202605-p5",
+     "P": 10,
+     "off": {
+      "correct": 961,
+      "substituted": 0,
+      "extra": 80,
+      "missing": 126,
+      "unassigned": 152
+     },
+     "on": {
+      "correct": 960,
+      "substituted": 2,
+      "extra": 79,
+      "missing": 125,
+      "unassigned": 152
+     },
+     "new_substitutions": {
+      ".->4": 1,
+      "4->P": 1
+     }
+    },
+    {
+     "page": "202606-p5",
+     "P": 10,
+     "off": {
+      "correct": 962,
+      "substituted": 0,
+      "extra": 80,
+      "missing": 126,
+      "unassigned": 152
+     },
+     "on": {
+      "correct": 961,
+      "substituted": 2,
+      "extra": 79,
+      "missing": 125,
+      "unassigned": 152
+     },
+     "new_substitutions": {
+      ".->4": 1,
+      "4->P": 1
+     }
+    },
+    {
+     "page": "202607-p5",
+     "P": 10,
+     "off": {
+      "correct": 961,
+      "substituted": 0,
+      "extra": 80,
+      "missing": 126,
+      "unassigned": 154
+     },
+     "on": {
+      "correct": 960,
+      "substituted": 2,
+      "extra": 79,
+      "missing": 125,
+      "unassigned": 154
+     },
+     "new_substitutions": {
+      ".->4": 1,
+      "4->P": 1
+     }
+    },
+    {
+     "page": "202608-p5",
+     "P": 10,
+     "off": {
+      "correct": 964,
+      "substituted": 0,
+      "extra": 83,
+      "missing": 129,
+      "unassigned": 154
+     },
+     "on": {
+      "correct": 963,
+      "substituted": 2,
+      "extra": 82,
+      "missing": 128,
+      "unassigned": 154
+     },
+     "new_substitutions": {
+      ".->4": 1,
+      "4->P": 1
+     }
+    },
+    {
+     "page": "202610-p5",
+     "P": 10,
+     "off": {
+      "correct": 975,
+      "substituted": 0,
+      "extra": 81,
+      "missing": 127,
+      "unassigned": 156
+     },
+     "on": {
+      "correct": 974,
+      "substituted": 2,
+      "extra": 80,
+      "missing": 126,
+      "unassigned": 156
+     },
+     "new_substitutions": {
+      ".->4": 1,
+      "4->P": 1
+     }
+    }
+   ]
+  },
+  "glyph-table first_only (strict)": {
+   "pages": 55,
+   "P": 70,
+   "off": {
+    "correct": 135098,
+    "substituted": 13,
+    "extra": 4045,
+    "missing": 15388,
+    "unassigned": 15994,
+    "silent": 4058
+   },
+   "on": {
+    "correct": 135093,
+    "substituted": 23,
+    "extra": 4040,
+    "missing": 15383,
+    "unassigned": 15994,
+    "silent": 4063
+   },
+   "changed": [
+    {
+     "page": "202605-p5",
+     "P": 8,
+     "off": {
+      "correct": 953,
+      "substituted": 0,
+      "extra": 80,
+      "missing": 132,
+      "unassigned": 160
+     },
+     "on": {
+      "correct": 952,
+      "substituted": 2,
+      "extra": 79,
+      "missing": 131,
+      "unassigned": 160
+     },
+     "new_substitutions": {
+      ".->4": 1,
+      "4->P": 1
+     }
+    },
+    {
+     "page": "202606-p5",
+     "P": 6,
+     "off": {
+      "correct": 951,
+      "substituted": 0,
+      "extra": 80,
+      "missing": 135,
+      "unassigned": 163
+     },
+     "on": {
+      "correct": 950,
+      "substituted": 2,
+      "extra": 79,
+      "missing": 134,
+      "unassigned": 163
+     },
+     "new_substitutions": {
+      ".->4": 1,
+      "4->P": 1
+     }
+    },
+    {
+     "page": "202607-p5",
+     "P": 4,
+     "off": {
+      "correct": 950,
+      "substituted": 0,
+      "extra": 80,
+      "missing": 137,
+      "unassigned": 165
+     },
+     "on": {
+      "correct": 949,
+      "substituted": 2,
+      "extra": 79,
+      "missing": 136,
+      "unassigned": 165
+     },
+     "new_substitutions": {
+      ".->4": 1,
+      "4->P": 1
+     }
+    },
+    {
+     "page": "202608-p5",
+     "P": 4,
+     "off": {
+      "correct": 954,
+      "substituted": 1,
+      "extra": 82,
+      "missing": 134,
+      "unassigned": 164
+     },
+     "on": {
+      "correct": 953,
+      "substituted": 3,
+      "extra": 81,
+      "missing": 133,
+      "unassigned": 164
+     },
+     "new_substitutions": {
+      ".->4": 1,
+      "4->P": 1
+     }
+    },
+    {
+     "page": "202610-p5",
+     "P": 6,
+     "off": {
+      "correct": 966,
+      "substituted": 1,
+      "extra": 80,
+      "missing": 129,
+      "unassigned": 165
+     },
+     "on": {
+      "correct": 965,
+      "substituted": 3,
+      "extra": 79,
+      "missing": 128,
+      "unassigned": 165
+     },
+     "new_substitutions": {
+      ".->4": 1,
+      "4->P": 1
+     }
+    }
+   ]
+  },
+  "OCRmyPDF --force-ocr (CUNY) (strict)": {
+   "pages": 55,
+   "P": 3,
+   "off": {
+    "correct": 142966,
+    "substituted": 1520,
+    "extra": 6389,
+    "missing": 8761,
+    "unassigned": 93,
+    "silent": 7909
+   },
+   "on": {
+    "correct": 142966,
+    "substituted": 1520,
+    "extra": 6389,
+    "missing": 8761,
+    "unassigned": 93,
+    "silent": 7909
+   },
+   "changed": []
+  },
+  "fable-5-2 run1 (strict)": {
+   "pages": 22,
+   "P": 0,
+   "off": {
+    "correct": 68049,
+    "substituted": 0,
+    "extra": 698,
+    "missing": 698,
+    "unassigned": 0,
+    "silent": 698
+   },
+   "on": {
+    "correct": 68049,
+    "substituted": 0,
+    "extra": 698,
+    "missing": 698,
+    "unassigned": 0,
+    "silent": 698
+   },
+   "changed": []
+  },
+  "haiku-5-5 run1 (strict)": {
+   "pages": 55,
+   "P": 4,
+   "off": {
+    "correct": 145610,
+    "substituted": 50,
+    "extra": 9899,
+    "missing": 7587,
+    "unassigned": 0,
+    "silent": 9949
+   },
+   "on": {
+    "correct": 145610,
+    "substituted": 50,
+    "extra": 9899,
+    "missing": 7587,
+    "unassigned": 0,
+    "silent": 9949
+   },
+   "changed": []
+  },
+  "haiku-5-5 run2 (strict)": {
+   "pages": 55,
+   "P": 1,
+   "off": {
+    "correct": 145917,
+    "substituted": 33,
+    "extra": 10911,
+    "missing": 7297,
+    "unassigned": 0,
+    "silent": 10944
+   },
+   "on": {
+    "correct": 145917,
+    "substituted": 33,
+    "extra": 10911,
+    "missing": 7297,
+    "unassigned": 0,
+    "silent": 10944
+   },
+   "changed": []
+  },
+  "haiku-5-5 run3 (strict)": {
+   "pages": 55,
+   "P": 3,
+   "off": {
+    "correct": 145913,
+    "substituted": 62,
+    "extra": 9239,
+    "missing": 7272,
+    "unassigned": 0,
+    "silent": 9301
+   },
+   "on": {
+    "correct": 145911,
+    "substituted": 66,
+    "extra": 9237,
+    "missing": 7270,
+    "unassigned": 0,
+    "silent": 9303
+   },
+   "changed": [
+    {
+     "page": "202611-p2",
+     "P": 2,
+     "off": {
+      "correct": 3210,
+      "substituted": 0,
+      "extra": 142,
+      "missing": 125,
+      "unassigned": 0
+     },
+     "on": {
+      "correct": 3208,
+      "substituted": 4,
+      "extra": 140,
+      "missing": 123,
+      "unassigned": 0
+     },
+     "new_substitutions": {
+      "年->)": 2,
+      ")->年": 2
+     }
+    }
+   ]
+  },
+  "opus-5-5 run1 (strict)": {
+   "pages": 55,
+   "P": 0,
+   "off": {
+    "correct": 148927,
+    "substituted": 1151,
+    "extra": 3169,
+    "missing": 3169,
+    "unassigned": 0,
+    "silent": 4320
+   },
+   "on": {
+    "correct": 148927,
+    "substituted": 1151,
+    "extra": 3169,
+    "missing": 3169,
+    "unassigned": 0,
+    "silent": 4320
+   },
+   "changed": []
+  },
+  "opus-5-5 run2 (strict)": {
+   "pages": 55,
+   "P": 0,
+   "off": {
+    "correct": 148714,
+    "substituted": 1211,
+    "extra": 3322,
+    "missing": 3322,
+    "unassigned": 0,
+    "silent": 4533
+   },
+   "on": {
+    "correct": 148714,
+    "substituted": 1211,
+    "extra": 3322,
+    "missing": 3322,
+    "unassigned": 0,
+    "silent": 4533
+   },
+   "changed": []
+  },
+  "opus-5-5 run3 (strict)": {
+   "pages": 55,
+   "P": 2,
+   "off": {
+    "correct": 148726,
+    "substituted": 1333,
+    "extra": 3188,
+    "missing": 3188,
+    "unassigned": 0,
+    "silent": 4521
+   },
+   "on": {
+    "correct": 148724,
+    "substituted": 1337,
+    "extra": 3186,
+    "missing": 3186,
+    "unassigned": 0,
+    "silent": 4523
+   },
+   "changed": [
+    {
+     "page": "202609-p5",
+     "P": 1,
+     "off": {
+      "correct": 1031,
+      "substituted": 2,
+      "extra": 60,
+      "missing": 60,
+      "unassigned": 0
+     },
+     "on": {
+      "correct": 1030,
+      "substituted": 4,
+      "extra": 59,
+      "missing": 59,
+      "unassigned": 0
+     },
+     "new_substitutions": {
+      "5->2": 1,
+      "0->5": 1
+     }
+    },
+    {
+     "page": "202610-p5",
+     "P": 1,
+     "off": {
+      "correct": 1025,
+      "substituted": 9,
+      "extra": 68,
+      "missing": 68,
+      "unassigned": 0
+     },
+     "on": {
+      "correct": 1024,
+      "substituted": 11,
+      "extra": 67,
+      "missing": 67,
+      "unassigned": 0
+     },
+     "new_substitutions": {
+      "5->2": 1,
+      "0->5": 1
+     }
+    }
+   ]
+  },
+  "sonnet-5-5 run1 (strict)": {
+   "pages": 55,
+   "P": 1,
+   "off": {
+    "correct": 144515,
+    "substituted": 2743,
+    "extra": 6024,
+    "missing": 5989,
+    "unassigned": 0,
+    "silent": 8767
+   },
+   "on": {
+    "correct": 144514,
+    "substituted": 2745,
+    "extra": 6023,
+    "missing": 5988,
+    "unassigned": 0,
+    "silent": 8768
+   },
+   "changed": [
+    {
+     "page": "202606-p5",
+     "P": 1,
+     "off": {
+      "correct": 945,
+      "substituted": 6,
+      "extra": 137,
+      "missing": 137,
+      "unassigned": 0
+     },
+     "on": {
+      "correct": 944,
+      "substituted": 8,
+      "extra": 136,
+      "missing": 136,
+      "unassigned": 0
+     },
+     "new_substitutions": {
+      "9->8": 1,
+      "8->6": 1
+     }
+    }
+   ]
+  },
+  "sonnet-5-5 run2 (strict)": {
+   "pages": 55,
+   "P": 1,
+   "off": {
+    "correct": 144532,
+    "substituted": 2955,
+    "extra": 5928,
+    "missing": 5760,
+    "unassigned": 0,
+    "silent": 8883
+   },
+   "on": {
+    "correct": 144531,
+    "substituted": 2957,
+    "extra": 5927,
+    "missing": 5759,
+    "unassigned": 0,
+    "silent": 8884
+   },
+   "changed": [
+    {
+     "page": "202606-p5",
+     "P": 1,
+     "off": {
+      "correct": 945,
+      "substituted": 6,
+      "extra": 137,
+      "missing": 137,
+      "unassigned": 0
+     },
+     "on": {
+      "correct": 944,
+      "substituted": 8,
+      "extra": 136,
+      "missing": 136,
+      "unassigned": 0
+     },
+     "new_substitutions": {
+      "9->8": 1,
+      "8->6": 1
+     }
+    }
+   ]
+  },
+  "sonnet-5-5 run3 (strict)": {
+   "pages": 55,
+   "P": 1,
+   "off": {
+    "correct": 144836,
+    "substituted": 2760,
+    "extra": 5718,
+    "missing": 5651,
+    "unassigned": 0,
+    "silent": 8478
+   },
+   "on": {
+    "correct": 144835,
+    "substituted": 2762,
+    "extra": 5717,
+    "missing": 5650,
+    "unassigned": 0,
+    "silent": 8479
+   },
+   "changed": [
+    {
+     "page": "202606-p5",
+     "P": 1,
+     "off": {
+      "correct": 945,
+      "substituted": 6,
+      "extra": 137,
+      "missing": 137,
+      "unassigned": 0
+     },
+     "on": {
+      "correct": 944,
+      "substituted": 8,
+      "extra": 136,
+      "missing": 136,
+      "unassigned": 0
+     },
+     "new_substitutions": {
+      "9->8": 1,
+      "8->6": 1
+     }
+    }
+   ]
+  }
+ }
+}
