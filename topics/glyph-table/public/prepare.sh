@@ -20,7 +20,7 @@ for ym in $MONTHS; do
   while [ $k -le $n ]; do
     gs -q -dBATCH -dNOPAUSE -dSAFER -sDEVICE=pdfwrite -dFirstPage=$k -dLastPage=$k -sOutputFile="$OUT/$ym-p$k-text.pdf" "$OUT/$ym.pdf"
     gs -q -dBATCH -dNOPAUSE -dSAFER -sDEVICE=pdfwrite -dNoOutputFonts -dFirstPage=$k -dLastPage=$k -sOutputFile="$OUT/$ym-p$k-outline.pdf" "$OUT/$ym.pdf"
-    $PY "$HERE/truth_from_text.py" "$OUT/$ym-p$k-text.pdf" "$OUT/$ym-p$k-truth.json" > /dev/null
+    $PY "$HERE/truth_from_text.py" "$OUT/$ym-p$k-text.pdf" "$OUT/$ym-p$k-truth.json" $TRUTH_OPTS > /dev/null
     k=$((k + 1))
   done
 done

@@ -14,6 +14,8 @@ import re, zlib
 NUM = rb"[-+]?(?:\d+\.?\d*|\.\d+)"
 TOKEN = re.compile(rb"(%s)|([A-Za-z*'\"]+)" % NUM)   # "re", "f*", "B*" etc. are single tokens
 
+INLINE_IMAGE = re.compile(rb"(?<!\S)BI\s.*?\sID\s.*?\sEI(?!\S)", re.S)     # its bytes are not drawing commands
+
 def page_content(path):
     data = open(path, "rb").read()
     m = re.search(rb"/Contents\s+(\d+)\s+0\s+R", data)
@@ -54,7 +56,7 @@ def filled_paths_raw(content):
             t = i / 8; u = 1 - t
             cur.append((u**3*p0[0] + 3*u*u*t*p1[0] + 3*u*t*t*p2[0] + t**3*p3[0],
                         u**3*p0[1] + 3*u*u*t*p1[1] + 3*u*t*t*p2[1] + t**3*p3[1]))
-    for num, op in TOKEN.findall(content):
+    for num, op in TOKEN.findall(INLINE_IMAGE.sub(b" ", content)):
         if num:
             stack.append(float(num)); continue
         if op in (b"l", b"c", b"v", b"y") and not cur and start is not None:
@@ -98,6 +100,23 @@ def split_glyphs(subs):
         else: yield group; group, right = [s], x1
     yield group
 
+STRIDE = 256      # bits per row of a packed bitmap; wider bitmaps are compared row by row
+
+class Rows(list):
+    """Bitmap rows (top first), with the same bits also kept as one integer so that dice() is fast."""
+    packed = None
+    def pack(self):
+        if self.packed is None:
+            n = 0
+            for r in self: n = (n << STRIDE) | (r << 1)         # one empty column on the left, for shifts
+            self.packed = (n, n.bit_count())
+        return self.packed
+
+def size(subs, scale=8.0):
+    """(width, height) in pixels, as bitmap() gives them, without drawing."""
+    xs = [x for s in subs for x, _ in s]; ys = [y for s in subs for _, y in s]
+    return max(1, round((max(xs) - min(xs)) * scale)), max(1, round((max(ys) - min(ys)) * scale))
+
 def bitmap(subs, scale=8.0, evenodd=None):
     """Rasterise with the non-zero rule (even-odd if `evenodd`, or if `subs` is a Fill
     from an `f*` path). Returns (x0, y0, x1, y1, width, height, rows)."""
@@ -123,7 +142,7 @@ def bitmap(subs, scale=8.0, evenodd=None):
                 for c in range(a, b): bits |= 1 << c
             wind += d; prev = x
         rows.append(bits)
-    return (x0, y0, x1, y1, w, h, rows)
+    return (x0, y0, x1, y1, w, h, Rows(rows))
 
 SIZE_TOL = 1      # px: bigger width/height differences mean "not the same glyph" (set by the caller)
 
@@ -142,6 +161,10 @@ def dice(a, b):
     """
     _, _, _, _, wa, ha, ra = a; _, _, _, _, wb, hb, rb = b
     if abs(wa - wb) > SIZE_TOL or abs(ha - hb) > SIZE_TOL: return 0.0
+    if wa < STRIDE - 3 and wb < STRIDE - 3 and isinstance(ra, Rows) and isinstance(rb, Rows):
+        A, na = ra.pack(); B, nb = rb.pack()                    # same comparisons as below (there, dy = 1 equals dy = 0)
+        if not na + nb: return 1.0
+        return 2 * max((A & C).bit_count() for b in (B, B << STRIDE) for C in (b, b << 1, b >> 1)) / (na + nb)
     tot = sum(bin(p).count("1") for p in ra) + sum(bin(q).count("1") for q in rb)
     if not tot: return 1.0
     H = max(ha, hb) + 2
@@ -160,13 +183,22 @@ def is_rule(sub, long=20.0, thin=1.5):
     w, h = max(xs) - min(xs), max(ys) - min(ys)
     return (w >= long and h <= thin) or (h >= long and w <= thin)
 
+def shown(path):
+    """The page's /Rotate as a matrix, None if the page is not rotated (the same mapping as pdfminer.six, which gives the truth)."""
+    data = open(path, "rb").read(); r = re.search(rb"/Rotate\s+(-?\d+)", data); deg = int(r.group(1)) % 360 if r else 0
+    if not deg: return None
+    x0, y0, x1, y1 = [float(v) for v in re.search(rb"/MediaBox\s*\[\s*([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)", data).groups()]
+    return {90: (0, -1, 1, 0, -y0, x1), 180: (-1, 0, 0, -1, x1, y1), 270: (0, 1, -1, 0, y1, -x0)}[deg]
+
 def page_fills(path):
     """Every filled path of the page as a list of subpaths, table rules removed.
     Returns (fills, number of rules removed)."""
-    fills, rules = [], 0
+    fills, rules, m = [], 0, shown(path)
     for fl in filled_paths_raw(page_content(path)):
         keep = Fill(s for s in fl if not is_rule(s)); keep.evenodd = fl.evenodd
         rules += len(fl) - len(keep)
+        if m:
+            a, b, c, d, e, f = m; keep = Fill([(a*x + c*y + e, b*x + d*y + f) for x, y in s] for s in keep); keep.evenodd = fl.evenodd
         if keep: fills.append(keep)
     return fills, rules
 

@@ -8,7 +8,7 @@ Rows are characters sharing a baseline (rounded to 0.5 pt), cut into separate
 The page-number footer ("- 1 -", below y = 30 pt) is left out: its font is not embedded in the
 report, so whether Ghostscript keeps it as text depends on the fonts installed on the machine
 (the published counts were made without it).
-Usage: python truth_from_text.py <text-page.pdf> <truth.json>
+Usage: python truth_from_text.py <text-page.pdf> <truth.json> [--keep-page-number]   (reports whose page number is an embedded font)
 """
 import json, re, sys
 from pdfminer.high_level import extract_pages
@@ -39,6 +39,6 @@ for base in sorted(rows, reverse=True):
         if cur is None or x - (cur["chars"][-1][1] + cur["chars"][-1][2]) > size:
             cur = {"text": "", "x": round(x, 2), "y": base, "size": size, "chars": []}; lines.append(cur)
         cur["text"] += t; cur["chars"].append([t, round(x, 3), adv, base, size, font])
-lines = [l for l in lines if not (l["y"] < 30 and re.fullmatch(r"-\d+-", l["text"]))]
+lines = [l for l in lines if "--keep-page-number" in sys.argv or not (l["y"] < 30 and re.fullmatch(r"-\d+-", l["text"]))]
 json.dump({"source": "text layer of the original PDF", "lines": lines}, open(dest, "w"), ensure_ascii=False, indent=1)
 print(dest, sum(len(l["chars"]) for l in lines), "chars")
