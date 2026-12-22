@@ -1,0 +1,302 @@
+{
+ "202404": {
+  "base": {
+   "wrong": [],
+   "over": 0,
+   "q": 6099,
+   "truth_chars": 10600,
+   "seq": 184
+  },
+  "truth": {
+   "wrong": [],
+   "over": 0,
+   "q": 5595,
+   "truth_chars": 10600,
+   "seq": 213
+  },
+  "ai1": {
+   "wrong": [],
+   "over": 0,
+   "q": 5642,
+   "truth_chars": 10600,
+   "seq": 217
+  },
+  "ai3": {
+   "wrong": [],
+   "over": 0,
+   "q": 5734,
+   "truth_chars": 10600,
+   "seq": 223
+  }
+ },
+ "202405": {
+  "base": {
+   "wrong": [],
+   "over": 0,
+   "q": 7545,
+   "truth_chars": 10604,
+   "seq": 283
+  },
+  "truth": {
+   "wrong": [],
+   "over": 0,
+   "q": 669,
+   "truth_chars": 10604,
+   "seq": 232
+  },
+  "ai1": {
+   "wrong": [],
+   "over": 0,
+   "q": 750,
+   "truth_chars": 10604,
+   "seq": 229
+  },
+  "ai3": {
+   "wrong": [],
+   "over": 0,
+   "q": 757,
+   "truth_chars": 10604,
+   "seq": 227
+  }
+ },
+ "202407": {
+  "base": {
+   "wrong": [],
+   "over": 0,
+   "q": 7539,
+   "truth_chars": 10598,
+   "seq": 249
+  },
+  "truth": {
+   "wrong": [],
+   "over": 0,
+   "q": 673,
+   "truth_chars": 10598,
+   "seq": 233
+  },
+  "ai1": {
+   "wrong": [],
+   "over": 0,
+   "q": 751,
+   "truth_chars": 10598,
+   "seq": 230
+  },
+  "ai3": {
+   "wrong": [],
+   "over": 0,
+   "q": 758,
+   "truth_chars": 10598,
+   "seq": 228
+  }
+ },
+ "202408": {
+  "base": {
+   "wrong": [],
+   "over": 0,
+   "q": 4183,
+   "truth_chars": 10602,
+   "seq": 197
+  },
+  "truth": {
+   "wrong": [],
+   "over": 0,
+   "q": 3812,
+   "truth_chars": 10602,
+   "seq": 218
+  },
+  "ai1": {
+   "wrong": [],
+   "over": 0,
+   "q": 3829,
+   "truth_chars": 10602,
+   "seq": 219
+  },
+  "ai3": {
+   "wrong": [],
+   "over": 0,
+   "q": 3918,
+   "truth_chars": 10602,
+   "seq": 213
+  }
+ },
+ "202409": {
+  "base": {
+   "wrong": [],
+   "over": 0,
+   "q": 8323,
+   "truth_chars": 10601,
+   "seq": 290
+  },
+  "truth": {
+   "wrong": [],
+   "over": 0,
+   "q": 668,
+   "truth_chars": 10601,
+   "seq": 239
+  },
+  "ai1": {
+   "wrong": [],
+   "over": 0,
+   "q": 801,
+   "truth_chars": 10601,
+   "seq": 237
+  },
+  "ai3": {
+   "wrong": [],
+   "over": 0,
+   "q": 1013,
+   "truth_chars": 10601,
+   "seq": 235
+  }
+ },
+ "202410": {
+  "base": {
+   "wrong": [],
+   "over": 0,
+   "q": 8333,
+   "truth_chars": 10611,
+   "seq": 297
+  },
+  "truth": {
+   "wrong": [],
+   "over": 0,
+   "q": 670,
+   "truth_chars": 10611,
+   "seq": 233
+  },
+  "ai1": {
+   "wrong": [],
+   "over": 0,
+   "q": 818,
+   "truth_chars": 10611,
+   "seq": 231
+  },
+  "ai3": {
+   "wrong": [],
+   "over": 0,
+   "q": 1030,
+   "truth_chars": 10611,
+   "seq": 229
+  }
+ },
+ "202411": {
+  "base": {
+   "wrong": [],
+   "over": 0,
+   "q": 8447,
+   "truth_chars": 10620,
+   "seq": 249
+  },
+  "truth": {
+   "wrong": [],
+   "over": 0,
+   "q": 2448,
+   "truth_chars": 10620,
+   "seq": 263
+  },
+  "ai1": {
+   "wrong": [],
+   "over": 0,
+   "q": 2575,
+   "truth_chars": 10620,
+   "seq": 266
+  },
+  "ai3": {
+   "wrong": [],
+   "over": 0,
+   "q": 2787,
+   "truth_chars": 10620,
+   "seq": 263
+  }
+ },
+ "202501": {
+  "base": {
+   "wrong": [],
+   "over": 0,
+   "q": 8067,
+   "truth_chars": 10626,
+   "seq": 273
+  },
+  "truth": {
+   "wrong": [],
+   "over": 0,
+   "q": 404,
+   "truth_chars": 10626,
+   "seq": 238
+  },
+  "ai1": {
+   "wrong": [],
+   "over": 0,
+   "q": 543,
+   "truth_chars": 10626,
+   "seq": 236
+  },
+  "ai3": {
+   "wrong": [],
+   "over": 0,
+   "q": 755,
+   "truth_chars": 10626,
+   "seq": 234
+  }
+ },
+ "202502": {
+  "base": {
+   "wrong": [],
+   "over": 0,
+   "q": 8070,
+   "truth_chars": 10634,
+   "seq": 374
+  },
+  "truth": {
+   "wrong": [],
+   "over": 0,
+   "q": 406,
+   "truth_chars": 10634,
+   "seq": 234
+  },
+  "ai1": {
+   "wrong": [],
+   "over": 0,
+   "q": 547,
+   "truth_chars": 10634,
+   "seq": 232
+  },
+  "ai3": {
+   "wrong": [],
+   "over": 0,
+   "q": 759,
+   "truth_chars": 10634,
+   "seq": 230
+  }
+ },
+ "202503": {
+  "base": {
+   "wrong": [],
+   "over": 0,
+   "q": 7417,
+   "truth_chars": 10772,
+   "seq": 378
+  },
+  "truth": {
+   "wrong": [],
+   "over": 0,
+   "q": 406,
+   "truth_chars": 10772,
+   "seq": 240
+  },
+  "ai1": {
+   "wrong": [],
+   "over": 0,
+   "q": 485,
+   "truth_chars": 10772,
+   "seq": 237
+  },
+  "ai3": {
+   "wrong": [],
+   "over": 0,
+   "q": 492,
+   "truth_chars": 10772,
+   "seq": 235
+  }
+ }
+}
