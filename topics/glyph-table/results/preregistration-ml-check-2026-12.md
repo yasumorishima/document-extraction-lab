@@ -74,3 +74,17 @@ The check is prepared for the owner. Same pool, counts and shuffling as the orig
   is not embedded, so on this machine they came out as shapes the truth does not have, and right readings counted as wrong
   suggestions (9 in the pool). The filter is a small area at the foot (x 285-315 pt, y under 35 pt) and also drops a few
   characters of the notes there. The set was drawn again with the same seed; the first draw was not shown to anyone.
+
+## Addendum 5 (2026-12-22, before any set-C answer): set C is answered through the API
+The owner asked Claude to answer set C through the API instead of answering it. So a person's time stays unmeasured, and
+**C3 is not judged**. What set C can add to sets A and B is whether a cheaper model is a good enough checker, and the cost.
+- `tools/check_ml_api.py`: one call per item with the enlarged glyph, its line and the suggestion, as on the check page. The key is
+  never given to the script. Opus 5.5, Sonnet 5.5 and Haiku 5.5, 3 runs each, effort high, no server-side fallback.
+- **D1**: C1 (at least 7 of 8 wrong suggestions caught) in all 3 runs of a model. **D2**: C2 (at most 2 of 32 right ones flagged) in
+  all 3 runs. A model "passes as a checker" only when it meets both.
+- Reported, no threshold: typed accuracy, cost per item, and a rough extrapolation of cost to all suggestions in the pool.
+- Broken replies (API error, cut off, not parsable) are counted and shown; a run with any broken reply on a suggestion item is
+  reported as incomplete, not scored as right or wrong.
+- Checked after the answers: every wrong-by-key item an arm misses or right-by-key item it flags is looked at in the image, and
+  label errors are reported beside the score, not corrected in it.
+- Cost cap for the batch: USD 5 (list price); the remainder of the owner's budget is about USD 33.
