@@ -70,3 +70,7 @@ The check is prepared for the owner. Same pool, counts and shuffling as the orig
   against the median of the typed items.
 - The building session does not look at the key, and set C's key stays out of the repo and out of any report until the owner has
   answered. One person, 60 items: a rough estimate, not a general claim.
+- Added 2026-12-22 after a first build and before any answer: page numbers at the foot of the page are left out of the pool. Their font
+  is not embedded, so on this machine they came out as shapes the truth does not have, and right readings counted as wrong
+  suggestions (9 in the pool). The filter is a small area at the foot (x 285-315 pt, y under 35 pt) and also drops a few
+  characters of the notes there. The set was drawn again with the same seed; the first draw was not shown to anyone.
