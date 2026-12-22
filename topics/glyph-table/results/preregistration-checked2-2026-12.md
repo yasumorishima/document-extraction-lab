@@ -33,3 +33,11 @@ On round 1's pages the list alone would have given 0 wrong and "?" −53% (sampl
 
 ## Cost
 Cap USD 4, expected 1–2. Order: samples, then 2025-03 back to 2024-04. If the cap is reached, only finished sets are scored and the rest are named as not run.
+
+## Addendum: cap and order (2026-12-22, after the samples and part of the public pages were scored)
+- The public "?" were about ten times what was expected (89,877; the 2024 issues print the tables in other sizes than 2025-12), so the cap of USD 4 stopped the run
+  with **no issue finished**. Checking all 12 would cost about USD 13.
+- The order was not kept: to save time, four processes ran at once, each starting with its first issue (2025-03, 2024-12, 2024-09, 2024-06), and each stopped inside it.
+- Seen before this addendum: all sample results, and on pages 1, 2 and part of 3 of those four issues 0 added silent errors.
+- Change: the cap is raised by USD 1.2 to finish exactly those four issues (6,455 suggestions left). Only they are scored; the other eight are "not run" for the check.
+  They were picked by the order of the processes, not by a result. Bars unchanged.
