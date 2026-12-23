@@ -8,7 +8,7 @@ where the median is at least a quarter of the font size), or a letter, digit, ka
 confirms anyway.
 
 On issues already seen it drops 11 of 20,833, 9 of 19,248, 6 of 7,883, 4 of 7,843, 4 of 7,848, 0 of 8,293 and 16 of 5,684 labels, by their sizes markers, ticks, frames and a few fused pairs, and 786 of 33,736 in the
-monthly labour survey (flat bars of about 0.1 of the font size labelled as digits). The 13 pages re-read of round 1: misreads 817 → 1 (the "1" is 11 → 0; 1 "－" remains), 4 pages held that were not, 65 to 140 more "?" on page 7. Those numbers are tuning, not results.
+monthly labour survey (flat bars of about 0.1 of the font size labelled as digits). The 13 pages re-read of round 1: misreads 835 → 1 (the "1" 10 → 0; 1 "－" remains), 4 pages held that were not, 66 to 140 more "?" on page 7. Those numbers are tuning, not results.
 
 ## Held out
 | key | report | table from (not scored) | read |
