@@ -1,6 +1,7 @@
 """Decimal points between digits: the same pages with and without read(point=True) (added 2026-12-23, results/preregistration-point-2026-12.md)
 Usage: python run_point.py <prepared-dir> <out.json> <table issue> <issue> ...   (oldest first; issue:3-11+16 = only these pages)
 Arms: grow+++ of run_other.py (the table grows with every issue read), and "grow+++." = the same with point=True. The table is the same for both.
+ARMS="grow+++ grow+++. grow+++.!" adds the arm with doubt=True (results/preregistration-doubt-2026-12.md); grow+++ or grow+++. must be among them.
 CACHE=<dir> keeps every page's reading, so that a stopped run continues; use a new one for another list of issues.
 """
 import json, os, sys, time
@@ -9,7 +10,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import read_page, run_other
 from run_long import chosen, label
-ARMS = ("grow+++", "grow+++.")
+ARMS = tuple(os.environ.get("ARMS", "grow+++ grow+++.").split())
 
 def one(job):
     f = os.environ.get("CACHE") and Path(os.environ["CACHE"]) / f"{Path(job[0]).name[:-12]}{job[1]}.json"

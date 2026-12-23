@@ -439,14 +439,22 @@ def best_zoom(table, fills, th):
         v, z = max([(v, z)] + [(votes(y), y) for y in ((z[0] * f, z[1] * g) for f, g in ((0.995, 1), (1.005, 1), (1, 0.995), (1, 1.005)))])
     return v, z
 
-def regions(table, items, src, th):
+def unsure(table, b, th):
+    """The characters of the entry this bitmap matches when the table cannot tell them apart ("?"), NFKC; empty otherwise."""
+    if not b[6]: return set()                          # only measured, not drawn: no entry has its size
+    s, k = nearest(table, b)
+    return {unicodedata.normalize("NFKC", c) for c in table[k][3]} if k >= 0 and table[k][1] == "?" and accepts(table[k], s, th) else set()
+
+def regions(table, items, src, th, doubt=False):
     """Added 2026-12-23 (results/preregistration-scale-2026-12.md). A report can paste each table or chart at its own scale, another one every month.
     items = [(bitmap, k, flag)], src = the fill of each item, None if it is a part of one. Repeatedly: the enlargement under which most of the unread
     fills are accepted; a fill is read under it only if at least Z_SHARE of its Z_NEAR nearest glyphs are accepted under it too, those already read as
     the same character as before, so one odd shape cannot choose its own size. A glyph read at its printed size inside such a region is "?" if the region's size says otherwise.
     A character that depends on its size is also "?" when most glyphs around it are not read at the printed size.
     A dot (3 pt or less) is never read under an enlargement when half of its 4 nearest shapes are dots of its size (added 2026-12-23,
-    results/preregistration-dotrule-2026-12.md). Characters that are another character when enlarged (SIZE_PAIRS) stay "?". Changes items in place; returns the enlargements used."""
+    results/preregistration-dotrule-2026-12.md). Characters that are another character when enlarged (SIZE_PAIRS) stay "?". Changes items in place; returns the enlargements used.
+    doubt (added 2026-12-23, results/preregistration-doubt-2026-12.md): a shape that is ambiguous at its printed size (O and 0 alike) is not read as
+    one of those characters under an enlargement: the enlarged entry has the same look-alike, it was only never seen at that size."""
     zs = [ONE if k >= 0 else None for _, k, _ in items]; mid = [((b[0] + b[2]) / 2, (b[1] + b[3]) / 2) for b, _, _ in items]
     big = [i for i, (b, _, _) in enumerate(items) if max(b[2] - b[0], b[3] - b[1]) >= 2.0 and max(b[2] - b[0], b[3] - b[1]) < 40]; cell = 25.0; grid = {}
     for i in big: grid.setdefault((int(mid[i][0] // cell), int(mid[i][1] // cell)), []).append(i)
@@ -483,7 +491,7 @@ def regions(table, items, src, th):
         used.append([round(q, 4) for q in z])
         for i in new:
             zs[i] = z
-            if table[at(i)][1] not in SIZE_PAIRS: items[i] = (items[i][0], at(i), False)
+            if table[at(i)][1] not in SIZE_PAIRS and not (doubt and unicodedata.normalize("NFKC", table[at(i)][1]) in unsure(table, items[i][0], th)): items[i] = (items[i][0], at(i), False)
     for i, (b, k, _) in enumerate(items):              # read at the printed size, but standing among enlarged or unread ones
         if zs[i] != ONE: continue
         if table[k][1] in SIZE_PAIRS | set("_￣"):
@@ -554,7 +562,7 @@ def drawings(items):
             if near and 2 * sum(like(i, j) for j in near) >= len(near): out.add(i)
     return out
 
-def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallback=None, scales=(1.0,), beside=False, zoom_parts=False, point=False):
+def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallback=None, scales=(1.0,), beside=False, zoom_parts=False, point=False, doubt=False):
     """info, if a dict, receives: turn (degrees the page was turned back), unknown_share, held.
     fallback (added 2026-12-02, off by default): called as fallback(bitmap, table_char or None) for
     every glyph; its return value is written instead of the table's character or "?".
@@ -567,7 +575,8 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     that fits best under any enlargement. The share of "?" for the hold is measured after that. info["zooms"] lists the enlargements;
     info["held2"] is the hold decided without `drawings`.
     point (added 2026-12-23): a dot between two digits is a decimal point (`points`), before the share of "?" is measured; info["points"] counts them;
-    dots of a dotted rule under or over characters are not read either (`dotted_rules`)."""
+    dots of a dotted rule under or over characters are not read either (`dotted_rules`).
+    doubt (added 2026-12-23): with zoom_parts, a shape the table cannot tell apart at its printed size stays "?" (`regions`)."""
     fills, _ = glyphs.page_fills(pdf); rules = [glyphs.Fill([s]) for s in glyphs.page_rules(pdf)] if beside == 2 else []
     for r in rules: r.evenodd = False
     tilt = skew(fills) if orient else None
@@ -599,7 +608,7 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
             if k >= 0:
                 s = glyphs.dice(table[k][0], b); flag = risky(table, b, k, s, thin)
             items.append((b, k, flag)); src.append(subs if len(parts) == 1 else None)
-    zooms = regions(table, items, src, th) if zoom_parts else []
+    zooms = regions(table, items, src, th, doubt) if zoom_parts else []
     n_points = len(points(table, items)) if point else 0
     unknown = sum(k < 0 for _, k, _ in items) / max(1, len(items)); n_drawn = len(drawings(items)) if zoom_parts else 0
     unknown2 = (sum(k < 0 for _, k, _ in items) - n_drawn) / max(1, len(items) - n_drawn)

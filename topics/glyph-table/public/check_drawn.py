@@ -1,7 +1,7 @@
 """Is each outlined page the printed page? (added 2026-12-23) Both are rendered by poppler and the ink compared: the share of dark pixels of one that have no
 dark pixel of the other within 2 pixels, the larger of the two directions. Over 5% prints OTHER: do not read it nor label from it.
 Usage: python check_drawn.py <prepared-dir> <issue> ...     Needs pdftoppm and Pillow. A font that is not embedded is replaced by poppler too, by its own choice,
-so such a page shows as OTHER unless both choose the same.
+so such a page shows as OTHER unless both choose the same. False alarms are common (thin strokes, sizes that differ by a pixel): try it on issues known to be good first, and look at the marked pages (2026-12-23).
 """
 import glob, subprocess, sys, tempfile
 from PIL import Image, ImageChops, ImageFilter
