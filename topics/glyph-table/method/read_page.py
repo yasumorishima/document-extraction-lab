@@ -445,11 +445,12 @@ def unsure(table, b, th):
     s, k = nearest(table, b)
     return {unicodedata.normalize("NFKC", c) for c in table[k][3]} if k >= 0 and table[k][1] == "?" and accepts(table[k], s, th) else set()
 
-STACK_X, STACK_GAP = 0.15, 6.0
+STACK_X, STACK_GAP, DOTS = 0.15, 6.0, set(".．・･")
 
-def stacked(items):
+def stacked(items, table=None):
     """Added 2026-12-23 (results/preregistration-three-2026-12.md): dots right above one another, of one size and at most STACK_GAP of it apart, are the two
-    halves of a colon (or a dotted line), not two full stops. Returns the positions of those that were read."""
+    halves of a colon (or a dotted line), not two full stops. Returns the positions of those that were read.
+    With table (doubt=3, results/preregistration-dash-2026-12.md) only shapes read as a dot; without it an s right above an s counts too, which was a mistake."""
     dots = {}; out = []
     for i, (b, k, _) in enumerate(items):
         w, h = b[2] - b[0], b[3] - b[1]
@@ -457,7 +458,7 @@ def stacked(items):
     for (cx, cy), g in dots.items():
         near = [j for a in (-1, 0, 1) for c in (-2, -1, 0, 1, 2) for j in dots.get((cx + a, cy + c), ())]
         for i in g:
-            if items[i][1] < 0: continue
+            if items[i][1] < 0 or (table is not None and table[items[i][1]][1] not in DOTS): continue
             b = items[i][0]; w, h = b[2] - b[0], b[3] - b[1]
             if any(j != i and abs(items[j][0][0] - b[0]) <= STACK_X and abs(items[j][0][2] - b[2]) <= STACK_X and abs(items[j][0][3] - items[j][0][1] - h) <= STACK_X and 0 < abs(items[j][0][1] - b[1]) <= STACK_GAP * h for j in near): out.append(i)
     return out
@@ -557,6 +558,33 @@ def points(table, items):
 
 D_LINE, D_BIG, D_SAME, D_NEAR = (12.0, 12.0), 40.0, 20, 4
 
+DASH_LONG, DASH_RATIO, DASH_FULL, DASH_SAME = 12.0, (1.4, 6.0), 0.85, 5
+
+def bar(s):
+    """(length, width) of a closed subpath that is a slanted straight bar, with square or round ends; None otherwise. The axis comes from the area's
+    moments; the bar must fill DASH_FULL of the rectangle around it along that axis."""
+    x0, y0 = s[0]; p = [(x - x0, y - y0) for x, y in s]; A = X = Y = XX = YY = XY = 0.0
+    for (x, y), (u, v) in zip(p, p[1:] + p[:1]):
+        c = x * v - u * y; A += c / 2; X += (x + u) * c / 6; Y += (y + v) * c / 6
+        XX += (x * x + x * u + u * u) * c / 12; YY += (y * y + y * v + v * v) * c / 12; XY += (x * v + 2 * x * y + 2 * u * v + u * y) * c / 24
+    if abs(A) < 0.05: return None
+    mx, my = X / A, Y / A; a = 0.5 * math.atan2(2 * (XY / A - mx * my), (XX / A - mx * mx) - (YY / A - my * my)); ca, sa = math.cos(a), math.sin(a)
+    along, across = [x * ca + y * sa for x, y in p], [y * ca - x * sa for x, y in p]; l, w = max(along) - min(along), max(across) - min(across)
+    if w <= 0 or l > DASH_LONG or not DASH_RATIO[0] <= l / w <= DASH_RATIO[1] or abs(A) < DASH_FULL * l * w or min(abs(ca), abs(sa)) < 0.1: return None
+    return l, w
+
+def dashes(items, fills):
+    """Unread dashes of a slanted line in a chart, for the hold rule only (added 2026-12-23, results/preregistration-dash-2026-12.md); positions in items.
+    A dash is a slanted `bar`, one of at least DASH_SAME of about its length and width on the page."""
+    size, box = {}, {}
+    for s in (s for fl in fills for s in fl):
+        xs, ys = [x for x, _ in s], [y for _, y in s]
+        if max(max(xs) - min(xs), max(ys) - min(ys)) > DASH_LONG or not (r := bar(s)): continue
+        k = (round(r[0], 1), round(r[1], 1)); size[k] = size.get(k, 0) + 1
+        box.setdefault((int(min(xs)), int(min(ys))), []).append((min(xs), min(ys), max(xs), max(ys), k))
+    many = {k for k in size if sum(n for (l, w), n in size.items() if abs(l - k[0]) < 0.45 and abs(w - k[1]) < 0.25) >= DASH_SAME}
+    return {i for i, (b, k, _) in enumerate(items) if k < 0 and any(q[4] in many and max(abs(b[j] - q[j]) for j in range(4)) < 0.3 for dx in (-1, 0, 1) for dy in (-1, 0, 1) for q in box.get((int(b[0]) + dx, int(b[1]) + dy), ()))}
+
 def drawings(items):
     """Unread shapes that are no characters, for the hold rule only (added 2026-12-23, results/preregistration-hold-2026-12.md); positions in items.
     Lines (at least 12 pt long and 12 times as long as wide), shapes of 40 pt and more, and markers or dots: squarish, at most 6 pt, at least 20 unread
@@ -594,7 +622,8 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     point (added 2026-12-23): a dot between two digits is a decimal point (`points`), before the share of "?" is measured; info["points"] counts them;
     dots of a dotted rule under or over characters are not read either (`dotted_rules`).
     doubt (added 2026-12-23): with zoom_parts, a shape the table cannot tell apart at its printed size stays "?" (`regions`). doubt=2: also, on a page enlarged as a whole (scales), a character
-    that depends on its size (SIZE_PAIRS) is "?", and so are the dots of a colon (`stacked`)."""
+    that depends on its size (SIZE_PAIRS) is "?", and so are the dots of a colon (`stacked`).
+    doubt=3 (added 2026-12-23): `stacked` for dots only, and unread `dashes` of a chart's line do not count for info["held2"]."""
     fills, _ = glyphs.page_fills(pdf); rules = [glyphs.Fill([s]) for s in glyphs.page_rules(pdf)] if beside == 2 else []
     for r in rules: r.evenodd = False
     tilt = skew(fills) if orient else None
@@ -626,12 +655,12 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
             if k >= 0:
                 s = glyphs.dice(table[k][0], b); flag = risky(table, b, k, s, thin)
             items.append((b, k, flag)); src.append(subs if len(parts) == 1 else None)
-    if doubt == 2 and zoom != 1.0: items = [(b, -1, False) if k >= 0 and table[k][1] in SIZE_PAIRS else (b, k, f) for b, k, f in items]
+    if doubt >= 2 and zoom != 1.0: items = [(b, -1, False) if k >= 0 and table[k][1] in SIZE_PAIRS else (b, k, f) for b, k, f in items]
     zooms = regions(table, items, src, th, doubt) if zoom_parts else []
     n_points = len(points(table, items)) if point else 0
-    if doubt == 2:
-        for i in stacked(items): items[i] = (items[i][0], -1, False)
-    unknown = sum(k < 0 for _, k, _ in items) / max(1, len(items)); n_drawn = len(drawings(items)) if zoom_parts else 0
+    if doubt >= 2:
+        for i in stacked(items, table if doubt >= 3 else None): items[i] = (items[i][0], -1, False)
+    unknown = sum(k < 0 for _, k, _ in items) / max(1, len(items)); n_drawn = len(drawings(items) | (dashes(items, fills) if doubt >= 3 else set())) if zoom_parts else 0
     unknown2 = (sum(k < 0 for _, k, _ in items) - n_drawn) / max(1, len(items) - n_drawn)
     if beside:
         for f in (lambda t: joined(t, drawn), lambda t: alone(t, True, point)) if beside == 2 else (alone,):
