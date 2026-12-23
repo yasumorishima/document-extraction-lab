@@ -461,6 +461,30 @@ def regions(table, items, src, th):
         if kz < 0 or not same_char(table[kz][1], table[k][1]): items[i] = (b, -1, False)
     return used
 
+D_LINE, D_BIG, D_SAME, D_NEAR = (12.0, 12.0), 40.0, 20, 4
+
+def drawings(items):
+    """Unread shapes that are no characters, for the hold rule only (added 2026-12-23, results/preregistration-hold-2026-12.md); positions in items.
+    Lines (at least 12 pt long and 12 times as long as wide), shapes of 40 pt and more, and markers or dots: squarish, at most 6 pt, at least 20 unread
+    ones of the same size on the page, and at least half of the 4 nearest shapes are of that same size too (an unread decimal point stands between
+    digits, a chart's marker or a dotted line's dot beside its like)."""
+    wh = [(b[2] - b[0], b[3] - b[1]) for b, *_ in items]; out = set(); size = {}; cell = 20.0; grid = {}
+    mid = [((b[0] + b[2]) / 2, (b[1] + b[3]) / 2) for b, *_ in items]
+    for i, (w, h) in enumerate(wh):
+        grid.setdefault((int(mid[i][0] // cell), int(mid[i][1] // cell)), []).append(i)
+        if items[i][1] >= 0: continue
+        lo, hi = min(w, h), max(w, h)
+        if hi >= D_BIG or (hi >= D_LINE[0] and hi >= D_LINE[1] * lo): out.add(i)
+        elif hi <= 6.0 and lo >= 0.8 * hi: size.setdefault((round(w, 1), round(h, 1)), []).append(i)
+    like = lambda i, j: items[j][1] < 0 and abs(wh[i][0] - wh[j][0]) <= 0.15 and abs(wh[i][1] - wh[j][1]) <= 0.15
+    for (a, b), group in size.items():
+        if sum(len(v) for (c, d), v in size.items() if abs(a - c) < 0.15 and abs(b - d) < 0.15) < D_SAME: continue
+        for i in group:
+            x, y = mid[i]; gx, gy = int(x // cell), int(y // cell)
+            near = sorted((j for p in (-1, 0, 1) for q in (-1, 0, 1) for j in grid.get((gx + p, gy + q), ()) if j != i), key=lambda j: (mid[j][0] - x) ** 2 + (mid[j][1] - y) ** 2)[:D_NEAR]
+            if near and 2 * sum(like(i, j) for j in near) >= len(near): out.add(i)
+    return out
+
 def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallback=None, scales=(1.0,), beside=False, zoom_parts=False):
     """info, if a dict, receives: turn (degrees the page was turned back), unknown_share, held.
     fallback (added 2026-12-02, off by default): called as fallback(bitmap, table_char or None) for
@@ -471,7 +495,8 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     beside (added 2026-12-22): small marks with no character beside them are written "?" (see `alone`). The share of "?" that
     decides whether the page is held is measured before that. beside=2 (added 2026-12-23): also `contents_rows` and `joined`.
     zoom_parts (added 2026-12-23): tables and charts pasted at another scale are read by `regions`; a page the table hardly knows is turned the way
-    that fits best under any enlargement. The share of "?" for the hold is measured after that. info["zooms"] lists the enlargements."""
+    that fits best under any enlargement. The share of "?" for the hold is measured after that. info["zooms"] lists the enlargements;
+    info["held2"] is the hold decided without `drawings`."""
     fills, _ = glyphs.page_fills(pdf); rules = [glyphs.Fill([s]) for s in glyphs.page_rules(pdf)] if beside == 2 else []
     for r in rules: r.evenodd = False
     tilt = skew(fills) if orient else None
@@ -504,7 +529,8 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
                 s = glyphs.dice(table[k][0], b); flag = risky(table, b, k, s, thin)
             items.append((b, k, flag)); src.append(subs if len(parts) == 1 else None)
     zooms = regions(table, items, src, th) if zoom_parts else []
-    unknown = sum(k < 0 for _, k, _ in items) / max(1, len(items))
+    unknown = sum(k < 0 for _, k, _ in items) / max(1, len(items)); n_drawn = len(drawings(items)) if zoom_parts else 0
+    unknown2 = (sum(k < 0 for _, k, _ in items) - n_drawn) / max(1, len(items) - n_drawn)
     if beside:
         for f in (lambda t: joined(t, drawn), lambda t: alone(t, True)) if beside == 2 else (alone,):
             for i in f([(b, None if k < 0 else table[k][1]) for b, k, _ in items]): items[i] = (items[i][0], -1, False)
@@ -520,7 +546,7 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     if info is not None:
         big = tilt is not None and abs(tilt) > SKEW_HOLD_DEG
         info.update(zooms=zooms, skew=None if tilt is None else round(tilt, 3), turn=deg, scale=round(zoom, 4), unknown_share=round(unknown, 4),
-                    held=unknown > HOLD or big)
+                    held=unknown > HOLD or big, drawings=n_drawn, unknown_share2=round(unknown2, 4), held2=unknown2 > HOLD or big)
     lines, flags = [], []
     for row in rows:
         line = ""
