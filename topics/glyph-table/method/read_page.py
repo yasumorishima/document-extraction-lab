@@ -472,6 +472,40 @@ def regions(table, items, src, th):
         if kz < 0 or not same_char(table[kz][1], table[k][1]): items[i] = (b, -1, False)
     return used
 
+P_SIZE, P_GAP, P_GAP1, P_WIDE, P_FOOT, P_FREE = (0.06, 0.25), 0.6, 0.8, (0.2, 1.0), (-0.08, 0.22), 0.7
+
+def points(table, items):
+    """Added 2026-12-23 (results/preregistration-point-2026-12.md). At many sizes "." and "・" are the same round dot, so the table says "?". An unread dot
+    is a decimal point when it stands between a digit read by the table and another digit, or an unread shape that could be one (P_WIDE), both of about
+    the same height and on the same line, at most P_GAP of their height away (P_GAP1 from a "1", which is narrow, or an unread shape), and the dot is round or square, P_SIZE of their height, at their foot (P_FOOT). A dot with another one of its size
+    within P_FREE of that height (dotted rules, leaders) stays "?". Changes items in place; returns the positions."""
+    dot = next((i for c in ".．" for i, e in enumerate(table) if e[1] == c), None)
+    if dot is None: return []
+    cell = 10.0; tall, dots = {}, {}
+    for i, (b, k, _) in enumerate(items):
+        w, h = b[2] - b[0], b[3] - b[1]; x, y = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+        c = unicodedata.normalize("NFKC", table[k][1]) if k >= 0 else ""
+        if c in set("0123456789") or (not c and P_WIDE[0] * h <= w <= P_WIDE[1] * h): tall.setdefault((int(x // cell), int(y // cell)), []).append((b, c))
+        if max(w, h) <= 4.0 and min(w, h) >= 0.8 * max(w, h): dots.setdefault((int(x // cell), int(y // cell)), []).append(i)
+    around = lambda g, x, y: [v for a in (-1, 0, 1) for c in (-1, 0, 1) for v in g.get((int(x // cell) + a, int(y // cell) + c), ())]
+    out = []
+    for i in [i for v in dots.values() for i in v if items[i][1] < 0]:
+        b = items[i][0]; w, h = b[2] - b[0], b[3] - b[1]; x, y = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2; sides = []
+        for left in (True, False):
+            gap = lambda n: b[0] - n[2] if left else n[0] - b[2]
+            near = [(n, c) for n, c in around(tall, x, y) if -0.1 * (n[3] - n[1]) <= gap(n) <= (P_GAP if c not in ("", "1") else P_GAP1) * (n[3] - n[1]) and P_FOOT[0] <= (y - n[1]) / (n[3] - n[1]) <= P_FOOT[1]
+                    and P_SIZE[0] <= max(w, h) / (n[3] - n[1]) <= P_SIZE[1]]
+            if near: sides.append(min(near, key=lambda v: gap(v[0])))
+        if len(sides) < 2 or not (sides[0][1] or sides[1][1]): continue
+        l, r = sides[0][0], sides[1][0]; H = min(l[3] - l[1], r[3] - r[1])
+        if max(l[3] - l[1], r[3] - r[1]) > 1.15 * H or abs(l[1] - r[1]) > 0.1 * H: continue
+        def beside(j):
+            n = items[j][0]; return j != i and abs(n[2] - n[0] - w) <= 0.25 and abs(n[3] - n[1] - h) <= 0.25 and max(abs((n[0] + n[2]) / 2 - x), abs((n[1] + n[3]) / 2 - y)) < P_FREE * H
+        if any(beside(j) for j in around(dots, x, y)): continue
+        out.append(i)
+    for i in out: items[i] = (items[i][0], dot, False)
+    return out
+
 D_LINE, D_BIG, D_SAME, D_NEAR = (12.0, 12.0), 40.0, 20, 4
 
 def drawings(items):
@@ -496,7 +530,7 @@ def drawings(items):
             if near and 2 * sum(like(i, j) for j in near) >= len(near): out.add(i)
     return out
 
-def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallback=None, scales=(1.0,), beside=False, zoom_parts=False):
+def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallback=None, scales=(1.0,), beside=False, zoom_parts=False, point=False):
     """info, if a dict, receives: turn (degrees the page was turned back), unknown_share, held.
     fallback (added 2026-12-02, off by default): called as fallback(bitmap, table_char or None) for
     every glyph; its return value is written instead of the table's character or "?".
@@ -507,7 +541,8 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     decides whether the page is held is measured before that. beside=2 (added 2026-12-23): also `contents_rows` and `joined`.
     zoom_parts (added 2026-12-23): tables and charts pasted at another scale are read by `regions`; a page the table hardly knows is turned the way
     that fits best under any enlargement. The share of "?" for the hold is measured after that. info["zooms"] lists the enlargements;
-    info["held2"] is the hold decided without `drawings`."""
+    info["held2"] is the hold decided without `drawings`.
+    point (added 2026-12-23): a dot between two digits is a decimal point (`points`), before the share of "?" is measured; info["points"] counts them."""
     fills, _ = glyphs.page_fills(pdf); rules = [glyphs.Fill([s]) for s in glyphs.page_rules(pdf)] if beside == 2 else []
     for r in rules: r.evenodd = False
     tilt = skew(fills) if orient else None
@@ -540,6 +575,7 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
                 s = glyphs.dice(table[k][0], b); flag = risky(table, b, k, s, thin)
             items.append((b, k, flag)); src.append(subs if len(parts) == 1 else None)
     zooms = regions(table, items, src, th) if zoom_parts else []
+    n_points = len(points(table, items)) if point else 0
     unknown = sum(k < 0 for _, k, _ in items) / max(1, len(items)); n_drawn = len(drawings(items)) if zoom_parts else 0
     unknown2 = (sum(k < 0 for _, k, _ in items) - n_drawn) / max(1, len(items) - n_drawn)
     if beside:
@@ -556,7 +592,7 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
         rows[-1].append((b, k, flag))
     if info is not None:
         big = tilt is not None and abs(tilt) > SKEW_HOLD_DEG
-        info.update(zooms=zooms, skew=None if tilt is None else round(tilt, 3), turn=deg, scale=round(zoom, 4), unknown_share=round(unknown, 4),
+        info.update(zooms=zooms, points=n_points, skew=None if tilt is None else round(tilt, 3), turn=deg, scale=round(zoom, 4), unknown_share=round(unknown, 4),
                     held=unknown > HOLD or big, drawings=n_drawn, unknown_share2=round(unknown2, 4), held2=unknown2 > HOLD or big)
     lines, flags = [], []
     for row in rows:
