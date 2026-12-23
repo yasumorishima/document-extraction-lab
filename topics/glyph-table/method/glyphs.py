@@ -202,5 +202,11 @@ def page_fills(path):
         if keep: fills.append(keep)
     return fills, rules
 
+def page_rules(path):
+    """The table rules page_fills() leaves out, each as a subpath in the same coordinates."""
+    m = shown(path); out = [s for fl in filled_paths_raw(page_content(path)) for s in fl if is_rule(s)]
+    if m: a, b, c, d, e, f = m; out = [[(a*x + c*y + e, b*x + d*y + f) for x, y in s] for s in out]
+    return out
+
 def page_glyphs(path, scale=8.0):
     return [bitmap(s, scale) for s in filled_paths(page_content(path))]
