@@ -37,3 +37,12 @@ The table grows with each issue read. `check_truth.py` and `check_drawn.py` are 
 If the two arms read a report identically, D1-D3 say only that the change does no harm there, not that it helps; the number of shapes that changed is reported.
 
 No API use.
+
+## Addendum, before any of these issues was read
+`check_truth.py`: no DAMAGED page. `check_drawn.py`: **every one of the 11 issues has pages marked OTHER**, so the rule above would drop them all. The rule was written without trying that check on these reports. Tried now on four issues that were already read well
+(di 2024-11, maikin 2025-06, 2025-08, shouhi 2023-05), it marks pages there too, up to 10.0 / 14.8 / 15.4 / 9.0%. The marks come from the check, not from the pages:
+- The "100%" pages of di differ from the original in size by 1 pixel (827x1170 and 827x1169); cut to the same size they are at 7.5% or less.
+- The rest (at most 15.4%) are thin strokes that fall on either side of the black/white limit. Two pages were looked at as a difference picture (maikin 2025-03 p13, shouhi 2022-04 p8), and a part of four others side by side at 200 dpi
+  (di 2025-12 p8, 2025-11 p21, shouhi 2022-05 p12, maikin 2025-04 p13): the same characters at the same places, a little heavier. The other marked pages were not looked at.
+
+**Change to the plan**: OTHER pages are not dropped in this evaluation. All issues in the table above are read. Nothing else changes.
