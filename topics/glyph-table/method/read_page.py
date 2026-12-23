@@ -369,7 +369,99 @@ def orientation(table, fills, th):
         if best is None or n > best[1]: best = (deg, n)
     return best[0]
 
-def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallback=None, scales=(1.0,), beside=False):
+Z_MIN, Z_MAX, Z_STEP = 0.6, 1.7, 1.01
+Z_SAMPLE, Z_ROUNDS, Z_VOTES, Z_TOP, Z_STRETCH = 100, 12, 8, 12, 1.2
+ONE = (1.0, 1.0)
+Z_NEAR, Z_SHARE = 8, 0.375
+SIZE_PAIRS = set("っつッツゃやャヤゅゆュユょよョヨぁあァアぃいィイぅうゥウぇえェエぉおォオゎわヮワヵカヶケヵか" "cCoOsSvVwWxXzZpPkK" "〇○◯°゜˚" "一ー－-‐―—–" "lI|｜" "エ工ニ二ロ口カ力ハ八ト卜タ夕ヘへベべペぺリり")
+
+def outline(fl):
+    """The box of an unread fill, in the place of its bitmap (drawing a chart's large shapes only to report "?" took most of the time)."""
+    xs = [x for s in fl for x, _ in s]; ys = [y for s in fl for _, y in s]
+    return (min(xs), min(ys), max(xs), max(ys), 0, 0, [])
+
+def zoomed(fl, z):
+    zx, zy = z; g = glyphs.Fill([(x * zx, y * zy) for x, y in s] for s in fl); g.evenodd = fl.evenodd; return g
+
+def extent(fl):
+    xs = [x for s in fl for x, _ in s]; ys = [y for s in fl for _, y in s]
+    return max(xs) - min(xs), max(ys) - min(ys)
+
+def best_zoom(table, fills, th):
+    """(votes, (zx, zy)): the enlargement under which the table accepts the most of these fills (a sample of them). Width and height have their own
+    factor: a pasted table can be stretched. Candidates come from the measures alone: the glyphs of one pasted table agree on the ratio to their
+    own table entries, every other entry points somewhere else."""
+    fills = fills[::max(1, len(fills) // Z_SAMPLE)]; bins = {}
+    known = getattr(table, "_wh", None)
+    if known is None or known[0] != len(table):
+        known = (len(table), sorted({(round(e[0][2] - e[0][0], 2), round(e[0][3] - e[0][1], 2)) for e in table if e[1] != "?" and e[1] not in SIZE_PAIRS | BARS and min(e[0][2] - e[0][0], e[0][3] - e[0][1]) > 1.5}))
+        table._wh = known
+    step = math.log(Z_STEP)
+    for fl in fills:
+        w, h = extent(fl)
+        if min(w, h) <= 1.0: continue
+        mine = set()
+        for W, H in known[1]:
+            a, b = W / w, H / h
+            if Z_MIN < a < Z_MAX and Z_MIN < b < Z_MAX and 1 / Z_STRETCH < a / b < Z_STRETCH: mine.add((round(math.log(a) / step), round(math.log(b) / step)))
+        for m in mine: bins[m] = bins.get(m, 0) + 1
+    if not bins: return 0, (1.0, 1.0)
+    first = sorted(bins, key=lambda m: -bins[m])[:200]
+    top = sorted(first, key=lambda m: -sum(bins.get((m[0] + i, m[1] + j), 0) for i in (-1, 0, 1) for j in (-1, 0, 1)) - bins[m])[:Z_TOP]
+    votes = lambda z: sum(1 for fl in fills if (k := _draw(table, zoomed(fl, z), th)[1]) >= 0 and table[k][1] not in SIZE_PAIRS | BARS)
+    v, z = max((votes(z), z) for z in ((Z_STEP ** a, Z_STEP ** b) for a, b in top))
+    for _ in range(2):                                 # climb to the middle of the peak
+        v, z = max([(v, z)] + [(votes(y), y) for y in ((z[0] * f, z[1] * g) for f, g in ((0.995, 1), (1.005, 1), (1, 0.995), (1, 1.005)))])
+    return v, z
+
+def regions(table, items, src, th):
+    """Added 2026-12-23 (results/preregistration-scale-2026-12.md). A report can paste each table or chart at its own scale, another one every month.
+    items = [(bitmap, k, flag)], src = the fill of each item, None if it is a part of one. Repeatedly: the enlargement under which most of the unread
+    fills are accepted; a fill is read under it only if at least Z_SHARE of its Z_NEAR nearest glyphs are accepted under it too, those already read as
+    the same character as before, so one odd shape cannot choose its own size. A glyph read at its printed size inside such a region is "?" if the region's size says otherwise.
+    A character that depends on its size is also "?" when most glyphs around it are not read at the printed size.
+    Characters that are another character when enlarged (SIZE_PAIRS) stay "?". Changes items in place; returns the enlargements used."""
+    zs = [ONE if k >= 0 else None for _, k, _ in items]; mid = [((b[0] + b[2]) / 2, (b[1] + b[3]) / 2) for b, _, _ in items]
+    big = [i for i, (b, _, _) in enumerate(items) if max(b[2] - b[0], b[3] - b[1]) >= 2.0 and max(b[2] - b[0], b[3] - b[1]) < 40]; cell = 25.0; grid = {}
+    for i in big: grid.setdefault((int(mid[i][0] // cell), int(mid[i][1] // cell)), []).append(i)
+    def near(i):
+        x, y = mid[i]; gx, gy = int(x // cell), int(y // cell)
+        c = [j for a in (-1, 0, 1) for b in (-1, 0, 1) for j in grid.get((gx + a, gy + b), ()) if j != i]
+        return sorted(c, key=lambda j: (mid[j][0] - x) ** 2 + (mid[j][1] - y) ** 2)[:Z_NEAR]
+    used, hood, dead = [], {}, set()
+    for _ in range(Z_ROUNDS):
+        todo = [i for i in big if zs[i] is None and src[i] is not None and i not in dead]
+        if len(todo) < Z_VOTES: break
+        votes, z = best_zoom(table, [src[i] for i in todo], th)
+        if votes < Z_VOTES: break
+        seen = {}
+        def at(i):                                     # what glyph i is under z
+            if i not in seen: seen[i] = _draw(table, zoomed(src[i], z), th)[1] if src[i] is not None else -1
+            return seen[i]
+        def agrees(j): return at(j) >= 0 and (items[j][1] < 0 or same_char(table[at(j)][1], table[items[j][1]][1]))
+        hit = [i for i in range(len(items)) if zs[i] is None and at(i) >= 0]; new = []
+        for i in hit:
+            n = hood.setdefault(i, near(i))
+            if len(n) >= 3 and sum(map(agrees, n)) >= Z_SHARE * len(n): new.append(i)
+        dead |= set(hit) - set(new)
+        if not new: continue
+        used.append([round(q, 4) for q in z])
+        for i in new:
+            zs[i] = z
+            if table[at(i)][1] not in SIZE_PAIRS: items[i] = (items[i][0], at(i), False)
+    for i, (b, k, _) in enumerate(items):              # read at the printed size, but standing among enlarged or unread ones
+        if zs[i] != ONE: continue
+        if table[k][1] in SIZE_PAIRS | set("_￣"):
+            n = hood.setdefault(i, near(i))
+            if n and sum(zs[j] == ONE for j in n) < Z_SHARE * len(n): items[i] = (b, -1, False); continue
+        if not used: continue
+        n = hood.setdefault(i, near(i)); around = [zs[j] for j in n if zs[j] not in (None, ONE)]
+        if len(around) < max(2, Z_SHARE * len(n)): continue
+        z = sorted(around)[len(around) // 2]; kz = _draw(table, zoomed(src[i], z), th)[1] if src[i] is not None else -1
+        if kz < 0 or not same_char(table[kz][1], table[k][1]): items[i] = (b, -1, False)
+    return used
+
+def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallback=None, scales=(1.0,), beside=False, zoom_parts=False):
     """info, if a dict, receives: turn (degrees the page was turned back), unknown_share, held.
     fallback (added 2026-12-02, off by default): called as fallback(bitmap, table_char or None) for
     every glyph; its return value is written instead of the table's character or "?".
@@ -377,7 +469,9 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     glyphs (a page printed on another paper size is the same page, shrunk). info["scale"] says which. Boxes are then in the
     enlarged page.
     beside (added 2026-12-22): small marks with no character beside them are written "?" (see `alone`). The share of "?" that
-    decides whether the page is held is measured before that. beside=2 (added 2026-12-23): also `contents_rows` and `joined`."""
+    decides whether the page is held is measured before that. beside=2 (added 2026-12-23): also `contents_rows` and `joined`.
+    zoom_parts (added 2026-12-23): tables and charts pasted at another scale are read by `regions`; a page the table hardly knows is turned the way
+    that fits best under any enlargement. The share of "?" for the hold is measured after that. info["zooms"] lists the enlargements."""
     fills, _ = glyphs.page_fills(pdf); rules = [glyphs.Fill([s]) for s in glyphs.page_rules(pdf)] if beside == 2 else []
     for r in rules: r.evenodd = False
     tilt = skew(fills) if orient else None
@@ -386,6 +480,9 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     if len(scales) > 1: zoom = max(scales, key=lambda z: accepted(table, enlarge(fills, z), th))    # a tie keeps the first
     if zoom != 1.0: fills = enlarge(fills, zoom); rules = enlarge(rules, zoom)
     deg = orientation(table, fills, th) if orient else 0
+    if zoom_parts and orient and fills and accepted(table, turn(fills, deg), th) < 0.5 * min(len(fills), SAMPLE):
+        some = [fl for fl in fills if 2.0 <= max(extent(fl)) < 40]
+        if some: deg = max(TURNS, key=lambda d: (best_zoom(table, turn(some, d), th)[0], d == deg))
     if deg: fills = turn(fills, deg); rules = turn(rules, deg)
     drawn = [s for fl in fills + rules for s in fl] if beside == 2 else []
     if tilt is not None and abs(tilt) > SKEW_MIN_DEG:   # rules that were tilted are straight now
@@ -394,18 +491,19 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
             g = glyphs.Fill(sub for sub in fl if not glyphs.is_rule(sub)); g.evenodd = fl.evenodd
             if g: kept.append(g)
         fills = kept
-    items = []
+    items, src = [], []
     for subs in fills:
         whole, k = _draw(table, subs, th)
         if k >= 0 or table.one_per_fill or len(subs) == 1:
-            parts = [(whole or glyphs.bitmap(subs), k)]
+            parts = [(whole or (outline(subs) if zoom_parts else glyphs.bitmap(subs)), k)]
         else:
             parts = _split(table, subs, th)
         for b, k in parts:
             flag = False
             if k >= 0:
                 s = glyphs.dice(table[k][0], b); flag = risky(table, b, k, s, thin)
-            items.append((b, k, flag))
+            items.append((b, k, flag)); src.append(subs if len(parts) == 1 else None)
+    zooms = regions(table, items, src, th) if zoom_parts else []
     unknown = sum(k < 0 for _, k, _ in items) / max(1, len(items))
     if beside:
         for f in (lambda t: joined(t, drawn), lambda t: alone(t, True)) if beside == 2 else (alone,):
@@ -421,7 +519,7 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
         rows[-1].append((b, k, flag))
     if info is not None:
         big = tilt is not None and abs(tilt) > SKEW_HOLD_DEG
-        info.update(skew=None if tilt is None else round(tilt, 3), turn=deg, scale=round(zoom, 4), unknown_share=round(unknown, 4),
+        info.update(zooms=zooms, skew=None if tilt is None else round(tilt, 3), turn=deg, scale=round(zoom, 4), unknown_share=round(unknown, 4),
                     held=unknown > HOLD or big)
     lines, flags = [], []
     for row in rows:
