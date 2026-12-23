@@ -19,6 +19,7 @@ INLINE_IMAGE = re.compile(rb"(?<!\S)BI\s.*?\sID\s.*?\sEI(?!\S)", re.S)     # its
 def page_content(path):
     data = open(path, "rb").read()
     m = re.search(rb"/Contents\s+(\d+)\s+0\s+R", data)
+    if m is None: return b""                          # a blank page has no content stream
     obj = re.search(rb"\n%s 0 obj\s*<<(.*?)>>\s*stream\r?\n" % m.group(1), data, re.S)
     lm = re.search(rb"/Length\s+(\d+)(\s+\d+\s+R)?", obj.group(1))
     if lm.group(2):                                   # indirect length: "/Length 7 0 R"

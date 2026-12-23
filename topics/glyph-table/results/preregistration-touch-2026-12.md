@@ -31,3 +31,7 @@ machine's substitute font; the same machine draws all issues. The truth is compa
 - **X3 useful** (`grow++`, all issues together): at most 20% of the pages held and at most 10% of the characters unread.
 - **X4 price**: unread characters on pages not held are at most 0.5% of the truth characters more than in `once+`.
 - A page whose text layer differs from its print is named and also reported without it. No API use.
+
+## Addendum 1 (2026-12-23, after roudou, juchu and service 2024-08 were scored)
+The run on service stopped at its second issue: page 25 of 2024-09 is **blank**, so its PDF has no content stream and `glyphs.page_content` failed. Fix: such a page has no glyphs
+(one line, nothing about reading changes). service is run again from the start with the same settings; 2024-08 must come out the same. The report therefore also counts as "stopped as it was".
