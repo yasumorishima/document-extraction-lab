@@ -8,7 +8,8 @@ Arms: once = the table of issue 1. plain = once, without undoing a change of pap
 the small mark whose box it lies in is not labelled as that mark.
 --touch (results/preregistration-touch-2026-12.md): arms once, once+, once++, grow+, grow++; ++ = read(beside=2).
 --regions (results/preregistration-scale-2026-12.md): arms once, once++, once+++, grow++, grow+++; +++ = read(beside=2, zoom_parts=True),
-and its table is built without labels of an impossible size (`strangers`, results/preregistration-scale2-2026-12.md). ITEMS=<dir> also stores every glyph read.
+and its table is built without labels of an impossible size (`strangers`, results/preregistration-scale2-2026-12.md). held2 (results/preregistration-hold-2026-12.md) = the hold decided without lines, markers and dots; the reading is the same.
+ITEMS=<dir> also stores every glyph read.
 """
 import glob, json, os, pickle, re, sys, time, unicodedata
 from collections import Counter
@@ -106,7 +107,7 @@ def read_one(job):
     one = lambda c: norm(_prep(c, True, True)); over_char = sum((Counter(one(c) for _, c in items if c) - Counter(one(x[0]) for x in boxes)).values())
     return Path(pdf).name[:-12], arm, {"over": b["over"], "over_char": over_char, "misread": misread, "q": b["unassigned"], "short": b["short"], "truth_chars": b["truth_chars"], "glyphs": len(items),
         "q_character": blank["character"], "q_not_character": blank["not a character"],
-        "held": info["held"], "turn": info["turn"], "skew": info["skew"], "scale": z, "zooms": info["zooms"], "left": dict(left.most_common(40)), "wrong": wrong}
+        "held": info["held"], "held2": info["held2"], "drawings": info["drawings"], "unknown_share": [info["unknown_share"], info["unknown_share2"]], "turn": info["turn"], "skew": info["skew"], "scale": z, "zooms": info["zooms"], "left": dict(left.most_common(40)), "wrong": wrong}
 
 if __name__ == "__main__":
     REG = "--regions" in sys.argv; TOUCH = REG or "--touch" in sys.argv; PLUS = TOUCH or "--beside" in sys.argv; sys.argv = [a for a in sys.argv if a not in ("--beside", "--touch", "--regions")]
