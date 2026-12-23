@@ -111,7 +111,7 @@ def read_one(job):
     from make_check_set import truth_char
     pdf, arm, scales = job; tr = pdf.replace("-outline.pdf", "-truth.json"); items = []; info = {}
     def fb(b, c): items.append((b[:4], c)); return c or "?"
-    text, _ = read_page.read(pdf, TABLE[arm], TH, info=info, fallback=fb, scales=scales, beside=min(2, arm.count("+")), zoom_parts="+++" in arm, point="." in arm, doubt=2 if "!!" in arm else "!" in arm)
+    text, _ = read_page.read(pdf, TABLE[arm], TH, info=info, fallback=fb, scales=scales, beside=min(2, arm.count("+")), zoom_parts="+++" in arm, point="." in arm, doubt=arm.count("!"))
     if os.environ.get("ITEMS"): pickle.dump((items, info), open(f"{os.environ['ITEMS']}/{Path(pdf).name[:-12]}{arm}.pickle", "wb"))
     b = bag(text, tr, nfkc=True, loose=True)
     boxes = [x for l in json.load(open(tr))["lines"] for x in l["chars"]]; z = info["scale"]; wrong = []; misread = []; blank = Counter(); left = Counter()
