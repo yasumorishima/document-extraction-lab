@@ -50,7 +50,12 @@ def labels_scaled(job):
         with tempfile.NamedTemporaryFile("w", suffix=".json") as f:
             json.dump(t, f); f.flush(); gl, stray, per = read_page.labelled_glyphs(pdf, f.name, with_size=True)
     finally: glyphs.page_fills = old
-    return [(b, c[0], c[0] in read_page.LOW | read_page.MID and b[3] - b[1] > 0.4 * c[1], ((b[2] - b[0]) / c[1], (b[3] - b[1]) / c[1])) for b, c in gl], per
+    boxes = [c for l in t["lines"] for c in l["chars"]]; cells = {}
+    for i, (ch, x, adv, y, size, *_) in enumerate(boxes): cells.setdefault(int(y // 20), []).append(i)
+    def home(b, ch):                                   # the character box this glyph got its label from
+        cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+        return next((i for r in range(-2, 3) for i in cells.get(int(cy // 20) + r, ()) if boxes[i][0] == ch and boxes[i][1] <= cx <= boxes[i][1] + boxes[i][2] and boxes[i][3] - 0.35 * boxes[i][4] <= cy <= boxes[i][3] + boxes[i][4]), None)
+    return [(b, c[0], c[0] in read_page.LOW | read_page.MID and b[3] - b[1] > 0.4 * c[1], ((b[2] - b[0]) / c[1], (b[3] - b[1]) / c[1]), home(b, c[0])) for b, c in gl], per
 
 def printed(boxes, b, ch):
     """Is this character in the text layer at this place? The main measure since 2026-12-23: every accepted glyph is looked up by position, so a real
@@ -61,7 +66,7 @@ def printed(boxes, b, ch):
 def broken(r, n):
     """The page was read (not held) but its text layer says something else for more than 5% of the characters: the text layer is wrong, not the
     shapes (a person labelling from the print would not be misled), so its labels are not added."""
-    arm = next(a for a in ("grow+", "once+", "grow++", "once++", "grow+++", "grow+++.") if a in r["pages"][n]); p = r["pages"][n][arm]
+    arm = next(a for a in ("grow+", "once+", "grow++", "once++", "grow+++", "grow+++.", "grow+++.!") if a in r["pages"][n]); p = r["pages"][n][arm]
     bad = sum(1 for w in r["wrong"].get(arm, []) if w[0] == n and w[2] is not None); n_read = p["glyphs"] - p["q_character"] - p["q_not_character"]
     if p["held"] or bad <= 0.05 * n_read: return False
     r.setdefault("text_layer_not_used", []).append(n); return True
@@ -74,16 +79,31 @@ def strangers(labelled):
     from statistics import median
     size = {}
     for gl, _ in labelled:
-        for _, c, _, wh in gl: size.setdefault(c, []).append(wh)
+        for _, c, _, wh, _ in gl: size.setdefault(c, []).append(wh)
     ref = {c: [(median if len(v) > 2 else max)(x[i] for x in v) for i in (0, 1)] for c, v in size.items()}
     odd = lambda c, wh: any(m >= 0.25 and not 0.5 * m <= x <= 1.8 * m for x, m in zip(wh, ref[c])) or (max(wh) < 0.35 and c.isalnum() and unicodedata.category(c[0]) != "Lm")
-    return {(i, j) for i, (gl, _) in enumerate(labelled) for j, (_, c, _, wh) in enumerate(gl) if odd(c, wh)}
+    return {(i, j) for i, (gl, _) in enumerate(labelled) for j, (_, c, _, wh, _) in enumerate(gl) if odd(c, wh)}
 
-def extend(table, labelled, plus=False, sized=False):
-    out = strangers(labelled) if sized else ()
+def rivals(labelled):
+    """Two different shapes in one character's box: only one of them is the character (added 2026-12-23, results/preregistration-three-2026-12.md; the
+    dash of a chart's line in the box of a 7 had been labelled 7). A shape stays if the issue has it under the same label in a box of its own; the others are returned as (page, position)."""
+    out, own, shared = set(), {}, []
+    for i, (gl, _) in enumerate(labelled):
+        box = {}
+        for j, g in enumerate(gl): box.setdefault(g[4], []).append(j)
+        for k, js in box.items():
+            if k is None or len(js) < 2 or all(glyphs.dice(gl[js[0]][0], gl[j][0]) >= TH for j in js[1:]): [own.setdefault(gl[j][1], []).append(gl[j][0]) for j in js]
+            else: shared += [(i, j) for j in js]
+    for i, j in shared:
+        b, c, *_ = labelled[i][0][j]
+        if not any(glyphs.dice(b, x) >= TH for x in own.get(c, ())): out.add((i, j))
+    return out
+
+def extend(table, labelled, plus=False, sized=False, alone=False):
+    out = (strangers(labelled) if sized else set()) | (rivals(labelled) if alone else set())
     for i, (gl, per) in enumerate(labelled):
         if per and max(per) > 1: table.one_per_fill = False
-        for j, (b, c, big, _) in enumerate(gl): read_page.add(table, b, "?" if plus and big or (i, j) in out else c, TH, bars=True)
+        for j, (b, c, big, *_) in enumerate(gl): read_page.add(table, b, "?" if plus and big or (i, j) in out else c, TH, bars=True)
     return table
 
 def read_one(job):
@@ -91,7 +111,7 @@ def read_one(job):
     from make_check_set import truth_char
     pdf, arm, scales = job; tr = pdf.replace("-outline.pdf", "-truth.json"); items = []; info = {}
     def fb(b, c): items.append((b[:4], c)); return c or "?"
-    text, _ = read_page.read(pdf, TABLE[arm], TH, info=info, fallback=fb, scales=scales, beside=min(2, arm.count("+")), zoom_parts="+++" in arm, point="." in arm, doubt=arm.endswith("!"))
+    text, _ = read_page.read(pdf, TABLE[arm], TH, info=info, fallback=fb, scales=scales, beside=min(2, arm.count("+")), zoom_parts="+++" in arm, point="." in arm, doubt=2 if "!!" in arm else "!" in arm)
     if os.environ.get("ITEMS"): pickle.dump((items, info), open(f"{os.environ['ITEMS']}/{Path(pdf).name[:-12]}{arm}.pickle", "wb"))
     b = bag(text, tr, nfkc=True, loose=True)
     boxes = [x for l in json.load(open(tr))["lines"] for x in l["chars"]]; z = info["scale"]; wrong = []; misread = []; blank = Counter(); left = Counter()

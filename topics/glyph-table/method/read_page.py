@@ -445,6 +445,23 @@ def unsure(table, b, th):
     s, k = nearest(table, b)
     return {unicodedata.normalize("NFKC", c) for c in table[k][3]} if k >= 0 and table[k][1] == "?" and accepts(table[k], s, th) else set()
 
+STACK_X, STACK_GAP = 0.15, 6.0
+
+def stacked(items):
+    """Added 2026-12-23 (results/preregistration-three-2026-12.md): dots right above one another, of one size and at most STACK_GAP of it apart, are the two
+    halves of a colon (or a dotted line), not two full stops. Returns the positions of those that were read."""
+    dots = {}; out = []
+    for i, (b, k, _) in enumerate(items):
+        w, h = b[2] - b[0], b[3] - b[1]
+        if max(w, h) <= 4.0 and min(w, h) >= 0.8 * max(w, h) and w > 0: dots.setdefault((int(b[0] // 5), int(b[1] // 10)), []).append(i)
+    for (cx, cy), g in dots.items():
+        near = [j for a in (-1, 0, 1) for c in (-2, -1, 0, 1, 2) for j in dots.get((cx + a, cy + c), ())]
+        for i in g:
+            if items[i][1] < 0: continue
+            b = items[i][0]; w, h = b[2] - b[0], b[3] - b[1]
+            if any(j != i and abs(items[j][0][0] - b[0]) <= STACK_X and abs(items[j][0][2] - b[2]) <= STACK_X and abs(items[j][0][3] - items[j][0][1] - h) <= STACK_X and 0 < abs(items[j][0][1] - b[1]) <= STACK_GAP * h for j in near): out.append(i)
+    return out
+
 def regions(table, items, src, th, doubt=False):
     """Added 2026-12-23 (results/preregistration-scale-2026-12.md). A report can paste each table or chart at its own scale, another one every month.
     items = [(bitmap, k, flag)], src = the fill of each item, None if it is a part of one. Repeatedly: the enlargement under which most of the unread
@@ -576,7 +593,8 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     info["held2"] is the hold decided without `drawings`.
     point (added 2026-12-23): a dot between two digits is a decimal point (`points`), before the share of "?" is measured; info["points"] counts them;
     dots of a dotted rule under or over characters are not read either (`dotted_rules`).
-    doubt (added 2026-12-23): with zoom_parts, a shape the table cannot tell apart at its printed size stays "?" (`regions`)."""
+    doubt (added 2026-12-23): with zoom_parts, a shape the table cannot tell apart at its printed size stays "?" (`regions`). doubt=2: also, on a page enlarged as a whole (scales), a character
+    that depends on its size (SIZE_PAIRS) is "?", and so are the dots of a colon (`stacked`)."""
     fills, _ = glyphs.page_fills(pdf); rules = [glyphs.Fill([s]) for s in glyphs.page_rules(pdf)] if beside == 2 else []
     for r in rules: r.evenodd = False
     tilt = skew(fills) if orient else None
@@ -608,8 +626,11 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
             if k >= 0:
                 s = glyphs.dice(table[k][0], b); flag = risky(table, b, k, s, thin)
             items.append((b, k, flag)); src.append(subs if len(parts) == 1 else None)
+    if doubt == 2 and zoom != 1.0: items = [(b, -1, False) if k >= 0 and table[k][1] in SIZE_PAIRS else (b, k, f) for b, k, f in items]
     zooms = regions(table, items, src, th, doubt) if zoom_parts else []
     n_points = len(points(table, items)) if point else 0
+    if doubt == 2:
+        for i in stacked(items): items[i] = (items[i][0], -1, False)
     unknown = sum(k < 0 for _, k, _ in items) / max(1, len(items)); n_drawn = len(drawings(items)) if zoom_parts else 0
     unknown2 = (sum(k < 0 for _, k, _ in items) - n_drawn) / max(1, len(items) - n_drawn)
     if beside:
