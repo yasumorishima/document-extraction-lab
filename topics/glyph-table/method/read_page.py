@@ -484,6 +484,22 @@ def paired(items, table):
                 if j != i and abs(n[0] - b[0]) <= PAIR_X and abs(n[2] - b[2]) <= PAIR_X and 0 < abs(n[1] - b[1]) <= PAIR_GAP * (b[2] - b[0]): out.add(i)
     return out
 
+VOICED = {chr(c) for c in range(0x3041, 0x30FB) if any(len(unicodedata.normalize("NFC", chr(c) + m)) == 1 for m in "\u3099\u309a")}
+
+def unvoiced(items, table):
+    """Added 2026-12-23 (results/preregistration-donors-2026-12.md): a kana that has a voiced form, with a small unread shape at its upper right, is probably
+    the body of the voiced one (the table has the plain kana in this size but not the voiced one). Returns the positions of such kana."""
+    cells, out = {}, []
+    for b, k, _ in items:
+        if k < 0: cells.setdefault((int(b[0] // 20), int(b[1] // 20)), []).append(b)
+    for i, (b, k, _) in enumerate(items):
+        if k < 0 or table[k][1] not in VOICED: continue
+        w, h = b[2] - b[0], b[3] - b[1]; size = max(w, h)
+        for n in (n for a in (-1, 0, 1) for c in (-1, 0, 1) for n in cells.get((int(b[0] // 20) + a, int(b[1] // 20) + c), ())):
+            x, y = ((n[0] + n[2]) / 2 - b[0]) / w, ((n[1] + n[3]) / 2 - b[1]) / h
+            if max(n[2] - n[0], n[3] - n[1]) <= 0.5 * size and 0.4 <= x <= 1.3 and 0.5 <= y <= 1.4: out.append(i); break
+    return out
+
 def regions(table, items, src, th, doubt=False):
     """Added 2026-12-23 (results/preregistration-scale-2026-12.md). A report can paste each table or chart at its own scale, another one every month.
     items = [(bitmap, k, flag)], src = the fill of each item, None if it is a part of one. Repeatedly: the enlargement under which most of the unread
@@ -632,7 +648,7 @@ def drawings(items):
     return out
 
 FIRST = dict(beside=False, zoom_parts=False, point=False, doubt=False)
-STANDARD = dict(beside=2, zoom_parts=True, point=True, doubt=5)
+STANDARD = dict(beside=2, zoom_parts=True, point=True, doubt=6)
 
 def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallback=None, scales=(1.0,), beside=None, zoom_parts=None, point=None, doubt=None):
     """Without beside, zoom_parts, point and doubt the page is read with STANDARD (since 2026-12-23, results/standard-2026-12.md), a vertical page with FIRST;
@@ -654,7 +670,8 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     that depends on its size (SIZE_PAIRS) is "?", and so are the dots of a colon (`stacked`).
     doubt=3 (added 2026-12-23): `stacked` for dots only, and unread `dashes` of a chart's line do not count for info["held2"].
     doubt=4 (added 2026-12-23): a shape known as ambiguous at its printed size is never read under an enlargement (`regions`), and commas have their own height rule (`alone`).
-    doubt=5 (added 2026-12-23): the two lines of an equals sign are not two dashes (`paired`)."""
+    doubt=5 (added 2026-12-23): the two lines of an equals sign are not two dashes (`paired`).
+    doubt=6 (added 2026-12-23): a kana with an unread mark at its upper right is not read as the plain kana (`unvoiced`)."""
     base = FIRST if vertical else STANDARD; beside, zoom_parts, point, doubt = (base[k] if v is None else v for k, v in (("beside", beside), ("zoom_parts", zoom_parts), ("point", point), ("doubt", doubt)))
     fills, _ = glyphs.page_fills(pdf); rules = [glyphs.Fill([s]) for s in glyphs.page_rules(pdf)] if beside == 2 else []
     for r in rules: r.evenodd = False
@@ -694,6 +711,8 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
         for i in stacked(items, table if doubt >= 3 else None): items[i] = (items[i][0], -1, False)
     if doubt >= 5:
         for i in paired(items, table): items[i] = (items[i][0], -1, False)
+    if doubt >= 6:
+        for i in unvoiced(items, table): items[i] = (items[i][0], -1, False)
     unknown = sum(k < 0 for _, k, _ in items) / max(1, len(items)); n_drawn = len(drawings(items) | (dashes(items, fills) if doubt >= 3 else set())) if zoom_parts else 0
     unknown2 = (sum(k < 0 for _, k, _ in items) - n_drawn) / max(1, len(items) - n_drawn)
     if beside:
