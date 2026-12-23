@@ -19,6 +19,7 @@ INLINE_IMAGE = re.compile(rb"(?<!\S)BI\s.*?\sID\s.*?\sEI(?!\S)", re.S)     # its
 def page_content(path):
     data = open(path, "rb").read()
     m = re.search(rb"/Contents\s+(\d+)\s+0\s+R", data)
+    if m is None: return b""                          # a blank page has no content stream
     obj = re.search(rb"\n%s 0 obj\s*<<(.*?)>>\s*stream\r?\n" % m.group(1), data, re.S)
     lm = re.search(rb"/Length\s+(\d+)(\s+\d+\s+R)?", obj.group(1))
     if lm.group(2):                                   # indirect length: "/Length 7 0 R"
@@ -201,6 +202,12 @@ def page_fills(path):
             a, b, c, d, e, f = m; keep = Fill([(a*x + c*y + e, b*x + d*y + f) for x, y in s] for s in keep); keep.evenodd = fl.evenodd
         if keep: fills.append(keep)
     return fills, rules
+
+def page_rules(path):
+    """The table rules page_fills() leaves out, each as a subpath in the same coordinates."""
+    m = shown(path); out = [s for fl in filled_paths_raw(page_content(path)) for s in fl if is_rule(s)]
+    if m: a, b, c, d, e, f = m; out = [[(a*x + c*y + e, b*x + d*y + f) for x, y in s] for s in out]
+    return out
 
 def page_glyphs(path, scale=8.0):
     return [bitmap(s, scale) for s in filled_paths(page_content(path))]

@@ -145,11 +145,14 @@ def add(table, b, c, th, bars=False):
 
 LOW, MID = set(".．,，、。"), set("・･-－‐―—–")          # small marks a drawing can look like: on the baseline / at mid height
 
-def alone(items):
+def alone(items, contents=False):
     """Added 2026-12-22 (results/preregistration-dots-2026-12.md). items = [(box, char or None)]; returns the indexes of small marks (LOW, MID)
     that have no character beside them on their line. A mark counts as beside a character that is accepted and at least DOT_RATIO times as high as
     the mark is thick, when the gap is at most DOT_GAP times the character's height and the mark sits where such a mark is printed. A row of
-    the same mark (leaders "・・・・") is kept when one of its marks is beside a character."""
+    the same mark (leaders "・・・・") is kept when one of its marks is beside a character.
+    contents (added 2026-12-23): a row of at least ROW_MIN equal, evenly spaced marks is also kept when it has a character on its line both to
+    the left and to the right, at most ROW_GAP times that character's height away ("第１図 ------ 7"). One side is not enough: a dashed rule of a
+    table can start beside a row heading."""
     small = LOW | MID; cells = {}
     for i, (b, c) in enumerate(items):
         if c is None or c in small: continue
@@ -172,11 +175,62 @@ def alone(items):
         for j in (j for dy in (-1, 0, 1) for j in rows.get((c, y + dy), ())):
             a = items[j][0]
             if j not in ok and abs(a[1] - b[1]) < 0.3 and max(a[0] - b[2], b[0] - a[2]) < LEADER_GAP * (b[2] - b[0]): ok.add(j); todo.append(j)
+    if contents: ok |= contents_rows(items, [i for i in marks if i not in ok])
     out = [i for i in marks if i not in ok]
     for i in list(out):                                # the voicing mark of an unknown "で" read as "、": the "て" it belongs to is not a character either
         b = items[i][0]
         out += [j for j, (n, c) in enumerate(items) if c is not None and j not in out and items[i][1] in "、。,，.．" and n[0] < (b[0] + b[2]) / 2 < n[2] and n[1] + 0.35 * (n[3] - n[1]) < (b[1] + b[3]) / 2 < n[3]]
     return out
+ROW_MIN, ROW_GAP, ROW_STEP = 5, 5.0, 0.15
+
+def contents_rows(items, marks):
+    by = {}
+    for i in marks: by.setdefault((items[i][1], round((items[i][0][1] + items[i][0][3]) / 2)), []).append(i)
+    chars = [b for b, c in items if c is not None and c not in LOW | MID]; ok = set()
+    for (c, _), r in by.items():
+        r.sort(key=lambda i: items[i][0][0]); runs, step = [[r[0]]], None
+        for i, j in zip(r, r[1:]):
+            d = items[j][0][0] - items[i][0][0]
+            if step is None or abs(d - step) <= ROW_STEP * step: runs[-1].append(j); step = d if step is None else step
+            else: runs.append([j]); step = None
+        for run in runs:
+            if len(run) < ROW_MIN: continue
+            a, z = items[run[0]][0], items[run[-1]][0]; cy = (a[1] + a[3]) / 2; lo, hi = DOT_LOW if c in LOW else DOT_MID
+            line = [n for n in chars if n[3] - n[1] >= DOT_RATIO * (a[3] - a[1]) and lo <= (cy - n[1]) / (n[3] - n[1]) <= hi]
+            if any(0 <= a[0] - n[2] <= ROW_GAP * (n[3] - n[1]) for n in line) and any(0 <= n[0] - z[2] <= ROW_GAP * (n[3] - n[1]) for n in line): ok |= set(run)
+    return ok
+
+DASH = set("-－‐―—–ー一")
+
+def joined(items, subs):
+    """Added 2026-12-23: indexes of dash-like characters whose ink touches another drawn line or shape (the elbow of a chart's arrow, a frame's
+    corner): a printed dash stands free. subs = every subpath of the page, table rules included."""
+    marks = [i for i, (b, c) in enumerate(items) if c in DASH]
+    if not marks: return []
+    boxed = []
+    for s in subs: xs = [x for x, _ in s]; ys = [y for _, y in s]; boxed.append((min(xs), min(ys), max(xs), max(ys), s))
+    rows = {}
+    for q in boxed:
+        for g in range(int(q[1] // DOT_CELL), int(q[3] // DOT_CELL) + 1): rows.setdefault(g, []).append(q)
+    out = []
+    for i in marks:
+        b = items[i][0]; near = {id(q): q for g in range(int(b[1] // DOT_CELL), int(b[3] // DOT_CELL) + 1) for q in rows.get(g, ())}.values()
+        for q in near:
+            if q[0] > b[2] or q[2] < b[0] or q[1] > b[3] or q[3] < b[1]: continue
+            if q[0] >= b[0] - 0.02 and q[1] >= b[1] - 0.02 and q[2] <= b[2] + 0.02 and q[3] <= b[3] + 0.02: continue      # the mark itself
+            if any(crosses(p, r, b) for p, r in zip(q[4], q[4][1:] + q[4][:1])): out.append(i); break
+    return out
+
+def crosses(p, r, b):
+    """Does the segment p-r meet the box b? (Liang-Barsky)"""
+    t0, t1 = 0.0, 1.0; dx, dy = r[0] - p[0], r[1] - p[1]
+    for d, q0 in ((-dx, p[0] - b[0]), (dx, b[2] - p[0]), (-dy, p[1] - b[1]), (dy, b[3] - p[1])):
+        if d == 0:
+            if q0 < 0: return False
+        elif d < 0: t0 = max(t0, q0 / d)
+        else: t1 = min(t1, q0 / d)
+        if t0 > t1: return False
+    return True
 DOT_CELL, DOT_GAP, DOT_RATIO, LEADER_GAP = 10.0, 1.2, 2.5, 8.0
 DOT_LOW, DOT_MID = (-0.25, 0.35), (0.2, 0.8)
 
@@ -323,15 +377,17 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     glyphs (a page printed on another paper size is the same page, shrunk). info["scale"] says which. Boxes are then in the
     enlarged page.
     beside (added 2026-12-22): small marks with no character beside them are written "?" (see `alone`). The share of "?" that
-    decides whether the page is held is measured before that."""
-    fills, _ = glyphs.page_fills(pdf)
+    decides whether the page is held is measured before that. beside=2 (added 2026-12-23): also `contents_rows` and `joined`."""
+    fills, _ = glyphs.page_fills(pdf); rules = [glyphs.Fill([s]) for s in glyphs.page_rules(pdf)] if beside == 2 else []
+    for r in rules: r.evenodd = False
     tilt = skew(fills) if orient else None
-    if tilt is not None and abs(tilt) > SKEW_MIN_DEG: fills = rotate(fills, -tilt)
+    if tilt is not None and abs(tilt) > SKEW_MIN_DEG: fills = rotate(fills, -tilt); rules = rotate(rules, -tilt)
     zoom = scales[0]
     if len(scales) > 1: zoom = max(scales, key=lambda z: accepted(table, enlarge(fills, z), th))    # a tie keeps the first
-    if zoom != 1.0: fills = enlarge(fills, zoom)
+    if zoom != 1.0: fills = enlarge(fills, zoom); rules = enlarge(rules, zoom)
     deg = orientation(table, fills, th) if orient else 0
-    if deg: fills = turn(fills, deg)
+    if deg: fills = turn(fills, deg); rules = turn(rules, deg)
+    drawn = [s for fl in fills + rules for s in fl] if beside == 2 else []
     if tilt is not None and abs(tilt) > SKEW_MIN_DEG:   # rules that were tilted are straight now
         kept = []
         for fl in fills:
@@ -352,7 +408,8 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
             items.append((b, k, flag))
     unknown = sum(k < 0 for _, k, _ in items) / max(1, len(items))
     if beside:
-        for i in alone([(b, None if k < 0 else table[k][1]) for b, k, _ in items]): items[i] = (items[i][0], -1, False)
+        for f in (lambda t: joined(t, drawn), lambda t: alone(t, True)) if beside == 2 else (alone,):
+            for i in f([(b, None if k < 0 else table[k][1]) for b, k, _ in items]): items[i] = (items[i][0], -1, False)
     # rows top to bottom, each left to right; vertical writing: columns right to left, each top to bottom
     across = (lambda b: -(b[0] + b[2]) / 2) if vertical else (lambda b: -(b[1] + b[3]) / 2)
     along = (lambda b: -b[3]) if vertical else (lambda b: b[0])
