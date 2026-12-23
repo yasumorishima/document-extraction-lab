@@ -1,0 +1,51 @@
+jitter0.1
+{'old': [('?', ['H', 'N']), ('?', ['c', 'e', 'o']), ('?', ['i', 'l']), ('?', ['0', '6', '9']), ('?', ['n', 'u']), ('?', ['3', '8']), ('?', ['D', 'U']), ('?', ['e', 'o']), ('?', ['C', 'O']), ('?', ['I', 'i', 'l']), ('?', ['n', 'u']), ('?', ['0', '6', '9']), ('?', ['F', 'P']), ('?', ['b', 'h']), ('?', ['3', '8'])], 'new': [('?', ['H', 'N']), ('?', ['c', 'e', 'o']), ('?', ['i', 'l']), ('?', ['0', '6', '9']), ('?', ['n', 'u']), ('?', ['3', '8']), ('?', ['D', 'U']), ('?', ['e', 'o']), ('?', ['C', 'O']), ('?', ['I', 'i', 'l']), ('?', ['n', 'u']), ('?', ['0', '6', '9']), ('?', ['F', 'P']), ('?', ['b', 'h']), ('?', ['3', '8'])]}
+   old table, old reading             over   24 ?  2382 missing 2406
+   new table, old reading             over   24 ?  2382 missing 2406
+   old table, full                    over   80 ?  2363 missing 2443
+   new table, full                    over   80 ?  2363 missing 2443
+   new table, full minus beside       over   80 ?  2352 missing 2432
+   new table, full minus zoom_parts   over   24 ?  2399 missing 2423
+   new table, full minus point        over   80 ?  2363 missing 2443
+   new table, full minus doubt        over   80 ?  2363 missing 2443
+outline
+{'old': [], 'new': [('?', ['i']), ('?', ['i'])]}
+   old table, old reading             over    0 ?   114 missing 114
+   new table, old reading             over    0 ?   171 missing 171
+   old table, full                    over    0 ?   114 missing 114
+   new table, full                    over    0 ?   171 missing 171
+   new table, full minus beside       over    0 ?   171 missing 171
+   new table, full minus zoom_parts   over    0 ?   171 missing 171
+   new table, full minus point        over    0 ?   171 missing 171
+   new table, full minus doubt        over    0 ?   171 missing 171
+liberation-mono
+{'old': [], 'new': []}
+   old table, old reading             over    0 ?   114 missing 114
+   new table, old reading             over    0 ?   114 missing 114
+   old table, full                    over    0 ?   275 missing 275
+   new table, full                    over    0 ?   275 missing 275
+   new table, full minus beside       over    0 ?   114 missing 114
+   new table, full minus zoom_parts   over    0 ?   275 missing 275
+   new table, full minus point        over    0 ?   275 missing 275
+   new table, full minus doubt        over    0 ?   275 missing 275
+quotes
+{'old': [], 'new': [('?', ['i']), ('?', ['i'])]}
+   old table, old reading             over    0 ?   114 missing 114
+   new table, old reading             over    0 ?   193 missing 193
+   old table, full                    over    0 ?   114 missing 114
+   new table, full                    over    0 ?   193 missing 193
+   new table, full minus beside       over    0 ?   193 missing 193
+   new table, full minus zoom_parts   over    0 ?   193 missing 193
+   new table, full minus point        over    0 ?   193 missing 193
+   new table, full minus doubt        over    0 ?   193 missing 193
+ja
+{'old': [], 'new': []}
+   old table, old reading             over    0 ?   314 missing 314
+   new table, old reading             over    0 ?   314 missing 314
+   old table, full                    over    0 ?   323 missing 323
+   new table, full                    over    0 ?   323 missing 323
+   new table, full minus beside       over    0 ?   319 missing 319
+   new table, full minus zoom_parts   over    0 ?   318 missing 318
+   new table, full minus point        over    0 ?   323 missing 323
+   new table, full minus doubt        over    0 ?   323 missing 323
+
