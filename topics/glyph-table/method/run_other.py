@@ -61,7 +61,7 @@ def printed(boxes, b, ch):
 def broken(r, n):
     """The page was read (not held) but its text layer says something else for more than 5% of the characters: the text layer is wrong, not the
     shapes (a person labelling from the print would not be misled), so its labels are not added."""
-    arm = next(a for a in ("grow+", "once+", "grow++", "once++", "grow+++") if a in r["pages"][n]); p = r["pages"][n][arm]
+    arm = next(a for a in ("grow+", "once+", "grow++", "once++", "grow+++", "grow+++.") if a in r["pages"][n]); p = r["pages"][n][arm]
     bad = sum(1 for w in r["wrong"].get(arm, []) if w[0] == n and w[2] is not None); n_read = p["glyphs"] - p["q_character"] - p["q_not_character"]
     if p["held"] or bad <= 0.05 * n_read: return False
     r.setdefault("text_layer_not_used", []).append(n); return True
@@ -91,7 +91,7 @@ def read_one(job):
     from make_check_set import truth_char
     pdf, arm, scales = job; tr = pdf.replace("-outline.pdf", "-truth.json"); items = []; info = {}
     def fb(b, c): items.append((b[:4], c)); return c or "?"
-    text, _ = read_page.read(pdf, TABLE[arm], TH, info=info, fallback=fb, scales=scales, beside=min(2, arm.count("+")), zoom_parts="+++" in arm, point=arm.endswith("."))
+    text, _ = read_page.read(pdf, TABLE[arm], TH, info=info, fallback=fb, scales=scales, beside=min(2, arm.count("+")), zoom_parts="+++" in arm, point="." in arm, doubt=arm.endswith("!"))
     if os.environ.get("ITEMS"): pickle.dump((items, info), open(f"{os.environ['ITEMS']}/{Path(pdf).name[:-12]}{arm}.pickle", "wb"))
     b = bag(text, tr, nfkc=True, loose=True)
     boxes = [x for l in json.load(open(tr))["lines"] for x in l["chars"]]; z = info["scale"]; wrong = []; misread = []; blank = Counter(); left = Counter()
