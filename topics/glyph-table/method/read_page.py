@@ -145,14 +145,15 @@ def add(table, b, c, th, bars=False):
 
 LOW, MID = set(".．,，、。"), set("・･-－‐―—–")          # small marks a drawing can look like: on the baseline / at mid height
 
-def alone(items, contents=False):
+def alone(items, contents=False, under=False):
     """Added 2026-12-22 (results/preregistration-dots-2026-12.md). items = [(box, char or None)]; returns the indexes of small marks (LOW, MID)
     that have no character beside them on their line. A mark counts as beside a character that is accepted and at least DOT_RATIO times as high as
     the mark is thick, when the gap is at most DOT_GAP times the character's height and the mark sits where such a mark is printed. A row of
     the same mark (leaders "・・・・") is kept when one of its marks is beside a character.
     contents (added 2026-12-23): a row of at least ROW_MIN equal, evenly spaced marks is also kept when it has a character on its line both to
     the left and to the right, at most ROW_GAP times that character's height away ("第１図 ------ 7"). One side is not enough: a dashed rule of a
-    table can start beside a row heading."""
+    table can start beside a row heading.
+    under (added 2026-12-23, results/preregistration-point-2026-12.md): marks of a dotted rule are dropped (`dotted_rules`)."""
     small = LOW | MID; cells = {}
     for i, (b, c) in enumerate(items):
         if c is None or c in small: continue
@@ -176,6 +177,7 @@ def alone(items, contents=False):
             a = items[j][0]
             if j not in ok and abs(a[1] - b[1]) < 0.3 and max(a[0] - b[2], b[0] - a[2]) < LEADER_GAP * (b[2] - b[0]): ok.add(j); todo.append(j)
     if contents: ok |= contents_rows(items, [i for i in marks if i not in ok])
+    if under: ok -= dotted_rules(items, marks, cells)
     out = [i for i in marks if i not in ok]
     for i in list(out):                                # the voicing mark of an unknown "で" read as "、": the "て" it belongs to is not a character either
         b = items[i][0]
@@ -199,6 +201,28 @@ def contents_rows(items, marks):
             line = [n for n in chars if n[3] - n[1] >= DOT_RATIO * (a[3] - a[1]) and lo <= (cy - n[1]) / (n[3] - n[1]) <= hi]
             if any(0 <= a[0] - n[2] <= ROW_GAP * (n[3] - n[1]) for n in line) and any(0 <= n[0] - z[2] <= ROW_GAP * (n[3] - n[1]) for n in line): ok |= set(run)
     return ok
+
+def dotted_rules(items, marks, cells):
+    """A row of at least ROW_MIN equal marks, each within LEADER_GAP of the next, of which at least UNDER_MIN stand right under, over or in a character
+    (within UNDER of its height): the dots of a rule. A printed point has nothing above it, and leaders stand between words."""
+    by, out = {}, set()
+    for i in marks: by.setdefault((items[i][1], round(items[i][0][1] + items[i][0][3])), []).append(i)
+    for r in by.values():
+        r.sort(key=lambda i: items[i][0][0]); runs = [[r[0]]]
+        for i, j in zip(r, r[1:]):
+            a, b = items[i][0], items[j][0]
+            if b[0] - a[2] < LEADER_GAP * (a[2] - a[0]): runs[-1].append(j)
+            else: runs.append([j])
+        for run in runs:
+            if len(run) < ROW_MIN: continue
+            n = 0
+            for i in run:
+                b = items[i][0]; x, y = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+                n += any(c[0] < x < c[2] and c[1] - UNDER * (c[3] - c[1]) < y < c[3] + UNDER * (c[3] - c[1]) and c[3] - c[1] >= DOT_RATIO * (b[3] - b[1])
+                         for c in (items[j][0] for j in cells.get((int(x // DOT_CELL), int(y // DOT_CELL)), ())))
+            if n >= UNDER_MIN: out |= set(run)
+    return out
+UNDER, UNDER_MIN = 0.35, 3
 
 DASH = set("-－‐―—–ー一")
 
@@ -542,7 +566,8 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     zoom_parts (added 2026-12-23): tables and charts pasted at another scale are read by `regions`; a page the table hardly knows is turned the way
     that fits best under any enlargement. The share of "?" for the hold is measured after that. info["zooms"] lists the enlargements;
     info["held2"] is the hold decided without `drawings`.
-    point (added 2026-12-23): a dot between two digits is a decimal point (`points`), before the share of "?" is measured; info["points"] counts them."""
+    point (added 2026-12-23): a dot between two digits is a decimal point (`points`), before the share of "?" is measured; info["points"] counts them;
+    dots of a dotted rule under or over characters are not read either (`dotted_rules`)."""
     fills, _ = glyphs.page_fills(pdf); rules = [glyphs.Fill([s]) for s in glyphs.page_rules(pdf)] if beside == 2 else []
     for r in rules: r.evenodd = False
     tilt = skew(fills) if orient else None
@@ -579,7 +604,7 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     unknown = sum(k < 0 for _, k, _ in items) / max(1, len(items)); n_drawn = len(drawings(items)) if zoom_parts else 0
     unknown2 = (sum(k < 0 for _, k, _ in items) - n_drawn) / max(1, len(items) - n_drawn)
     if beside:
-        for f in (lambda t: joined(t, drawn), lambda t: alone(t, True)) if beside == 2 else (alone,):
+        for f in (lambda t: joined(t, drawn), lambda t: alone(t, True, point)) if beside == 2 else (alone,):
             for i in f([(b, None if k < 0 else table[k][1]) for b, k, _ in items]): items[i] = (items[i][0], -1, False)
     # rows top to bottom, each left to right; vertical writing: columns right to left, each top to bottom
     across = (lambda b: -(b[0] + b[2]) / 2) if vertical else (lambda b: -(b[1] + b[3]) / 2)
