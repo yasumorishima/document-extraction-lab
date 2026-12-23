@@ -52,7 +52,7 @@ def read_one(job):
     import read_page
     pdf, name = job; items = []
     def fb(b, c): items.append((b, c)); return chr(BASE + len(items) - 1)
-    info = {}; text, _ = read_page.read(pdf, TABLE, TH, info=info, fallback=fb)
+    info = {}; text, _ = read_page.read(pdf, TABLE, TH, info=info, fallback=fb, **read_page.FIRST)
     q = [i for i, (_, c) in enumerate(items) if c is None]
     ml = dict(zip(q, (r[0] for r in KNN.classify_many([items[i][0] for i in q])))) if q else {}
     import ml_knn2

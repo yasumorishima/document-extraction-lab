@@ -30,7 +30,7 @@ def read_one(job):
         recs.append([c, m, round(d1, 5), round(d2, 5)])
         return chr(BASE + len(recs) - 1)
     t0 = time.time()
-    text, _ = read_page.read(pdf, TABLE, TH, vertical=vertical, fallback=fb)
+    text, _ = read_page.read(pdf, TABLE, TH, vertical=vertical, fallback=fb, **read_page.FIRST)
     json.dump({"text": text, "glyphs": recs, "seconds": round(time.time() - t0, 1)},
               open(OUT / f"{out_name}.json", "w"), ensure_ascii=False)
     return out_name

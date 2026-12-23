@@ -55,7 +55,7 @@ for mode in (("first_only",) if DRAFT or "--first-only" in sys.argv else ("first
     for ym in months[1:]:
         for pdf, tr in pages(ym):
             info = {}
-            t0 = time.time(); text, flags = read_page.read(pdf, tab, th, info=info); sec = round(time.time() - t0, 2)
+            t0 = time.time(); text, flags = read_page.read(pdf, tab, th, info=info, **read_page.FIRST); sec = round(time.time() - t0, 2)
             name = Path(pdf).name.replace("-outline.pdf", "")
             (out / f"{name}-{mode}.txt").write_text(text + "\n")
             s = score(text, tr, nfkc=True)

@@ -614,8 +614,13 @@ def drawings(items):
             if near and 2 * sum(like(i, j) for j in near) >= len(near): out.add(i)
     return out
 
-def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallback=None, scales=(1.0,), beside=False, zoom_parts=False, point=False, doubt=False):
-    """info, if a dict, receives: turn (degrees the page was turned back), unknown_share, held.
+FIRST = dict(beside=False, zoom_parts=False, point=False, doubt=False)
+STANDARD = dict(beside=2, zoom_parts=True, point=True, doubt=4)
+
+def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallback=None, scales=(1.0,), beside=None, zoom_parts=None, point=None, doubt=None):
+    """Without beside, zoom_parts, point and doubt the page is read with STANDARD (since 2026-12-23, results/standard-2026-12.md), a vertical page with FIRST;
+    **FIRST = the reading that was the default before. Build the table with standard.py (or run_other.extend), which leaves out wrong labels.
+    info, if a dict, receives: turn (degrees the page was turned back), unknown_share, held.
     fallback (added 2026-12-02, off by default): called as fallback(bitmap, table_char or None) for
     every glyph; its return value is written instead of the table's character or "?".
     scales (added 2026-12-22): enlargements to try; the page is enlarged by the one under which the table accepts the most
@@ -632,6 +637,7 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     that depends on its size (SIZE_PAIRS) is "?", and so are the dots of a colon (`stacked`).
     doubt=3 (added 2026-12-23): `stacked` for dots only, and unread `dashes` of a chart's line do not count for info["held2"].
     doubt=4 (added 2026-12-23): a shape known as ambiguous at its printed size is never read under an enlargement (`regions`), and commas have their own height rule (`alone`)."""
+    base = FIRST if vertical else STANDARD; beside, zoom_parts, point, doubt = (base[k] if v is None else v for k, v in (("beside", beside), ("zoom_parts", zoom_parts), ("point", point), ("doubt", doubt)))
     fills, _ = glyphs.page_fills(pdf); rules = [glyphs.Fill([s]) for s in glyphs.page_rules(pdf)] if beside == 2 else []
     for r in rules: r.evenodd = False
     tilt = skew(fills) if orient else None

@@ -113,7 +113,7 @@ def main():
                 tot[0] += a; tot[1] += b; tot[2] += c
                 share.append(c / (a + b + c))
                 for p, k in wp.items(): pairs[p] = pairs.get(p, 0) + k
-                text, _ = read_page.read(tp[m], table, t, orient=False)   # the v5 measurement: no turning back
+                text, _ = read_page.read(tp[m], table, t, orient=False, **read_page.FIRST)   # the v5 measurement: no turning back
                 g = bag(text, truth(m), nfkc=True)
                 for k in bg: bg[k] += g[k]
                 s = score(text, truth(m), nfkc=True)

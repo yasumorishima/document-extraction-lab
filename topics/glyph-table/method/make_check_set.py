@@ -42,7 +42,7 @@ def footer(b):
 
 def read_page_glyphs(job):
     got, info = [], {}
-    read_page.read(job[0], TABLE, TH, info=info, fallback=lambda b, c: got.append((b[:4], c)) or "x")
+    read_page.read(job[0], TABLE, TH, info=info, fallback=lambda b, c: got.append((b[:4], c)) or "x", **read_page.FIRST)
     return got, info
 
 def nfkc(s): return unicodedata.normalize("NFKC", s)
