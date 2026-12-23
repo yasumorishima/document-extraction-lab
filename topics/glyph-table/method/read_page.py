@@ -373,6 +373,7 @@ Z_MIN, Z_MAX, Z_STEP = 0.6, 1.7, 1.01
 Z_SAMPLE, Z_ROUNDS, Z_VOTES, Z_TOP, Z_STRETCH = 100, 12, 8, 12, 1.2
 ONE = (1.0, 1.0)
 Z_NEAR, Z_SHARE = 8, 0.375
+Z_DOT, Z_LIKE = 3.0, 4
 SIZE_PAIRS = set("っつッツゃやャヤゅゆュユょよョヨぁあァアぃいィイぅうゥウぇえェエぉおォオゎわヮワヵカヶケヵか" "cCoOsSvVwWxXzZpPkK" "〇○◯°゜˚" "一ー－-‐―—–" "lI|｜" "エ工ニ二ロ口カ力ハ八ト卜タ夕ヘへベべペぺリり")
 
 def outline(fl):
@@ -420,7 +421,8 @@ def regions(table, items, src, th):
     fills are accepted; a fill is read under it only if at least Z_SHARE of its Z_NEAR nearest glyphs are accepted under it too, those already read as
     the same character as before, so one odd shape cannot choose its own size. A glyph read at its printed size inside such a region is "?" if the region's size says otherwise.
     A character that depends on its size is also "?" when most glyphs around it are not read at the printed size.
-    Characters that are another character when enlarged (SIZE_PAIRS) stay "?". Changes items in place; returns the enlargements used."""
+    A dot (3 pt or less) is never read under an enlargement when half of its 4 nearest shapes are dots of its size (added 2026-12-23,
+    results/preregistration-dotrule-2026-12.md). Characters that are another character when enlarged (SIZE_PAIRS) stay "?". Changes items in place; returns the enlargements used."""
     zs = [ONE if k >= 0 else None for _, k, _ in items]; mid = [((b[0] + b[2]) / 2, (b[1] + b[3]) / 2) for b, _, _ in items]
     big = [i for i, (b, _, _) in enumerate(items) if max(b[2] - b[0], b[3] - b[1]) >= 2.0 and max(b[2] - b[0], b[3] - b[1]) < 40]; cell = 25.0; grid = {}
     for i in big: grid.setdefault((int(mid[i][0] // cell), int(mid[i][1] // cell)), []).append(i)
@@ -429,6 +431,15 @@ def regions(table, items, src, th):
         c = [j for a in (-1, 0, 1) for b in (-1, 0, 1) for j in grid.get((gx + a, gy + b), ()) if j != i]
         return sorted(c, key=lambda j: (mid[j][0] - x) ** 2 + (mid[j][1] - y) ** 2)[:Z_NEAR]
     used, hood, dead = [], {}, set()
+    wh = [(b[2] - b[0], b[3] - b[1]) for b, _, _ in items]; cells = {}
+    for i, (x, y) in enumerate(mid): cells.setdefault((int(x // 10), int(y // 10)), []).append(i)
+    def dotted(i):
+        """A dot among its like: a dotted rule or a chart's markers, which would vouch for each other."""
+        w, h = wh[i]
+        if max(w, h) > Z_DOT or min(w, h) < 0.8 * max(w, h): return False
+        x, y = mid[i]; gx, gy = int(x // 10), int(y // 10)
+        n = sorted((j for a in (-1, 0, 1) for b in (-1, 0, 1) for j in cells.get((gx + a, gy + b), ()) if j != i), key=lambda j: (mid[j][0] - x) ** 2 + (mid[j][1] - y) ** 2)[:Z_LIKE]
+        return bool(n) and 2 * sum(abs(wh[j][0] - w) <= 0.15 and abs(wh[j][1] - h) <= 0.15 for j in n) >= len(n)
     for _ in range(Z_ROUNDS):
         todo = [i for i in big if zs[i] is None and src[i] is not None and i not in dead]
         if len(todo) < Z_VOTES: break
@@ -442,7 +453,7 @@ def regions(table, items, src, th):
         hit = [i for i in range(len(items)) if zs[i] is None and at(i) >= 0]; new = []
         for i in hit:
             n = hood.setdefault(i, near(i))
-            if len(n) >= 3 and sum(map(agrees, n)) >= Z_SHARE * len(n): new.append(i)
+            if len(n) >= 3 and sum(map(agrees, n)) >= Z_SHARE * len(n) and not dotted(i): new.append(i)
         dead |= set(hit) - set(new)
         if not new: continue
         used.append([round(q, 4) for q in z])
