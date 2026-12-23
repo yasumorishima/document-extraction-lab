@@ -36,7 +36,7 @@ for deg in angles:
     for m in months[1:]:
         p = pdf(m) if deg == 0 else turned(pdf(m), deg, tmp / f"{prefix}-{deg:g}-{m}.pdf")
         info = {}
-        text, _ = read_page.read(p, table, th, vertical=VERTICAL, info=info)
+        text, _ = read_page.read(p, table, th, vertical=VERTICAL, info=info, **read_page.FIRST)
         c = score(text, truth(m))["counts"]
         for k in KEYS: tot[k] += c.get(k, 0)
         if info["held"]: held.append(m)

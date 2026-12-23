@@ -30,7 +30,7 @@ def pages(d, issue): return sorted(glob.glob(str(d / f"{issue}-p*-outline.pdf"))
 def upright(pdf):
     """Ghostscript turns a sideways page upright (/Rotate) only when it still has text, so the outlined page has to be turned the same way for its
     truth to fit. Used for labelling the table's own pages (a person would turn the page too) and for scoring, never for reading."""
-    return None if glyphs.shown(pdf) else glyphs.shown(pdf.replace("-outline.pdf", "-text.pdf"))
+    text = pdf.replace("-outline.pdf", "-text.pdf"); return None if glyphs.shown(pdf) or not os.path.exists(text) else glyphs.shown(text)
 def seen(pdf, z):
     m = upright(pdf); fills = PAGE_FILLS(pdf)[0]
     if m: a, b, c, d, e, f = m; fills = [_same(fl, ([(a*x + c*y + e, b*x + d*y + f) for x, y in s] for s in fl)) for fl in fills]
@@ -103,7 +103,7 @@ def extend(table, labelled, plus=False, sized=False, alone=False):
     out = (strangers(labelled) if sized else set()) | (rivals(labelled) if alone else set())
     for i, (gl, per) in enumerate(labelled):
         if per and max(per) > 1: table.one_per_fill = False
-        for j, (b, c, big, *_) in enumerate(gl): read_page.add(table, b, "?" if plus and big or (i, j) in out else c, TH, bars=True)
+        for j, (b, c, big, *_) in enumerate(gl): read_page.add(table, b, "?" if plus and big or (i, j) in out else c, TH, bars=2 if alone == 2 else True)
     return table
 
 def read_one(job):

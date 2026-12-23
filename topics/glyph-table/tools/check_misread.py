@@ -14,7 +14,7 @@ def lab(p): return run_other.labels_scaled((p,1.0))
 def go(a):
     first,pages=a; T=run_other.extend(read_page.Table(),[lab(p) for p in run_other.pages(run_other.Path(F+"/run"),first)],True);out=[]
     for n,k in pages:
-        it=[];i={};read_page.read(f"{F}/run/{n}-p{k}-outline.pdf",T,run_other.TH,info=i,fallback=lambda b,c:it.append((b[:4],c)) or "x",beside=2)
+        it=[];i={};read_page.read(f"{F}/run/{n}-p{k}-outline.pdf",T,run_other.TH,info=i,fallback=lambda b,c:it.append((b[:4],c)) or "x",beside=2, zoom_parts=False, point=False, doubt=False)
         if i["turn"] or (i["skew"] and abs(i["skew"])>.05): print("skip",n,k,i);continue
         bx=[x for l in json.load(open(f"{F}/run/{n}-p{k}-truth.json"))["lines"] for x in l["chars"]]
         out.append((f"{n}-p{k}",[x for x in it if x[1]],bx))

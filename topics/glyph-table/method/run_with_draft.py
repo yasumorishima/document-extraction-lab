@@ -24,7 +24,7 @@ for i, e in enumerate(table):
     e[1] = a if e[1] != "?" else "?"
 tot = {"correct": 0, "substituted": 0, "unassigned": 0, "truth_chars": 0}; subs = {}
 for m in range(2, n + 1):
-    text, _ = read_page.read(pdf(m), table, th)
+    text, _ = read_page.read(pdf(m), table, th, **read_page.FIRST)
     s = score(text, truth(m), nfkc=prefix.startswith("ja"))
     for k in tot: tot[k] += s["counts"].get(k, 0)
     for k, v in s["substituted"].items(): subs[k] = subs.get(k, 0) + v

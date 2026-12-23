@@ -23,7 +23,7 @@ def unknown(job):
     """(page name, [(index among the page's glyphs, bitmap)]) of the glyphs the base table does not read."""
     pdf, name = job; items = []
     def fb(b, c): items.append((b, c)); return "x"
-    read_page.read(pdf, T["base"], TH, fallback=fb)
+    read_page.read(pdf, T["base"], TH, fallback=fb, **read_page.FIRST)
     return name, [(i, b) for i, (b, c) in enumerate(items) if c is None]
 
 def group(found):
@@ -42,7 +42,7 @@ def read_one(job):
     for arm in ARMS:
         items = []
         def fb(b, c): items.append((b, c)); return chr(BASE + len(items) - 1)
-        text, _ = read_page.read(pdf, T[arm], TH, fallback=fb)
+        text, _ = read_page.read(pdf, T[arm], TH, fallback=fb, **read_page.FIRST)
         out[arm] = {"text": text, "glyphs": [[None if footer(b) else c, [round(v, 2) for v in b[:4]]] for b, c in items]}
     json.dump(out, open(OUT / "pages" / f"{name}.json", "w"), ensure_ascii=False); return name
 

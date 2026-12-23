@@ -23,7 +23,7 @@ def unknowns(pdf, table, th, vertical):
         # look-alike group the table marked ambiguous)
         if c is None and read_page.nearest(table, b)[0] < th: got.append(b)
         return "x"
-    read_page.read(pdf, table, th, vertical=vertical, fallback=fb)
+    read_page.read(pdf, table, th, vertical=vertical, fallback=fb, **read_page.FIRST)
     return got
 
 def read_one(job):
@@ -32,7 +32,7 @@ def read_one(job):
     def fb(b, c):
         items.append((b, c)); return chr(BASE + len(items) - 1)
     t0 = time.time()
-    text, _ = read_page.read(pdf, TABLE, TH, vertical=vertical, fallback=fb)
+    text, _ = read_page.read(pdf, TABLE, TH, vertical=vertical, fallback=fb, **read_page.FIRST)
     res = {beta: m.classify_many([b for b, _ in items]) for beta, m in MODELS.items()}
     recs = [[c, {str(beta): [res[beta][i][0], round(res[beta][i][1], 5), round(res[beta][i][2], 5)] for beta in MODELS}]
             for i, (_, c) in enumerate(items)]

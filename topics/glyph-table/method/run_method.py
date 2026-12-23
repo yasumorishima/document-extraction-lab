@@ -33,7 +33,7 @@ for mode in ("first_only", "cumulative"):
     tab = read_page.copy(table)
     for m in months[1:]:
         info = {}
-        t0 = time.time(); text, thin = read_page.read(pdf(m), tab, th, vertical=VERTICAL, info=info); sec = round(time.time() - t0, 2)
+        t0 = time.time(); text, thin = read_page.read(pdf(m), tab, th, vertical=VERTICAL, info=info, **read_page.FIRST); sec = round(time.time() - t0, 2)
         (out / f"{prefix}-{mode}-{m}.txt").write_text(text + "\n")
         sc = score(text, truth(m))
         res[f"{mode} {m}"] = {**sc, "page": info, "flagged_thin": len(thin), "read_seconds": sec, "groups_in_table": len(tab)}

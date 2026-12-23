@@ -29,7 +29,7 @@ f = lambda s, bold=False: ImageFont.truetype(FONT.replace("Regular", "Bold") if 
 # --- read the page with the table, keep the glyphs of the chosen line ---
 th, _, table, _, _ = run_ml.setup_public(D, ["202512", "202606"], {"1"})
 got = []
-read_page.read(str(D / f"{PAGE}-outline.pdf"), table, th, fallback=lambda b, c: got.append((b[:4], c)) or (c or "?"))
+read_page.read(str(D / f"{PAGE}-outline.pdf"), table, th, fallback=lambda b, c: got.append((b[:4], c)) or (c or "?"), **read_page.FIRST)
 s = "".join(c or "?" for _, c in got); i = s.find(START)
 line = got[i:i + N]
 x0 = min(b[0] for b, _ in line) - 4; x1 = max(b[2] for b, _ in line) + 4
