@@ -7,9 +7,10 @@ Arms: once = the table of issue 1. plain = once, without undoing a change of pap
 --beside (results/preregistration-dots-2026-12.md): arms once+ and grow+ as well, = small marks need a character beside them, and a shape too big to be
 the small mark whose box it lies in is not labelled as that mark.
 --touch (results/preregistration-touch-2026-12.md): arms once, once+, once++, grow+, grow++; ++ = read(beside=2).
---regions (results/preregistration-scale-2026-12.md): arms once, once++, once+++, grow++, grow+++; +++ = read(beside=2, zoom_parts=True). ITEMS=<dir> also stores every glyph read.
+--regions (results/preregistration-scale-2026-12.md): arms once, once++, once+++, grow++, grow+++; +++ = read(beside=2, zoom_parts=True),
+and its table is built without labels of an impossible size (`strangers`, results/preregistration-scale2-2026-12.md). ITEMS=<dir> also stores every glyph read.
 """
-import glob, json, os, pickle, re, sys, time
+import glob, json, os, pickle, re, sys, time, unicodedata
 from collections import Counter
 from multiprocessing import Pool
 from pathlib import Path
@@ -48,7 +49,7 @@ def labels_scaled(job):
         with tempfile.NamedTemporaryFile("w", suffix=".json") as f:
             json.dump(t, f); f.flush(); gl, stray, per = read_page.labelled_glyphs(pdf, f.name, with_size=True)
     finally: glyphs.page_fills = old
-    return [(b, c[0], c[0] in read_page.LOW | read_page.MID and b[3] - b[1] > 0.4 * c[1]) for b, c in gl], per
+    return [(b, c[0], c[0] in read_page.LOW | read_page.MID and b[3] - b[1] > 0.4 * c[1], ((b[2] - b[0]) / c[1], (b[3] - b[1]) / c[1])) for b, c in gl], per
 
 def printed(boxes, b, ch):
     """Is this character in the text layer at this place? The main measure since 2026-12-23: every accepted glyph is looked up by position, so a real
@@ -64,10 +65,24 @@ def broken(r, n):
     if p["held"] or bad <= 0.05 * n_read: return False
     r.setdefault("text_layer_not_used", []).append(n); return True
 
-def extend(table, labelled, plus=False):
-    for gl, per in labelled:
+def strangers(labelled):
+    """Labels that cannot be right, by size alone (added 2026-12-23, results/preregistration-scale2-2026-12.md): a chart's marker or tick inside a
+    character's box got that character's label. In one issue the width and the height (in font sizes) of each character are compared with the
+    character's median (its largest when seen twice): below half or above 1.8 times, where the median is at least a quarter of the font size.
+    A letter, digit, kana or kanji under 0.35 of its font size in both directions is a stranger too. Returns their (page, position)."""
+    from statistics import median
+    size = {}
+    for gl, _ in labelled:
+        for _, c, _, wh in gl: size.setdefault(c, []).append(wh)
+    ref = {c: [(median if len(v) > 2 else max)(x[i] for x in v) for i in (0, 1)] for c, v in size.items()}
+    odd = lambda c, wh: any(m >= 0.25 and not 0.5 * m <= x <= 1.8 * m for x, m in zip(wh, ref[c])) or (max(wh) < 0.35 and c.isalnum() and unicodedata.category(c[0]) != "Lm")
+    return {(i, j) for i, (gl, _) in enumerate(labelled) for j, (_, c, _, wh) in enumerate(gl) if odd(c, wh)}
+
+def extend(table, labelled, plus=False, sized=False):
+    out = strangers(labelled) if sized else ()
+    for i, (gl, per) in enumerate(labelled):
         if per and max(per) > 1: table.one_per_fill = False
-        for b, c, big in gl: read_page.add(table, b, "?" if plus and big else c, TH, bars=True)
+        for j, (b, c, big, _) in enumerate(gl): read_page.add(table, b, "?" if plus and big or (i, j) in out else c, TH, bars=True)
     return table
 
 def read_one(job):
@@ -99,7 +114,7 @@ if __name__ == "__main__":
     H = height(pages(d, issues[0])[0])
     with Pool(W) as p: lab = p.map(labels_scaled, [(x, 1.0) for x in pages(d, issues[0])], chunksize=1)
     base = extend(read_page.Table(), lab); TABLE = {"once": base, "plain": base, "grow": read_page.copy(base)}
-    if PLUS: TABLE["once+"] = extend(read_page.Table(), lab, True); TABLE["grow+"] = read_page.copy(TABLE["once+"]); TABLE["once++"], TABLE["grow++"] = TABLE["once+"], TABLE["grow+"]; TABLE["once+++"], TABLE["grow+++"] = TABLE["once+"], TABLE["grow+"]
+    if PLUS: TABLE["once+"] = extend(read_page.Table(), lab, True); TABLE["grow+"] = read_page.copy(TABLE["once+"]); TABLE["once++"], TABLE["grow++"] = TABLE["once+"], TABLE["grow+"]; TABLE["once+++"] = extend(read_page.Table(), lab, True, True); TABLE["grow+++"] = read_page.copy(TABLE["once+++"])
     res = {"threshold": TH, "size_tol_px": TOL, "first": issues[0], "table": len(base), "table_ambiguous": ["".join(sorted(e[3])) for e in base if e[1] == "?"],
            "first_glyphs": sum(len(g) for g, _ in lab), "issues": {}}
     for ym in issues[1:]:
@@ -120,7 +135,7 @@ if __name__ == "__main__":
         for a in ("once", "plain", "grow") + (("once+", "grow+") if PLUS and not REG else ()) + (("once++", "grow++") if TOUCH else ()) + (("once+++", "grow+++") if REG else ()):                             # where an arm is the same reading as "once", it is not read twice
             f = "once" + "+" * a.count("+"); x = [v.get(a, v[f]) for v in r["pages"].values()]; r["arms"][a] = {k: sum(y[k] for y in x) for k in ("over", "over_char", "q", "short", "truth_chars", "glyphs", "q_character", "q_not_character", "held")}
             r["arms"][a]["wrong_by_position"] = sum(len([w for w in r["wrong"].get(a if a in v else f, []) if w[0] == n]) for n, v in r["pages"].items())
-        n0 = len(TABLE["grow"]); extend(TABLE["grow"], lab); PLUS and extend(TABLE["grow+"], [l for l, p in zip(lab, ps) if not broken(r, Path(p).name[:-12])], True); r["new_shapes"] = len(TABLE["grow"]) - n0; r["scales"] = sorted(set(zs.values())); res["issues"][ym] = r
+        n0 = len(TABLE["grow"]); extend(TABLE["grow"], lab); ok = [l for l, p in zip(lab, ps) if not broken(r, Path(p).name[:-12])] if PLUS else []; PLUS and extend(TABLE["grow+"], ok, True); PLUS and extend(TABLE["grow+++"], ok, True, True); r["new_shapes"] = len(TABLE["grow"]) - n0; r["scales"] = sorted(set(zs.values())); res["issues"][ym] = r
         json.dump(res, open(out, "w"), ensure_ascii=False, indent=1)
         print(ym, "scale", r["scales"], "new shapes", r["new_shapes"], {a: {k: v[k] for k in ("over", "over_char", "wrong_by_position", "q_character", "q_not_character", "held")} for a, v in r["arms"].items()}, "chars", r["arms"]["once"]["truth_chars"], round(time.time() - t0), "s", flush=True)
         print("   once wrong", Counter(f"{w[2]}→{w[1]}" for w in r["wrong"].get("once", [])).most_common(15), flush=True)

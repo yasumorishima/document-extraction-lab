@@ -32,3 +32,14 @@ Only page counts, paper size and character counts of these issues were looked at
 - **Y4 no harm** (roudou, both arms): not more pages held and not more characters unread than `++`.
 
 Every misread is looked at in an image. A page whose text layer differs from its print is named and also reported without it. No API use. Both reports have been used for making the rules (other issues); this is not a test on a new report.
+
+## Result (added after the run, 2026-12-23; code of `93b61ab`, `results/method/scale/round1-*.json`)
+| | shouhi `once++` → `once+++` | `grow++` → `grow+++` | roudou `once++` → `once+++` | `grow++` → `grow+++` |
+|---|---|---|---|---|
+| held pages | 19 → 6 of 114 | 17 → 6 | 12 → 0 of 30 | 2 → 0 |
+| unread characters | 19.2 → 6.4% | 16.6 → 4.9% | 19.6 → 7.7% | 5.6 → 3.5% |
+| misreads | 903 → **824** | 901 → **825** | 1 → 1 | 23 → **23** |
+| per 10,000 | 71.3 → 65.1 | 71.2 → 65.2 | 0.2 → 0.2 | 4.8 → 4.8 |
+
+**Y1 safety fails** (shouhi both arms, roudou `grow+++`). Y2, Y3 and Y4 pass. All 824 are one mistake: a round marker of a chart on page 7 read as る. Where the table was built, such a marker
+lay inside the box of a る, so the automatic labelling gave it that label. The 22 "1" of roudou are tick marks labelled the same way. The older arms have the same labels. Round 2: `preregistration-scale2-2026-12.md`.
