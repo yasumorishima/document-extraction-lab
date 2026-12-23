@@ -1,7 +1,5 @@
 # Pre-registration: chart dashes and the hold rule; the colon rule for dots only (2026-12-23)
 
-**Draft: the numbers of the issues already read are still missing; the registration is the commit that removes this line.**
-
 Written and committed before the scored issues below are prepared or read. Owner: "はい" to (a) leaving chart dashes out of the share of "?" that holds a page and (b) keeping right small Latin letters.
 
 ## A correction first
@@ -17,7 +15,11 @@ What is read as a character can only change through change 2, from "?" back to t
 "before" is the arm of `results/three-2026-12.md`, "grow+++.s!!".
 | issue | real misreads | missing | held |
 |---|---|---|---|
-@DEV@
+| maikin 2024-10 | 0 → 0 | 345 → 336 (1.1%) | 2 → 0 |
+| di 2024-05, pages 15-24 | 0 → 0 | 880 → 693 (5.7 → 4.5%) | 1 → 1 |
+| shouhi 2022-05, pages 7-18 | 0 → 0 | 1,615 → 1,599 (9.4 → 9.3%) | 1 → 1 |
+
+The two pages released in maikin miss 4 of 452 and 11 of 362 characters. "grow+++.!" holds 1 page of maikin 2024-10 and misses 693 characters on the pages of di.
 
 ## Held out (not read; only page counts, embedded fonts and the month on the cover were looked at)
 | report | table from | read | pages |
