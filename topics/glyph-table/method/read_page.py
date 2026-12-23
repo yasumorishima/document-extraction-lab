@@ -419,6 +419,7 @@ def regions(table, items, src, th):
     items = [(bitmap, k, flag)], src = the fill of each item, None if it is a part of one. Repeatedly: the enlargement under which most of the unread
     fills are accepted; a fill is read under it only if at least Z_SHARE of its Z_NEAR nearest glyphs are accepted under it too, those already read as
     the same character as before, so one odd shape cannot choose its own size. A glyph read at its printed size inside such a region is "?" if the region's size says otherwise.
+    A character that depends on its size is also "?" when most glyphs around it are not read at the printed size.
     Characters that are another character when enlarged (SIZE_PAIRS) stay "?". Changes items in place; returns the enlargements used."""
     zs = [ONE if k >= 0 else None for _, k, _ in items]; mid = [((b[0] + b[2]) / 2, (b[1] + b[3]) / 2) for b, _, _ in items]
     big = [i for i, (b, _, _) in enumerate(items) if max(b[2] - b[0], b[3] - b[1]) >= 2.0 and max(b[2] - b[0], b[3] - b[1]) < 40]; cell = 25.0; grid = {}
@@ -448,8 +449,12 @@ def regions(table, items, src, th):
         for i in new:
             zs[i] = z
             if table[at(i)][1] not in SIZE_PAIRS: items[i] = (items[i][0], at(i), False)
-    for i, (b, k, _) in enumerate(items):              # read at the printed size, but standing among enlarged ones
-        if zs[i] != ONE or not used: continue
+    for i, (b, k, _) in enumerate(items):              # read at the printed size, but standing among enlarged or unread ones
+        if zs[i] != ONE: continue
+        if table[k][1] in SIZE_PAIRS | set("_￣"):
+            n = hood.setdefault(i, near(i))
+            if n and sum(zs[j] == ONE for j in n) < Z_SHARE * len(n): items[i] = (b, -1, False); continue
+        if not used: continue
         n = hood.setdefault(i, near(i)); around = [zs[j] for j in n if zs[j] not in (None, ONE)]
         if len(around) < max(2, Z_SHARE * len(n)): continue
         z = sorted(around)[len(around) // 2]; kz = _draw(table, zoomed(src[i], z), th)[1] if src[i] is not None else -1
