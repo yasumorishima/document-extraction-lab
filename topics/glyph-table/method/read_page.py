@@ -133,19 +133,21 @@ def solid(b):
 
 def add(table, b, c, th, bars=False):
     """bars (added 2026-12-22): a filled rectangle that lay in the box of some other character is a drawing, not that
-    character; a person labelling the shape would see that. It enters as "?"."""
+    character; a person labelling the shape would see that. It enters as "?". bars=2 (added 2026-12-23, results/preregistration-standard2-2026-12.md):
+    an i can be drawn as two rectangles too."""
+    plain = bars and c not in BARS and not (bars == 2 and c == "i") and solid(b)
     s, k = nearest(table, b)
     if k >= 0 and s >= th:                                 # building: grouping uses the global threshold
         e = table[k]; e[2] += 1; e[3].add(c); e[4] = min(e[4], s)
         if len({unicodedata.normalize("NFKC", x) for x in e[3]}) > 1:
             e[1] = "?"                                     # look-alikes the table cannot tell apart
-        if bars and c not in BARS and solid(b): e[1] = "?"
+        if plain: e[1] = "?"
     else:
-        table.append([b, "?" if bars and c not in BARS and solid(b) else c, 1, {c}, 1.0])
+        table.append([b, "?" if plain else c, 1, {c}, 1.0])
 
 LOW, MID = set(".．,，、。"), set("・･-－‐―—–")          # small marks a drawing can look like: on the baseline / at mid height
 
-def alone(items, contents=False, under=False):
+def alone(items, contents=False, under=False, comma=False):
     """Added 2026-12-22 (results/preregistration-dots-2026-12.md). items = [(box, char or None)]; returns the indexes of small marks (LOW, MID)
     that have no character beside them on their line. A mark counts as beside a character that is accepted and at least DOT_RATIO times as high as
     the mark is thick, when the gap is at most DOT_GAP times the character's height and the mark sits where such a mark is printed. A row of
@@ -153,7 +155,8 @@ def alone(items, contents=False, under=False):
     contents (added 2026-12-23): a row of at least ROW_MIN equal, evenly spaced marks is also kept when it has a character on its line both to
     the left and to the right, at most ROW_GAP times that character's height away ("第１図 ------ 7"). One side is not enough: a dashed rule of a
     table can start beside a row heading.
-    under (added 2026-12-23, results/preregistration-point-2026-12.md): marks of a dotted rule are dropped (`dotted_rules`)."""
+    under (added 2026-12-23, results/preregistration-point-2026-12.md): marks of a dotted rule are dropped (`dotted_rules`).
+    comma (added 2026-12-23, results/preregistration-standard2-2026-12.md): a comma has a tail, so COMMA_RATIO is enough (a digit of Liberation Mono is 2.05 times as high as its comma)."""
     small = LOW | MID; cells = {}
     for i, (b, c) in enumerate(items):
         if c is None or c in small: continue
@@ -165,7 +168,7 @@ def alone(items, contents=False, under=False):
         b, c = items[i]; cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
         for j in cells.get((int(cx // DOT_CELL), int(cy // DOT_CELL)), ()):
             n = items[j][0]; h = n[3] - n[1]
-            if h < DOT_RATIO * (b[3] - b[1]) or max(n[0] - b[2], b[0] - n[2]) > DOT_GAP * h or (n[0] < cx < n[2]): continue
+            if h < (COMMA_RATIO if comma and c in COMMAS else DOT_RATIO) * (b[3] - b[1]) or max(n[0] - b[2], b[0] - n[2]) > DOT_GAP * h or (n[0] < cx < n[2]): continue
             lo, hi = DOT_LOW if c in LOW else DOT_MID
             if lo <= (cy - n[1]) / h <= hi: ok.add(i); break
     rows = {}
@@ -256,6 +259,7 @@ def crosses(p, r, b):
         if t0 > t1: return False
     return True
 DOT_CELL, DOT_GAP, DOT_RATIO, LEADER_GAP = 10.0, 1.2, 2.5, 8.0
+COMMAS, COMMA_RATIO = set(",，、"), 1.7
 DOT_LOW, DOT_MID = (-0.25, 0.35), (0.2, 0.8)
 
 def build(pdf, truth_path, th, table=None):
@@ -396,7 +400,7 @@ def orientation(table, fills, th):
 Z_MIN, Z_MAX, Z_STEP = 0.6, 1.7, 1.01
 Z_SAMPLE, Z_ROUNDS, Z_VOTES, Z_TOP, Z_STRETCH = 100, 12, 8, 12, 1.2
 ONE = (1.0, 1.0)
-Z_NEAR, Z_SHARE = 8, 0.375
+Z_NEAR, Z_SHARE, Z_TH = 8, 0.375, 0.85
 Z_DOT, Z_LIKE = 3.0, 4
 SIZE_PAIRS = set("っつッツゃやャヤゅゆュユょよョヨぁあァアぃいィイぅうゥウぇえェエぉおォオゎわヮワヵカヶケヵか" "cCoOsSvVwWxXzZpPkK" "〇○◯°゜˚" "一ー－-‐―—–" "lI|｜" "エ工ニ二ロ口カ力ハ八ト卜タ夕ヘへベべペぺリり")
 
@@ -472,7 +476,10 @@ def regions(table, items, src, th, doubt=False):
     A dot (3 pt or less) is never read under an enlargement when half of its 4 nearest shapes are dots of its size (added 2026-12-23,
     results/preregistration-dotrule-2026-12.md). Characters that are another character when enlarged (SIZE_PAIRS) stay "?". Changes items in place; returns the enlargements used.
     doubt (added 2026-12-23, results/preregistration-doubt-2026-12.md): a shape that is ambiguous at its printed size (O and 0 alike) is not read as
-    one of those characters under an enlargement: the enlarged entry has the same look-alike, it was only never seen at that size."""
+    one of those characters under an enlargement: the enlarged entry has the same look-alike, it was only never seen at that size.
+    doubt=4 (results/preregistration-standard2-2026-12.md): nor as any other character: the table knows the shape at its printed size, so it is not enlarged (a 6 the table
+    could not tell from 0 and 9 was read as an enlarged 5). Many sizes are tried, so a chance match is likelier than at the printed size: at least Z_TH alike."""
+    if doubt >= 4: th = max(th, Z_TH)
     zs = [ONE if k >= 0 else None for _, k, _ in items]; mid = [((b[0] + b[2]) / 2, (b[1] + b[3]) / 2) for b, _, _ in items]
     big = [i for i, (b, _, _) in enumerate(items) if max(b[2] - b[0], b[3] - b[1]) >= 2.0 and max(b[2] - b[0], b[3] - b[1]) < 40]; cell = 25.0; grid = {}
     for i in big: grid.setdefault((int(mid[i][0] // cell), int(mid[i][1] // cell)), []).append(i)
@@ -509,7 +516,7 @@ def regions(table, items, src, th, doubt=False):
         used.append([round(q, 4) for q in z])
         for i in new:
             zs[i] = z
-            if table[at(i)][1] not in SIZE_PAIRS and not (doubt and unicodedata.normalize("NFKC", table[at(i)][1]) in unsure(table, items[i][0], th)): items[i] = (items[i][0], at(i), False)
+            if table[at(i)][1] not in SIZE_PAIRS and not (doubt and (u := unsure(table, items[i][0], th)) and (doubt >= 4 or unicodedata.normalize("NFKC", table[at(i)][1]) in u)): items[i] = (items[i][0], at(i), False)
     for i, (b, k, _) in enumerate(items):              # read at the printed size, but standing among enlarged or unread ones
         if zs[i] != ONE: continue
         if table[k][1] in SIZE_PAIRS | set("_￣"):
@@ -623,7 +630,8 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     dots of a dotted rule under or over characters are not read either (`dotted_rules`).
     doubt (added 2026-12-23): with zoom_parts, a shape the table cannot tell apart at its printed size stays "?" (`regions`). doubt=2: also, on a page enlarged as a whole (scales), a character
     that depends on its size (SIZE_PAIRS) is "?", and so are the dots of a colon (`stacked`).
-    doubt=3 (added 2026-12-23): `stacked` for dots only, and unread `dashes` of a chart's line do not count for info["held2"]."""
+    doubt=3 (added 2026-12-23): `stacked` for dots only, and unread `dashes` of a chart's line do not count for info["held2"].
+    doubt=4 (added 2026-12-23): a shape known as ambiguous at its printed size is never read under an enlargement (`regions`), and commas have their own height rule (`alone`)."""
     fills, _ = glyphs.page_fills(pdf); rules = [glyphs.Fill([s]) for s in glyphs.page_rules(pdf)] if beside == 2 else []
     for r in rules: r.evenodd = False
     tilt = skew(fills) if orient else None
@@ -663,7 +671,7 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     unknown = sum(k < 0 for _, k, _ in items) / max(1, len(items)); n_drawn = len(drawings(items) | (dashes(items, fills) if doubt >= 3 else set())) if zoom_parts else 0
     unknown2 = (sum(k < 0 for _, k, _ in items) - n_drawn) / max(1, len(items) - n_drawn)
     if beside:
-        for f in (lambda t: joined(t, drawn), lambda t: alone(t, True, point)) if beside == 2 else (alone,):
+        for f in (lambda t: joined(t, drawn), lambda t: alone(t, True, point, doubt >= 4)) if beside == 2 else (alone,):
             for i in f([(b, None if k < 0 else table[k][1]) for b, k, _ in items]): items[i] = (items[i][0], -1, False)
     # rows top to bottom, each left to right; vertical writing: columns right to left, each top to bottom
     across = (lambda b: -(b[0] + b[2]) / 2) if vertical else (lambda b: -(b[1] + b[3]) / 2)

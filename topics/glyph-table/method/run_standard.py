@@ -4,13 +4,14 @@ ones picked from the first month's pages, the same for both.
 Usage: python run_standard.py <dir> <out.json> <first>=<page,page,..> ...     one argument per condition: the pages the table is built from = the pages to
 read, as names <name>-outline.pdf / <name>-truth.json in <dir>. A name ending in @<deg> is that page turned or tilted (samples only, run_rotated.turned).
 "over": characters read that the page does not have, counted per page, whatever their place; "misread": by place (not for @ pages).
+ARM="grow+++.s!!!!" is the set of round 2 (results/preregistration-standard2-2026-12.md); TH=0.936 fixes the threshold (size tolerance 1), as in run_other.py.
 """
 import json, os, sys, time
 from multiprocessing import Pool
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import glyphs, read_page, run_other
-ARMS = {"old": "once", "new": "grow+++.s!!!"}
+ARMS = {"old": "once", "new": os.environ.get("ARM", "grow+++.s!!!")}     # "grow+++.s!!!!": round 2
 
 def pick(ps):
     """As run_pages.py: the least similar copies of one character against the most similar different characters, over all first pages."""
@@ -24,10 +25,10 @@ def pick(ps):
 
 def condition(job):
     d, spec = job; first, _, pages = spec.partition("="); path = lambda n: str(Path(d) / f"{n}-outline.pdf"); t0 = time.time()
-    ps = [path(n) for n in first.split(",")]; th, tol = pick(ps); run_other.TH, glyphs.SIZE_TOL = th, tol
+    ps = [path(n) for n in first.split(",")]; th, tol = (float(os.environ["TH"]), 1) if "TH" in os.environ else pick(ps); run_other.TH, glyphs.SIZE_TOL = th, tol
     old = None
     for p in ps: old = read_page.build(p, p.replace("-outline.pdf", "-truth.json"), th, old)
-    new = run_other.extend(read_page.Table(), [run_other.labels_scaled((p, 1.0)) for p in ps], True, True, True); run_other.TABLE = {ARMS["old"]: old, ARMS["new"]: new}
+    new = run_other.extend(read_page.Table(), [run_other.labels_scaled((p, 1.0)) for p in ps], True, True, 2 if ARMS["new"].count("!") > 3 else True); run_other.TABLE = {ARMS["old"]: old, ARMS["new"]: new}
     out = {"threshold": round(th, 4), "size_tol_px": tol, "table": [len(old), len(new)], "table_unsure": [sum(e[1] == "?" for e in t) for t in (old, new)], "pages": {}}
     for n in pages.split(","):
         out["pages"][n] = r = {}
