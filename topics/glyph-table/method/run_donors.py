@@ -1,14 +1,14 @@
 """Which issue should the table be built from, and do two help? (added 2026-12-23, results/preregistration-donors-2026-12.md)
 The standard reading (read_page.STANDARD) with one table per choice of issues; threshold 0.936, size tolerance 1.
 Usage: python run_donors.py <dir> <out.json> <target>:<arm>=<issue+issue..> ...    names as <issue>-p<n>-outline.pdf in <dir>; PAGES=1,2,16 reads only
-those pages; ARMS = the arms to read with, default the standard and the same with doubt=6 (`read_page.unvoiced`) (the tables always use every page); W = workers; ITEMS=<dir> keeps what was read. Every page is kept in <out.json> as soon as it is read.
+those pages; ARMS = the arms to read with, default the standard of the registration (doubt=5) and the same with doubt=6 (`read_page.unvoiced`, now the standard) (the tables always use every page); W = workers; ITEMS=<dir> keeps what was read. Every page is kept in <out.json> as soon as it is read.
 """
 import json, os, re, sys, time
 from multiprocessing import Pool
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import glyphs, read_page, run_other
-ARMS = os.environ.get("ARMS", "grow+++.s!!!!!,grow+++.s!!!!!!").split(","); assert read_page.STANDARD == dict(beside=2, zoom_parts=True, point=True, doubt=5); run_other.TH, glyphs.SIZE_TOL = 0.936, 1
+ARMS = os.environ.get("ARMS", "grow+++.s!!!!!,grow+++.s!!!!!!").split(","); run_other.TH, glyphs.SIZE_TOL = 0.936, 1
 
 def pages(d, issue):
     return sorted((str(p) for p in Path(d).glob(f"{issue}-p*-outline.pdf")), key=lambda s: int(re.search(r"-p(\d+)-outline", s)[1]))
