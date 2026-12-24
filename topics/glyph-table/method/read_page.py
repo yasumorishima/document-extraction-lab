@@ -44,6 +44,7 @@ class Table(list):
         super().__init__(*a); self.index = {}
         for i, e in enumerate(self): self.index.setdefault((e[0][4], e[0][5]), []).append(i)
     def append(self, e):
+        if type(e[0][6]) is list: e[0] = type(e[0])((*e[0][:6], glyphs.Rows(e[0][6])))      # shapes from a json file: the fast way in dice(), the same result
         super().append(e); self.index.setdefault((e[0][4], e[0][5]), []).append(len(self) - 1)
     def possible(self, subs):
         """False if no entry has about this size, so that nothing can match (drawings: hatching, dotted lines)."""
@@ -443,6 +444,9 @@ Z_SAMPLE, Z_ROUNDS, Z_VOTES, Z_TOP, Z_STRETCH = 100, 12, 8, 40 if glyphs.FILL_AN
 ONE = (1.0, 1.0)
 Z_NEAR, Z_SHARE, Z_TH = 8, 0.375, 0.85
 Z_DOT, Z_LIKE = 3.0, 4
+ROUND = set("0Oo０Ｏｏ")      # an O that is a 0 at another size
+Z_AROUND = (0.995, 1.005, 0.99, 1.01, 0.985, 1.015, 0.98, 1.02)
+AREA, AREA_VOTES, AREA_SHARE, AREA_TRIES = 60.0, 5, 0.4, 80
 SIZE_PAIRS = set("っつッツゃやャヤゅゆュユょよョヨぁあァアぃいィイぅうゥウぇえェエぉおォオゎわヮワヵカヶケヵか" "cCoOsSvVwWxXzZpPkK" "〇○◯°゜˚" "一ー－-‐―—–" "lI|｜" "エ工ニ二ロ口カ力ハ八ト卜タ夕ヘへベべペぺリり")
 
 def outline(fl):
@@ -460,6 +464,13 @@ def extent(fl):
 def plain(table, k, bold):
     """The entry k, or -1 if it was seen only in imitated bold and those do not count (2026-12-24)."""
     return k if k < 0 or bold or not isinstance(table[k][0], glyphs.Bold) else -1
+
+def kinds(fills):
+    """One of each shape: fills of the same width, height and number of points are taken for the same drawing (added 2026-12-24, doubt=9). A chart repeats its markers
+    hundreds of times, and in a sample of the page's fills they left too few of the digits of its axis to find their enlargement."""
+    out = {}
+    for fl in fills: w, h = extent(fl); out.setdefault((round(w, 1), round(h, 1), sum(map(len, fl))), fl)
+    return list(out.values())
 
 def best_zoom(table, fills, th, bold=False):
     """(votes, (zx, zy)): the enlargement under which the table accepts the most of these fills (a sample of them). Width and height have their own
@@ -579,12 +590,10 @@ def regions(table, items, src, th, doubt=False, heavy=frozenset()):
         n = sorted((j for a in (-1, 0, 1) for b in (-1, 0, 1) for j in cells.get((gx + a, gy + b), ()) if j != i), key=lambda j: (mid[j][0] - x) ** 2 + (mid[j][1] - y) ** 2)[:Z_LIKE]
         return bool(n) and 2 * sum(abs(wh[j][0] - w) <= 0.15 and abs(wh[j][1] - h) <= 0.15 for j in n) >= len(n)
     bold = not heavy and not any(isinstance(e[0], glyphs.Bold) for e in table); rounds = 0     # first without the entries seen only in imitated bold, then with them (2026-12-24)
-    while rounds < Z_ROUNDS:
-        rounds += 1; todo = [i for i in big if zs[i] is None and src[i] is not None and i not in dead and (bold or i not in heavy)]
-        votes, z = best_zoom(table, [src[i] for i in todo], th, bold) if len(todo) >= Z_VOTES else (0, None)
-        if votes < Z_VOTES:
-            if bold: break
-            bold, rounds, dead = True, 0, set(); continue
+    searched = False
+    def reads(z, bold, around=()):
+        """Read what the enlargement z reads and its neighbours confirm; returns (how many, what was accepted without them).
+        around: enlargements under which the shape must not be one the table cannot tell apart (an O that just fits a 0 two percent off)."""
         seen = {}
         def at(i):                                     # what glyph i is under z
             if i not in seen: seen[i] = plain(table, _draw(table, zoomed(src[i], z), th)[1], bold) if src[i] is not None else -1
@@ -594,12 +603,35 @@ def regions(table, items, src, th, doubt=False, heavy=frozenset()):
         for i in hit:
             n = hood.setdefault(i, near(i))
             if len(n) >= 3 and sum(map(agrees, n)) >= Z_SHARE * len(n) and not dotted(i): new.append(i)
-        dead |= set(hit) - set(new)
-        if not new: continue
-        used.append([round(q, 4) for q in z])
+        if around: new = [i for i in new if not any(unicodedata.normalize("NFKC", table[at(i)][1]) in unsure(table, glyphs.bitmap(zoomed(src[i], y)), th) for y in around)]
+        if new: used.append([round(q, 4) for q in z])
         for i in new:
             zs[i] = z
             if table[at(i)][1] not in SIZE_PAIRS and not (doubt and (u := unsure(table, items[i][0], th)) and (doubt >= 4 or unicodedata.normalize("NFKC", table[at(i)][1]) in u)): items[i] = (items[i][0], at(i), False)
+        return len(new), set(hit) - set(new)
+    def by_area():
+        """doubt=9: one area of AREA points after another, the fullest first. On a page with many charts the enlargement most shapes agree on can be a chance, and hide those of the charts."""
+        done = set()
+        for _ in range(AREA_TRIES):
+            areas = {}
+            for i in big:
+                if zs[i] is None and src[i] is not None and i not in heavy: areas.setdefault((int(mid[i][0] // AREA), int(mid[i][1] // AREA)), []).append(src[i])
+            areas = {g: kinds(v) for g, v in areas.items() if g not in done}; areas = {g: v for g, v in areas.items() if len(v) >= AREA_VOTES}
+            if not areas: break
+            g = max(sorted(areas), key=lambda g: len(areas[g])); votes, z = best_zoom(table, areas[g], th)
+            if votes < max(AREA_VOTES, AREA_SHARE * len(areas[g])) or not reads(z, False)[0]: done.add(g)
+    while rounds < Z_ROUNDS:
+        rounds += 1; todo = [i for i in big if zs[i] is None and src[i] is not None and i not in dead and (bold or i not in heavy)]
+        votes, z = best_zoom(table, (kinds if doubt >= 9 and not searched else list)([src[i] for i in todo]), th, bold) if len(todo) >= Z_VOTES else (0, None)
+        if votes < Z_VOTES:
+            if doubt >= 9 and not searched: by_area(); searched, rounds, dead = True, 0, set(); continue      # then every fill, as before: an axis of three different figures, each many times
+            if bold: break
+            bold, rounds, dead = True, 0, set(); continue
+        dead |= reads(z, bold)[1]
+    if doubt >= 9:                                      # a narrow shape ("1", ",") fits its entry only within a percent or so: try around what was found
+        found = [tuple(z) for z in used]
+        for z in found:
+            for f in Z_AROUND: reads((z[0] * f, z[1] * f), bold, found)
     for i, (b, k, _) in enumerate(items):              # read at the printed size, but standing among enlarged or unread ones
         if zs[i] != ONE: continue
         if table[k][1] in SIZE_PAIRS | set("_￣"):
@@ -609,6 +641,7 @@ def regions(table, items, src, th, doubt=False, heavy=frozenset()):
         n = hood.setdefault(i, near(i)); around = [zs[j] for j in n if zs[j] not in (None, ONE)]
         if len(around) < max(2, Z_SHARE * len(n)): continue
         z = sorted(around)[len(around) // 2]; kz = _draw(table, zoomed(src[i], z), th)[1] if src[i] is not None else -1
+        if doubt >= 9 and kz < 0 and src[i] is not None and table[k][1] not in ROUND and (max(abs(q - 1) for q in z) < 0.05 or any(j >= 0 and same_char(table[j][1], table[k][1]) for f in Z_AROUND for j in [_draw(table, zoomed(src[i], (z[0] * f, z[1] * f)), th)[1]])): continue     # the region has this size but for the tolerance: no contradiction
         if kz < 0 or not same_char(table[kz][1], table[k][1]): items[i] = (b, -1, False)
     return used
 
@@ -748,7 +781,8 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     doubt=5 (added 2026-12-23): the two lines of an equals sign are not two dashes (`paired`).
     doubt=6 (added 2026-12-23): a kana with an unread mark at its upper right is not read as the plain kana (`unvoiced`).
     doubt=7 (added 2026-12-24): the two lines of a slanted ＝ are not two dashes either (`paired`).
-    doubt=8 (added 2026-12-24, not the standard): a bold line printed sideways is cut into characters (`cut`)."""
+    doubt=8 (added 2026-12-24, not the standard): a bold line printed sideways is cut into characters (`cut`).
+    doubt=9 (added 2026-12-24, not the standard): the enlargement is looked for among one of each shape (`kinds`), then area by area (`regions`), and a dash touching a stroked line is not a dash either (`joined`)."""
     base = FIRST if vertical else STANDARD; beside, zoom_parts, point, doubt = (base[k] if v is None else v for k, v in (("beside", beside), ("zoom_parts", zoom_parts), ("point", point), ("doubt", doubt)))
     fills, _ = glyphs.page_fills(pdf); rules = [glyphs.Fill([s]) for s in glyphs.page_rules(pdf)] if beside == 2 else []
     for r in rules: r.evenodd = False
@@ -760,9 +794,16 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     deg = orientation(table, fills, th) if orient else 0
     if zoom_parts and orient and fills and accepted(table, turn(fills, deg), th) < 0.5 * min(len(fills), SAMPLE):
         some = [fl for fl in fills if 2.0 <= max(extent(fl)) < 40]
+        if doubt >= 9: some = kinds(some)
         if some: deg = max(TURNS, key=lambda d: (best_zoom(table, turn(some, d), th)[0], d == deg))
     if deg: fills = turn(fills, deg); rules = turn(rules, deg)
     drawn = [s for fl in fills + rules for s in fl] if beside == 2 else []
+    if beside == 2 and doubt >= 9:                      # the stroked lines too
+        more = [glyphs.Fill([s]) for s in glyphs.page_lines(pdf)]
+        if tilt is not None and abs(tilt) > SKEW_MIN_DEG: more = rotate(more, -tilt)
+        if zoom != 1.0: more = enlarge(more, zoom)
+        if deg: more = turn(more, deg)
+        drawn += [s for fl in more for s in fl]
     if tilt is not None and abs(tilt) > SKEW_MIN_DEG:   # rules that were tilted are straight now
         kept = []
         for fl in fills:
