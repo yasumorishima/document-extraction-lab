@@ -107,16 +107,17 @@ def extended(table, named):
     for s, c in named: read_page.add(t, tuple(s["bitmap"]), c, TH, bars=2)
     return t
 
-def ask(cap, files, workers=24):
+def ask(cap, files, workers=24, model=MODEL, price=PRICE, dest_end=".replies.json", want=None, effort="high"):
+    """want(D, f): the keys i/j to ask, default every place of every shape not read under an enlargement."""
     import anthropic
     from PIL import Image
     client = anthropic.Anthropic(max_retries=8); spent = 0.0; lock = threading.Lock()
     for f in files:
-        D = json.load(open(f)); dest = f + ".replies.json"; got = json.load(open(dest)) if os.path.exists(dest) else {}; per = {}
+        D = json.load(open(f)); dest = f + dest_end; got = json.load(open(dest)) if os.path.exists(dest) else {}; per = {}; only = want and want(D, f)
         for i, s in enumerate(D["shapes"]):
             if s["enlarged"]: continue
             for j, (page, box) in enumerate(s["places"]):
-                if f"{i}/{j}" not in got: per.setdefault(page, []).append((f"{i}/{j}", box))
+                if f"{i}/{j}" not in got and (only is None or f"{i}/{j}" in only): per.setdefault(page, []).append((f"{i}/{j}", box))
         for page, jobs in per.items():
             pdf = f"{D['dir']}/{page}-outline.pdf"; H = float(re.search(r"Page size:\s+[\d.]+ x ([\d.]+)", subprocess.run(["pdfinfo", pdf], capture_output=True, text=True).stdout)[1])
             with tempfile.TemporaryDirectory() as td:
@@ -128,9 +129,9 @@ def ask(cap, files, workers=24):
                 L_, T_ = int(max(0, x0 - 90) * k), int(max(0, H - y1 - 14) * k); crop = im.crop((L_, T_, int((x1 + 90) * k), int((H - y0 + 14) * k)))
                 pic = picture2(crop, [round(x0 * k) - L_, round((H - y1) * k) - T_, max(1, round((x1 - x0) * k)), max(1, round((y1 - y0) * k))], "arrow"); out = {}
                 try:
-                    r = client.messages.create(model=MODEL, max_tokens=4000, thinking={"type": "adaptive"}, output_config={"effort": "high"}, messages=[{"role": "user", "content": [
+                    r = client.messages.create(model=model, max_tokens=4000, thinking={"type": "adaptive"}, output_config={"effort": effort}, messages=[{"role": "user", "content": [
                         {"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": pic}}, {"type": "text", "text": PROMPT}]}])
-                    u = r.usage; out = {"usd": round((u.input_tokens * PRICE[0] + u.output_tokens * PRICE[1]) / 1e6, 7), "served": r.model, "stop": r.stop_reason}
+                    u = r.usage; out = {"usd": round((u.input_tokens * price[0] + u.output_tokens * price[1]) / 1e6, 7), "served": r.model, "stop": r.stop_reason}
                     text = "".join(b.text for b in r.content if b.type == "text")
                     try: out["typed"] = json.loads(text[text.index("{"):text.rindex("}") + 1])["typed"]; assert isinstance(out["typed"], str)
                     except Exception as e: out.update(broken=type(e).__name__, text=text); out.pop("typed", None)
