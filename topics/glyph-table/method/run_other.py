@@ -35,7 +35,7 @@ def seen(pdf, z):
     m = upright(pdf); fills = PAGE_FILLS(pdf)[0]
     if m: a, b, c, d, e, f = m; fills = [_same(fl, ([(a*x + c*y + e, b*x + d*y + f) for x, y in s] for s in fl)) for fl in fills]
     return fills if z == 1.0 else read_page.enlarge(fills, z)
-def _same(fl, subs): g = glyphs.Fill(subs); g.evenodd = fl.evenodd; return g
+def _same(fl, subs): return glyphs.Fill(subs).like(fl)
 PAGE_FILLS = glyphs.page_fills
 
 def labels_scaled(job):

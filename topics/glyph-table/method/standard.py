@@ -18,11 +18,12 @@ def build(pdfs, th=run_other.TH, tol=run_other.TOL):
     return run_other.extend(read_page.Table(), [run_other.labels_scaled((str(p), 1.0)) for p in pdfs], True, True, 2)
 
 def save(path, table, th, tol):
-    json.dump({"threshold": th, "size_tol_px": tol, "one_glyph_per_fill": table.one_per_fill, "entries": [[e[0], e[1], e[2], sorted(e[3]), e[4]] for e in table]}, open(path, "w"), ensure_ascii=False)
+    json.dump({"threshold": th, "size_tol_px": tol, "one_glyph_per_fill": table.one_per_fill, "bold_only": [i for i, e in enumerate(table) if isinstance(e[0], glyphs.Bold)], "entries": [[e[0], e[1], e[2], sorted(e[3]), e[4]] for e in table]}, open(path, "w"), ensure_ascii=False)
 
 def load(path):
     """(table, threshold); sets the size tolerance the table was built with."""
     d = json.load(open(path)); t = read_page.Table([(*b[:6], b[6]), c, n, set(seen), low] for b, c, n, seen, low in d["entries"])
+    for i in d.get("bold_only", []): t[i][0] = glyphs.Bold(t[i][0])
     t.one_per_fill = d["one_glyph_per_fill"]; glyphs.SIZE_TOL = d["size_tol_px"]; return t, d["threshold"]
 
 if __name__ == "__main__":

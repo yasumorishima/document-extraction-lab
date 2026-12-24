@@ -1,7 +1,7 @@
 """Read filled glyph shapes from a PDF page and turn each into a small bitmap.
 
 Standard library only. One page, one uncompressed or Flate-compressed content
-stream. Handles `q`/`Q`/`cm` (as Ghostscript writes), filled paths `f`/`f*`/`F` (and `B`/`B*`/`b`/`b*` with FILL_AND_STROKE),
+stream. Handles `q`/`Q`/`cm` (as Ghostscript writes), filled paths `f`/`f*`/`F` (and `B`/`B*`/`b`/`b*`, unless FILL_AND_STROKE is off),
 and paths that hold several glyphs: the subpaths of one fill are split into
 glyphs by horizontal overlap (subpaths whose x-ranges overlap belong together,
 so the dot of an "i" stays with its stem). Strokes (`S`) are ignored.
@@ -9,7 +9,7 @@ Not handled: glyphs that overlap horizontally inside one path (tight kerning),
 characters made of side-by-side pieces in one path (such as a double quote),
 text in Form XObjects, images.
 """
-import re, zlib
+import os, re, zlib
 
 NUM = rb"[-+]?(?:\d+\.?\d*|\.\d+)"
 TOKEN = re.compile(rb"(%s)|([A-Za-z*'\"]+)" % NUM)   # "re", "f*", "B*" etc. are single tokens
@@ -33,6 +33,16 @@ def page_content(path):
 class Fill(list):
     """The subpaths of one filled path, with its fill rule (even-odd for `f*`)."""
     evenodd = False
+    bold = False                                     # filled and stroked at once: a run of text in imitated bold is one path
+    line = False                                     # the same, and wider than one character
+
+    def like(self, other):
+        """The same drawing with other points."""
+        self.evenodd, self.bold, self.line = other.evenodd, other.bold, other.line; return self
+
+def is_line(subs):
+    xs = [x for s in subs for x, _ in s]; ys = [y for s in subs for _, y in s]
+    return len(subs) > 1 and max(xs) - min(xs) > 1.5 * (max(ys) - min(ys))
 
 def _mul(m, n):
     a, b, c, d, e, f = m; A, B, C, D, E, F = n
@@ -42,11 +52,11 @@ def filled_paths(content):
     """Yield glyphs: each filled path split by horizontal overlap (see split_glyphs)."""
     for fl in filled_paths_raw(content):
         for g in split_glyphs([s for s in fl if not is_rule(s)]):
-            g = Fill(g); g.evenodd = fl.evenodd; yield g
+            yield Fill(g).like(fl)
 
 PAINT = (b"B", b"B*", b"b", b"b*")
-FILL_AND_STROKE = False      # added 2026-12-24, off until it is evaluated: imitated bold is filled and stroked by one operator, and such characters are left out WITHOUT a "?"
-                             # (results/first-2026-12.md). True reads them, but on one report it also turned 8 pieces of ＝ into －.
+FILL_AND_STROKE = os.environ.get("FILL_AND_STROKE", "1") != "0"      # added 2026-12-24 (results/preregistration-bold-2026-12.md): imitated bold is filled and
+                                                                     # stroked by one operator; before, such characters were left out without a "?". 0 = as before
 
 def filled_paths_raw(content):
     """Yield each filled path as a list of subpaths; a subpath is a list of (x, y) in page space."""
@@ -90,7 +100,7 @@ def filled_paths_raw(content):
             if cur: subs.append(cur); cur = []
             if op in PAINT: subs = [p for p in subs if min(max(q[k] for q in p) - min(q[k] for q in p) for k in (0, 1)) >= 0.01]     # a stroked line has no area
             if subs:
-                fl = Fill(subs); fl.evenodd = op.endswith(b"*"); yield fl
+                fl = Fill(subs); fl.evenodd = op.endswith(b"*"); fl.bold = op in PAINT; fl.line = fl.bold and is_line(subs); yield fl
             subs = []; start = None
         elif op in (b"S", b"s", b"n") or op in PAINT:
             subs, cur, start = [], [], None
@@ -105,6 +115,9 @@ def split_glyphs(subs):
         if x0 < right - 1e-6: group.append(s); right = max(right, x1)
         else: yield group; group, right = [s], x1
     yield group
+
+class Bold(tuple):
+    """A bitmap seen only in imitated bold (added 2026-12-24)."""
 
 STRIDE = 256      # bits per row of a packed bitmap; wider bitmaps are compared row by row
 
@@ -201,10 +214,10 @@ def page_fills(path):
     Returns (fills, number of rules removed)."""
     fills, rules, m = [], 0, shown(path)
     for fl in filled_paths_raw(page_content(path)):
-        keep = Fill(s for s in fl if not is_rule(s)); keep.evenodd = fl.evenodd
+        keep = Fill(s for s in fl if not is_rule(s)).like(fl)
         rules += len(fl) - len(keep)
         if m:
-            a, b, c, d, e, f = m; keep = Fill([(a*x + c*y + e, b*x + d*y + f) for x, y in s] for s in keep); keep.evenodd = fl.evenodd
+            a, b, c, d, e, f = m; keep = Fill([(a*x + c*y + e, b*x + d*y + f) for x, y in s] for s in keep).like(fl)
         if keep: fills.append(keep)
     return fills, rules
 
