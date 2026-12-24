@@ -21,7 +21,8 @@ def chars(o):
 
 pdf, dest = sys.argv[1:3]
 cs = []
-for p in extract_pages(pdf, laparams=None):
+page = [int(a[7:]) - 1 for a in sys.argv if a.startswith("--page=")] or None      # one page of a longer PDF, read where it is
+for p in extract_pages(pdf, laparams=None, page_numbers=page):
     for c in chars(p):
         t = c.get_text()
         if not t.strip() or len(t) != 1: continue

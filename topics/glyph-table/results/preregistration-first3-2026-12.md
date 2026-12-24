@@ -28,3 +28,6 @@ With these, both issues hold no other misread, and 2.65% / 2.13% missing (truth 
 - **B5 nothing vanishes**: at most 0.5% of the characters of each issue have no shape of the reading on them with ai (`tools/silent.py`).
 
 The calls stop at USD 4.5 (USD 1.3 of the cap of 6 went into trying the changes). No code change between this commit and the result.
+
+## Addendum (2026-12-24, before any AI call and any reading)
+Ghostscript loses the text of pages 1 to 6 of each bos issue and of page 2 of sougou 2026-08. Their truth comes from the original PDFs. The bos files are encrypted (copying text is allowed, changing the file is not), so `truth_from_original.py` now reads such a file where it is instead of cutting it into pages. Only the tool that makes the truth changed. bos pages 7 to 10 keep the usual truth (page 10 is turned; `check_truth.py` finds no damage there).
