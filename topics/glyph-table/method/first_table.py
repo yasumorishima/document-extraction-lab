@@ -56,8 +56,9 @@ ALONE = ("画像は、公的資料から字を 1 つだけ切り出して拡大�
 KIN = ["Il|1!ij／/\\\\()（）「」[]〔〕｜'’`´", "Oo0○〇。°゜ﾟ◯Q", "一ー-_~～〜=二ニ三ミ", ".・,、。'’`:;", "へヘ", "べベ", "ぺペ", "りリ", "力カか", "口ロ囗□", "夕タ", "工エェ", "八ハ", "卜トﾄ", "9g", "<〈＜くく", ">〉＞", "×xX", "千干于チ", "士土", "日曰", "未末", "己已巳"]
 SMALL_KANA = str.maketrans("ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ", "あいうえおつやゆよわアイウエオツヤユヨワカケ")
 
-VARIANT = str.maketrans("揭查每參數對續國說內產稅戶兩價寢黑−‐‑‒–—―〜〈〉〇", "掲査毎参数対続国説内産税戸両価寝黒-------～＜＞○")      # the same character, written as Japanese public documents print it; all dashes are one drawn line
+VARIANT = str.maketrans("揭查每參數對續國說內產稅戶兩價寢黑−‐‑‒–—―〜〇", "掲査毎参数対続国説内産税戸両価寝黒-------～○")      # the same character, written as Japanese public documents print it; all dashes are one drawn line
 LINES = "ー一-"
+DOTS = {ns.same("."), ns.same("・")}
 def standard(c): return c.translate(VARIANT)
 
 def akin(a, b):
@@ -103,6 +104,7 @@ def names(D, places, single=None, second=None, ask=None, turned=None, third=None
             o = get(second or {}, key); n = sum(ns.same(o) == ns.same(x) for x in said[i]); alone = is_char(b) and (akin(o, b) if c else ns.same(o) == ns.same(b)) if is_char(o) else False
             c = o if is_char(o) and (n >= 2 or (alone and (not c or n)) or (n and mark(o))) else None
             if c and ns.same(c) in LINES and (n < 2 or (ns.same(c) != "-" and read_page.solid(tuple(s["bitmap"])) and len({ns.same(x) for x in said[i]}) > 1)): c = None      # one line, three characters
+        if c and ns.same(c) in DOTS and len(DOTS & {ns.same(x) for x in said[i] + [get(second or {}, f"{i}/{len(a) // 2}")]}) > 1: c = None      # the same dot: a point or a bullet (after round 5)
         out.append((s, c or (s.get("packed") and lie) or "?"))
     return out
 
