@@ -13,11 +13,11 @@ from run_names import READ, read
 ARMS = os.environ.get("ARMS", "ai,alike,truth").split(",")
 
 def tables(f, W):
-    D = json.load(open(f)); P, S, Z, U, V = (json.load(open(f + e)) if os.path.exists(f + e) else {} for e in (".replies.json", ".single.json", ".second.json", ".turned.json", ".third.json")); d = Path(D["dir"])
+    D = json.load(open(f)); P, S, Z, U, V, O = (json.load(open(f + e)) if os.path.exists(f + e) else {} for e in (".replies.json", ".single.json", ".second.json", ".turned.json", ".third.json", ".other.json")); d = Path(D["dir"])
     with Pool(W) as p: L = [x for _, x in p.map(labels, pages(d, D["issue"]), chunksize=1)]
-    n = {"ai": ft.names(D, P, S, Z, turned=U, third=V), "alike": ft.names(D, P)}
+    n = {"ai": ft.names(D, P, S, Z, turned=U, third=V, other=O), "alike": ft.names(D, P)}
     T = {**{a: ft.table(v) for a, v in n.items()}, "truth": run_other.extend(read_page.Table(), L, True, True, 2)}
-    usd = {k: round(sum(o["usd"] for o in v.values()), 4) for k, v in (("places", P), ("single", S), ("second", Z), ("turned", U), ("third", V))}
+    usd = {k: round(sum(o["usd"] for o in v.values()), 4) for k, v in (("places", P), ("single", S), ("second", Z), ("turned", U), ("third", V), ("other", O))}
     return D, T, {"shapes": len(D["shapes"]), "asked": {"places": len(P), "single": len(S), "second": len(Z)}, "broken": sum("broken" in o for v in (P, S, Z) for o in v.values()), "usd": usd,
                   "named": {a: sum(c != "?" for _, c in v) for a, v in n.items()}, "table": {a: [len(t), sum(e[1] == "?" for e in t)] for a, t in T.items()}}
 
