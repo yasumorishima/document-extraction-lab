@@ -21,7 +21,7 @@ TH, TOL, MEMBERS, MODEL, PRICE = 0.936, 1, 2, "claude-haiku-5-5", (0.10, 0.50)
 PROMPT = HEADS["arrow"] + ("この字は何ですか。JSON だけを返してください：{\"typed\": 字 1 字。字でない図形や字の一部なら \"NON\"、読めなければ \"UNKNOWN\"}")
 
 DASHES = str.maketrans({c: "-" for c in "−‐‑‒–—―－"})      # one drawn line, many code points; not ー and 一, which are other characters
-def same(c): return nf(c).translate(DASHES)
+def same(c): return read_page.width_free(c).translate(DASHES)
 
 def unread(pdf):
     """[(box, bitmap, character or None)] of the fills of this page that the table (global T) does not know at their printed size, drawings left out: those it left
