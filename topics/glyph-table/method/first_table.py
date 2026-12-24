@@ -14,7 +14,7 @@ from pathlib import Path
 here = Path(__file__).parent
 sys.path.insert(0, str(here)); sys.path.insert(0, str(here.parent / "tools"))
 import glyphs, read_page, name_shapes as ns
-from run_checked import marked
+from run_checked import LOOKALIKE, marked
 PLACES, CELLS, SMALL, BIGGEST, SECOND = 3, 16, 0.5, 40.0, "claude-opus-5-5"
 SHEET = ("画像は公的資料や表から切り出した {n} 個のますです。左上に番号があります。各ますの左は拡大、右は同じ字を含む行です。どちらも、赤い三角が下から指している字 1 つが対象です。三角は印で、字の一部ではありません。\n"
          "番号ごとに、その字が何かを答えてください。前後の文字も手がかりにして、形の似た字（一とー、力とカ、0とO、1とlとI など）を見分けてください。JSON だけを返してください：{{\"1\": 字 1 字, ...}}。"
@@ -41,7 +41,7 @@ ALONE = ("画像は、公的資料から字を 1 つだけ切り出して拡大�
 KIN = ["Il|1!ij／/\\\\()（）「」[]〔〕｜'’`´", "Oo0○〇。°゜ﾟ◯Q", "一ー-_~～〜=二ニ三ミ", ".・,、。'’`:;", "へヘ", "べベ", "ぺペ", "りリ", "力カか", "口ロ囗□", "夕タ", "工エェ", "八ハ", "卜トﾄ", "9g", "<〈＜くく", ">〉＞", "×xX", "千干于チ", "士土", "日曰", "未末", "己已巳"]
 SMALL_KANA = str.maketrans("ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ", "あいうえおつやゆよわアイウエオツヤユヨワカケ")
 
-VARIANT = str.maketrans("揭查每參數對續國說內產稅戶兩價−‐‑‒–—〜〈〉", "掲査毎参数対続国説内産税戸両価------～＜＞")      # the same character, written as Japanese public documents print it
+VARIANT = str.maketrans("揭查每參數對續國說內產稅戶兩價寢黑−‐‑‒–—―〜〈〉", "掲査毎参数対続国説内産税戸両価寝黒-------～＜＞")      # the same character, written as Japanese public documents print it; all dashes are one drawn line
 LINES = "ー一-"
 def standard(c): return c.translate(VARIANT)
 
@@ -51,19 +51,23 @@ def akin(a, b):
     return a == b or (a.lower() == b.lower() and a.lower() in "ckopsuvwxz") or any(a in k and b in k for k in (ns.same(k) for k in KIN))
 
 def names(D, places, single=None, second=None, ask=None):
-    """[(shape, character or "?")] of every shape. A character said at every place is kept when it has a second support: the shape alone was taken for it (`akin`),
-    or one of the CHOICE nearest among the issue's other shapes that were named alike at PLACES places has it too. (A voiced kana needs the first: a half-width one is
-    printed as two shapes, and both are then called by the whole character.) Every other shape is shown once to a larger model (`second`), and its answer
-    is kept when Haiku said the same at every place, at two places, or for the shape alone. ask, if a set, receives the places to show the larger model."""
+    """[(shape, character or "?")] of every shape. Rules of round 2 (addendum 2 of the pre-registration; round 1 took more on trust, see results/first-2026-12.md).
+    A character said at every place is kept when it has a second support:
+      - the shape alone was taken for it (`akin`; a look-alike seen at fewer than PLACES places also needs the larger model), or
+      - one of the CHOICE nearest among the issue's other shapes that were named alike at PLACES places has it too: enough for a shape with PLACES places, else only for marks.
+        Not for a voiced kana: a half-width one is printed as two shapes, and both are then called by the whole character.
+    Every other shape is shown once to a larger model (`second`). Its answer is kept when Haiku said the same at two places, or for the shape alone while the places did not
+    all agree on something else, or, for a mark, at its only place. ask, if a set, receives the places to show the larger model."""
     import numpy as np, ml_knn2, unicodedata
-    S = D["shapes"]; get = lambda d, k: standard(d.get(k, {}).get("typed") or ""); is_char = lambda c: len(ns.same(c)) == 1
+    S = D["shapes"]; get = lambda d, k: standard(d.get(k, {}).get("typed") or ""); is_char = lambda c: len(c) == 1 or len(ns.same(c)) == 1; mark = lambda c: unicodedata.category(c[0])[0] not in "LN"
     said = [[get(places, f"{i}/{j}") for j in range(len(s["places"]))] for i, s in enumerate(S)]
     char = [a[0] if is_char(a[0]) and len({ns.same(x) for x in a}) == 1 else None for a in said]
     if single is None: return [(s, c or "?") for s, c in zip(S, char)]
     F = [ml_knn2.feature(tuple(s["bitmap"]), 2.0) for s in S]; sure = [i for i, c in enumerate(char) if c and len(said[i]) >= PLACES and F[i] is not None]; X = np.array([F[i] for i in sure]); out = []
     for i, (s, c) in enumerate(zip(S, char)):
-        b = get(single, str(i)); ok = bool(c) and is_char(b) and akin(c, b)
-        if c and not ok and F[i] is not None and len(unicodedata.normalize("NFD", ns.nf(c))) == 1:
+        b, full = get(single, str(i)), len(said[i]) >= PLACES
+        ok = bool(c) and is_char(b) and akin(c, b) and (full or ns.nf(c) not in LOOKALIKE)
+        if c and not ok and (full or mark(c)) and F[i] is not None and len(unicodedata.normalize("NFD", ns.nf(c))) == 1:
             seen = []
             for k in np.argsort(((X - F[i]) ** 2).sum(1)):
                 if sure[k] == i or ns.same(char[sure[k]]) in seen: continue
@@ -73,8 +77,9 @@ def names(D, places, single=None, second=None, ask=None):
         if not ok:
             key = f"{i}/{len(said[i]) // 2}"
             if ask is not None and any(map(is_char, said[i] + [b])): ask.add(key)
-            o = get(second or {}, key); c = o if is_char(o) and (sum(ns.same(o) == ns.same(x) for x in said[i]) >= min(2, len(said[i])) or ns.same(o) == ns.same(b)) else None
-            if c and ns.same(c) in LINES and (any(ns.same(x) in LINES and ns.same(x) != ns.same(c) for x in said[i] + [b]) or (ns.same(c) != "-" and read_page.solid(tuple(s["bitmap"])) and len({ns.same(x) for x in said[i]}) > 1)): c = None      # one line, three characters
+            o = get(second or {}, key); n = sum(ns.same(o) == ns.same(x) for x in said[i]); alone = is_char(b) and (akin(o, b) if c else ns.same(o) == ns.same(b)) if is_char(o) else False
+            c = o if is_char(o) and (n >= 2 or (alone and (not c or n)) or (n and mark(o))) else None
+            if c and ns.same(c) in LINES and (n < 2 or (ns.same(c) != "-" and read_page.solid(tuple(s["bitmap"])) and len({ns.same(x) for x in said[i]}) > 1)): c = None      # one line, three characters
         out.append((s, c or "?"))
     return out
 

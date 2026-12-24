@@ -45,3 +45,21 @@ Since these issues are newer than what the models can have learnt from, knowing 
 
 ## Addendum (2026-12-24, before any page was read or shown to the AI)
 Ghostscript loses the text information of 45 of the 48 pages of 建築着工統計 and of page 12 of 家計調査, although it draws the characters right (`check_drawn.py`: at most 4.8% of the ink differs). Their truth is therefore taken from the original PDFs with `truth_from_original.py`, for all pages of these two reports, instead of dropping them. No page is DAMAGED after that. The method never sees the truth. Rules and bars are unchanged.
+
+## Addendum 2 (2026-12-24): round 1 failed, round 2
+Round 1 is over: **B1 fails** (555 misreads that are not page numbers in 156,629 characters; 520 of them are a minus or a dash written as another dash character, "―3.8" for "-3.8", and 35 are other characters), **B3 fails** for the same reason, B2 and B4 pass. The full account goes into the write-up. Its issues now count as seen. Changes made on them:
+1. All dash characters are written "-" (one drawn line).
+2. A shape seen at fewer than 3 places needs more: near neighbours are enough only for marks, look-alikes (工/エ) also need the larger model, and the larger model's answer at the same single place is no second support for a letter, digit, kana or kanji unless the shape alone was taken for it too (合 for 帰: both models had read the line below).
+3. The shape alone and the larger model cannot overrule what the places said alike (卵 had become 卯).
+4. A character whose compatibility form is two characters (㎡) can be named.
+
+With these rules and the stored replies, the names of the seven issues seen so far hold 3 or 4 wrong shapes, and 91 to 99% of the characters are named.
+
+**Round 2**, written before the issues are prepared or read (only page count, fonts and licence looked at), all published since September 2026, two reports never read here:
+
+| first issue, named by AI | read with that table |
+|---|---|
+| 宿泊旅行統計調査 2026-08 (Japan Tourism Agency, 11 pages) | itself, 2026-09, 2026-07 |
+| 住民基本台帳人口移動報告 2026-10 (Statistics Bureau, 4 pages) | itself |
+
+Bars B1 to B4 as before, over round 2 alone; a dash written as another dash character counts as a misread. If Ghostscript loses the text of a report, its truth is taken from the original PDF as in the first addendum. The calls stop at USD 7 (the cap of USD 25 for the task stays).
