@@ -82,13 +82,14 @@ def shapes(d, old, new, W):
                "shapes": [{"bitmap": list(b), "count": len(m), "suggestion": s, "enlarged": None not in cs, "read": sorted(c for c in cs if c), "places": [m[i] for i in sorted({0, len(m) // 2})][:MEMBERS]} for (b, m, cs), s in zip(G, sug)]}
 
 def names(D, replies, agree=True):
-    """[(shape, character)] to put into the table. A shape read under an enlargement keeps the character it was read as (the AI is not asked). Any other shape: the
+    """[(shape, character)] to put into the table. A shape read under an enlargement keeps the character it was read as (the AI is not asked; full and half
+    width count as one since 2026-12-24, after the registered run). Any other shape: the
     AI gave the same single character at every place and, with agree, that character is among the CHOICE nearest of the table issue's glyphs. The AI is not told
     them, so both have to make the same mistake for a wrong name to get in. The character is written the way the table writes it."""
     out = []
     for i, s in enumerate(D["shapes"]):
         if s["enlarged"]:
-            if len(s["read"]) == 1: out.append((s, s["read"][0]))
+            if len({same(c) for c in s["read"]}) == 1: out.append((s, s["read"][0]))
             continue
         a = [replies.get(f"{i}/{j}", {}).get("typed") for j in range(len(s["places"]))]
         if None in a or len({same(x) for x in a}) != 1 or len(same(a[0])) != 1: continue
