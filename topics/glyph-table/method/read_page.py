@@ -236,11 +236,13 @@ def dotted_rules(items, marks, cells):
 UNDER, UNDER_MIN = 0.35, 3
 
 DASH = set("-－‐―—–ー一")
+MARKER = set("▲△▼▽●○◯〇◎■□◆◇")      # doubt=9: the markers of a chart's line are drawn on it
+TWINS = set("未末土士己已巳")      # doubt=9: apart by the length of a stroke; under an enlargement one passes for the other
 
-def joined(items, subs):
+def joined(items, subs, chars=DASH):
     """Added 2026-12-23: indexes of dash-like characters whose ink touches another drawn line or shape (the elbow of a chart's arrow, a frame's
     corner): a printed dash stands free. subs = every subpath of the page, table rules included."""
-    marks = [i for i, (b, c) in enumerate(items) if c in DASH]
+    marks = [i for i, (b, c) in enumerate(items) if c in chars]
     if not marks: return []
     boxed = []
     for s in subs: xs = [x for x, _ in s]; ys = [y for _, y in s]; boxed.append((min(xs), min(ys), max(xs), max(ys), s))
@@ -607,7 +609,7 @@ def regions(table, items, src, th, doubt=False, heavy=frozenset()):
         if new: used.append([round(q, 4) for q in z])
         for i in new:
             zs[i] = z
-            if table[at(i)][1] not in SIZE_PAIRS and not (doubt and (u := unsure(table, items[i][0], th)) and (doubt >= 4 or unicodedata.normalize("NFKC", table[at(i)][1]) in u)): items[i] = (items[i][0], at(i), False)
+            if table[at(i)][1] not in SIZE_PAIRS and not (doubt >= 9 and table[at(i)][1] in TWINS) and not (doubt and (u := unsure(table, items[i][0], th)) and (doubt >= 4 or unicodedata.normalize("NFKC", table[at(i)][1]) in u)): items[i] = (items[i][0], at(i), False)
         return len(new), set(hit) - set(new)
     def by_area():
         """doubt=9: one area of AREA points after another, the fullest first. On a page with many charts the enlargement most shapes agree on can be a chance, and hide those of the charts."""
@@ -782,7 +784,7 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     doubt=6 (added 2026-12-23): a kana with an unread mark at its upper right is not read as the plain kana (`unvoiced`).
     doubt=7 (added 2026-12-24): the two lines of a slanted ＝ are not two dashes either (`paired`).
     doubt=8 (added 2026-12-24, not the standard): a bold line printed sideways is cut into characters (`cut`).
-    doubt=9 (added 2026-12-24, not the standard): the enlargement is looked for among one of each shape (`kinds`), then area by area (`regions`), and a dash touching a stroked line is not a dash either (`joined`)."""
+    doubt=9 (added 2026-12-24, not the standard): the enlargement is looked for among one of each shape (`kinds`), then area by area (`regions`), and a dash or a marker (▲) touching a stroked line is not a character either (`joined`)."""
     base = FIRST if vertical else STANDARD; beside, zoom_parts, point, doubt = (base[k] if v is None else v for k, v in (("beside", beside), ("zoom_parts", zoom_parts), ("point", point), ("doubt", doubt)))
     fills, _ = glyphs.page_fills(pdf); rules = [glyphs.Fill([s]) for s in glyphs.page_rules(pdf)] if beside == 2 else []
     for r in rules: r.evenodd = False
@@ -803,7 +805,7 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
         if tilt is not None and abs(tilt) > SKEW_MIN_DEG: more = rotate(more, -tilt)
         if zoom != 1.0: more = enlarge(more, zoom)
         if deg: more = turn(more, deg)
-        drawn += [s for fl in more for s in fl]
+        lines = [s for fl in more for s in fl]; drawn += lines
     if tilt is not None and abs(tilt) > SKEW_MIN_DEG:   # rules that were tilted are straight now
         kept = []
         for fl in fills:
@@ -840,6 +842,8 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
         for i in unvoiced(items, table): items[i] = (items[i][0], -1, False)
     unknown = sum(k < 0 for _, k, _ in items) / max(1, len(items)); n_drawn = len(drawings(items) | (dashes(items, fills) if doubt >= 3 else set())) if zoom_parts else 0
     unknown2 = (sum(k < 0 for _, k, _ in items) - n_drawn) / max(1, len(items) - n_drawn)
+    if beside == 2 and doubt >= 9:
+        for i in joined([(b, None if k < 0 else table[k][1]) for b, k, _ in items], lines, MARKER): items[i] = (items[i][0], -1, False)
     if beside:
         for f in (lambda t: joined(t, drawn), lambda t: alone(t, True, point, doubt >= 4)) if beside == 2 else (alone,):
             for i in f([(b, None if k < 0 else table[k][1]) for b, k, _ in items]): items[i] = (items[i][0], -1, False)

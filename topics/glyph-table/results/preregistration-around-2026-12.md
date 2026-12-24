@@ -37,3 +37,19 @@ If all pass, `doubt=9` becomes the standard. No code is changed between this com
 - Ghostscript damages the text of every page of the kencha issue: its truth comes from the original PDF (`truth_from_original.py`).
 - The kencha issues were named with the wrong year from round 1 of the first table on: the file is the issue of August 2024 (kencha-202608 here), the earlier ones are September to November 2024. The names are kept so that the stored results can be found.
 - A shape was looked up at the place of every character of the truth; no other page lacks more than 2%.
+
+## Round 2 (2026-12-24, written after round 1 and before the documents below are prepared or read)
+**Round 1 fails on C1 in A**: 30 real misreads and one ² read as 2 (5.5 per 10,000), all of them also made by the standard (`doubt=7`: 36 and none): 28 triangles that mark a chart's line read as ▲, 2 未 read as 末 under an enlargement of 1.29. C2, C3 and C4 pass (missing in A 39.1 → 28.3%, in B 3.8 → 3.5%).
+
+**Changes, made on those pages** (`doubt=9` only):
+- `MARKER`: ▲ and its like are no characters where they touch a stroked line (`joined`, as for dashes).
+- `TWINS`: 未/末, 土/士 and 己/已/巳 are not read under an enlargement.
+
+**Documents** (looked at so far: titles, page counts, embedded fonts)
+
+| set | table | read with it |
+|---|---|---|
+| A2 | the same AI table | ghg-202423, ghg-202425, ghg-202325 (chapters 2.3 and 2.5 of fiscal 2024, 2.5 of fiscal 2023; 72 pages) |
+| B2 | text layer: juchu-202305, roudou-202103 | juchu-202201, 02, 04, 05, 07, 08, 10, 11 (80 pages); roudou-202202 to 202205 (20) |
+
+Checks before reading, arms and bars C1 to C4 as in round 1. Characters outside the page are taken out of the truth. A small 2 for ₂ or ² is reported apart and not counted. If all pass, `doubt=9` becomes the standard.
