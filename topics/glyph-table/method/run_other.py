@@ -117,6 +117,11 @@ def read_one(job):
     boxes = [x for l in json.load(open(tr))["lines"] for x in l["chars"]]; z = info["scale"]; wrong = []; misread = []; blank = Counter(); left = Counter()
     w, h = [float(v) for v in re.search(rb"/MediaBox\s*\[\s*[-\d.]+\s+[-\d.]+\s+([-\d.]+)\s+([-\d.]+)", open(pdf, "rb").read()).groups()]
     dx, dy = {0: (0, 0), 90: (0, w), 180: (w, h), 270: (h, 0)}[info["turn"]]     # read() turns about the origin
+    if info["turn"]:                                                             # the truth may be in the frame of the page as it is, not as it was read (a page turned by mistake): the frame with more shapes on characters
+        back = {90: lambda b: (-b[3], b[0], -b[1], b[2]), 180: lambda b: (-b[2], -b[3], -b[0], -b[1]), 270: lambda b: (b[1], -b[2], b[3], -b[0])}[info["turn"]]
+        on = lambda q: sum(truth_char(boxes, [q[0] / z, q[1] / z, q[2] / z, q[3] / z]) is not None for q in q_)
+        q_ = [(b[0] + dx * z, b[1] + dy * z, b[2] + dx * z, b[3] + dy * z) for b, _ in items]; there = on(q_); q_ = [back(b) for b, _ in items]
+        if on(q_) > there: items[:] = [(back(b), c) for b, c in items]; dx = dy = 0
     for bx, ch in items:
         bx = [bx[0] / z + dx, bx[1] / z + dy, bx[2] / z + dx, bx[3] / z + dy]; t = truth_char(boxes, bx)
         if ch is None: blank["not a character" if t is None else "character"] += 1; left[t] += t is not None
