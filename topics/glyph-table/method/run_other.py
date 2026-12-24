@@ -112,7 +112,6 @@ def read_one(job):
     pdf, arm, scales = job; tr = pdf.replace("-outline.pdf", "-truth.json"); items = []; info = {}
     def fb(b, c): items.append((b[:4], c)); return c or "?"
     text, _ = read_page.read(pdf, TABLE[arm], TH, info=info, fallback=fb, scales=scales, beside=min(2, arm.count("+")), zoom_parts="+++" in arm, point="." in arm, doubt=arm.count("!"))
-    if os.environ.get("ITEMS"): pickle.dump((items, info), open(f"{os.environ['ITEMS']}/{Path(pdf).name[:-12]}{arm}.pickle", "wb"))
     b = bag(text, tr, nfkc=True, loose=True)
     boxes = [x for l in json.load(open(tr))["lines"] for x in l["chars"]]; z = info["scale"]; wrong = []; misread = []; blank = Counter(); left = Counter()
     w, h = [float(v) for v in re.search(rb"/MediaBox\s*\[\s*[-\d.]+\s+[-\d.]+\s+([-\d.]+)\s+([-\d.]+)", open(pdf, "rb").read()).groups()]
@@ -122,6 +121,7 @@ def read_one(job):
         on = lambda q: sum(truth_char(boxes, [q[0] / z, q[1] / z, q[2] / z, q[3] / z]) is not None for q in q_)
         q_ = [(b[0] + dx * z, b[1] + dy * z, b[2] + dx * z, b[3] + dy * z) for b, _ in items]; there = on(q_); q_ = [back(b) for b, _ in items]
         if on(q_) > there: items[:] = [(back(b), c) for b, c in items]; dx = dy = 0
+    if os.environ.get("ITEMS"): pickle.dump((items, {**info, "turn": info["turn"] if dx or dy else 0}), open(f"{os.environ['ITEMS']}/{Path(pdf).name[:-12]}{arm}.pickle", "wb"))
     for bx, ch in items:
         bx = [bx[0] / z + dx, bx[1] / z + dy, bx[2] / z + dx, bx[3] / z + dy]; t = truth_char(boxes, bx)
         if ch is None: blank["not a character" if t is None else "character"] += 1; left[t] += t is not None
