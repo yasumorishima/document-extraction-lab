@@ -1,7 +1,7 @@
 """Read filled glyph shapes from a PDF page and turn each into a small bitmap.
 
 Standard library only. One page, one uncompressed or Flate-compressed content
-stream. Handles `q`/`Q`/`cm` (as Ghostscript writes), filled paths `f`/`f*`/`F`,
+stream. Handles `q`/`Q`/`cm` (as Ghostscript writes), filled paths `f`/`f*`/`F` (and `B`/`B*`/`b`/`b*` with FILL_AND_STROKE),
 and paths that hold several glyphs: the subpaths of one fill are split into
 glyphs by horizontal overlap (subpaths whose x-ranges overlap belong together,
 so the dot of an "i" stays with its stem). Strokes (`S`) are ignored.
@@ -44,6 +44,10 @@ def filled_paths(content):
         for g in split_glyphs([s for s in fl if not is_rule(s)]):
             g = Fill(g); g.evenodd = fl.evenodd; yield g
 
+PAINT = (b"B", b"B*", b"b", b"b*")
+FILL_AND_STROKE = False      # added 2026-12-24, off until it is evaluated: imitated bold is filled and stroked by one operator, and such characters are left out WITHOUT a "?"
+                             # (results/first-2026-12.md). True reads them, but on one report it also turned 8 pieces of ＝ into －.
+
 def filled_paths_raw(content):
     """Yield each filled path as a list of subpaths; a subpath is a list of (x, y) in page space."""
     stack, subs, cur = [], [], []
@@ -82,12 +86,13 @@ def filled_paths_raw(content):
             subs.append([T(x, y), T(x + w, y), T(x + w, y + h), T(x, y + h)]); cur = []; start = T(x, y)
         elif op == b"h":
             if cur: subs.append(cur); cur = []
-        elif op in (b"f", b"F", b"f*"):
+        elif op in (b"f", b"F", b"f*") or (op in PAINT and FILL_AND_STROKE):
             if cur: subs.append(cur); cur = []
+            if op in PAINT: subs = [p for p in subs if min(max(q[k] for q in p) - min(q[k] for q in p) for k in (0, 1)) >= 0.01]     # a stroked line has no area
             if subs:
-                fl = Fill(subs); fl.evenodd = op == b"f*"; yield fl
+                fl = Fill(subs); fl.evenodd = op.endswith(b"*"); yield fl
             subs = []; start = None
-        elif op in (b"S", b"s", b"n", b"B", b"B*", b"b", b"b*"):
+        elif op in (b"S", b"s", b"n") or op in PAINT:
             subs, cur, start = [], [], None
         stack = []
 
