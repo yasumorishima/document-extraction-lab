@@ -290,6 +290,29 @@ def _draw(table, subs, th, evenodd=None):
     if isinstance(table, Table) and not table.possible(subs): return None, -1
     b = glyphs.bitmap(subs, evenodd=evenodd); return b, _match(table, b, th)[0]
 
+CLOSE = 0.2
+
+def cut(fl):
+    """A run of imitated bold (one path) as one fill per character (added 2026-12-24, results/preregistration-first3-2026-12.md). Pieces side by side belong together
+    when they are close and as wide as one character at most (the two halves of 化), but not two figures of equal height (26). A wrong cut is meant to end as "?".
+    A tall one is cut as a line printed sideways, bottom to top (added after round 4): turned upright, cut, and turned back. う is tall too (hence 1.6), and "i" and ":" (hence a piece for every 1.3 widths)."""
+    w, h = extent(fl)
+    if fl.bold and not fl.line and len(fl) > 1 and h > 1.6 * w:
+        up = glyphs.Fill([(y, -x) for x, y in s] for s in fl).like(fl); up.line = True; P = cut(up)
+        return [glyphs.Fill([(-y, x) for x, y in s] for s in g).like(fl) for g in P] if len(P) > 1 and h <= 1.3 * w * len(P) else [fl]
+    if not (fl.line or fl.bold and len(fl) > 1 and w > 1.3 * h): return [fl]
+    ext = lambda g: (min(x for s in g for x, _ in s), min(y for s in g for _, y in s), max(x for s in g for x, _ in s), max(y for s in g for _, y in s))
+    G = [(list(g), ext(g)) for g in glyphs.split_glyphs(fl)]; h = max(b[3] - b[1] for _, b in G); out = []
+    figure = lambda b: 0.6 * h < b[3] - b[1] < 0.88 * h and 0.3 * h < b[2] - b[0] < 0.62 * h
+    foot = min(b[1] for _, b in G); tiny = lambda g: all(max(e[2] - e[0], e[3] - e[1]) < 0.2 * h for e in (ext([s]) for s in g))
+    mark = lambda g, b: tiny(g) or max(b[2] - b[0], b[3] - b[1]) < 0.36 * h and (b[1] + b[3]) / 2 - foot < 0.33 * h      # a colon; a full stop or a comma
+    for g, b in G:
+        p = out[-1] if out else None
+        if p and b[0] - p[1][2] < CLOSE * h and b[2] - p[1][0] <= 1.05 * h and not mark(g, b) and not mark(*p) and not (figure(p[1]) and figure(b) and abs(p[1][1] - b[1]) < 0.05 * h and abs(p[1][3] - b[3]) < 0.05 * h):
+            p[0].extend(g); p[1] = ext(p[0])
+        else: out.append([g, b])
+    return [glyphs.Fill(g).like(fl) for g, _ in out]
+
 def _split(table, subs, th):
     """Best split of a fill's pieces into glyphs: maximise the width covered by
     accepted matches. Returns [(bitmap, k)] with k = -1 for unmatched pieces."""
@@ -720,7 +743,8 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     doubt=4 (added 2026-12-23): a shape known as ambiguous at its printed size is never read under an enlargement (`regions`), and commas have their own height rule (`alone`).
     doubt=5 (added 2026-12-23): the two lines of an equals sign are not two dashes (`paired`).
     doubt=6 (added 2026-12-23): a kana with an unread mark at its upper right is not read as the plain kana (`unvoiced`).
-    doubt=7 (added 2026-12-24): the two lines of a slanted ＝ are not two dashes either (`paired`)."""
+    doubt=7 (added 2026-12-24): the two lines of a slanted ＝ are not two dashes either (`paired`).
+    doubt=8 (added 2026-12-24, not the standard): a bold line printed sideways is cut into characters (`cut`)."""
     base = FIRST if vertical else STANDARD; beside, zoom_parts, point, doubt = (base[k] if v is None else v for k, v in (("beside", beside), ("zoom_parts", zoom_parts), ("point", point), ("doubt", doubt)))
     fills, _ = glyphs.page_fills(pdf); rules = [glyphs.Fill([s]) for s in glyphs.page_rules(pdf)] if beside == 2 else []
     for r in rules: r.evenodd = False
@@ -750,8 +774,9 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
             parts = _split(table, subs, th)
             if subs.line: parts = whole_marks(table, parts); runs.append((len(items), len(parts), subs))
         if subs.bold and not subs.line and table.one_per_fill and len(subs) > 1 and k < 0:      # ".0" or "60" in imitated bold: one path, too narrow to be a line
-            cut = _split(table, subs, th)
-            if all(j >= 0 and unicodedata.normalize("NFKC", table[j][1]) in FIGURES for _, j in cut): parts = cut
+            figs = _split(table, subs, th)
+            if all(j >= 0 and unicodedata.normalize("NFKC", table[j][1]) in FIGURES for _, j in figs): parts = figs
+            elif doubt >= 8 and len(P := cut(subs)) > 1: parts = [(b or glyphs.bitmap(g), j) for g in P for b, j in [_draw(table, g, th)]]      # a bold line printed sideways, or level on a page that was turned
         if subs.bold: heavy.update(range(len(items), len(items) + len(parts)))
         for b, k in parts:
             flag = False

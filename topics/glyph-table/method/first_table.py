@@ -21,24 +21,7 @@ SHEET = ("画像は公的資料や表から切り出した {n} 個のますで�
          "番号ごとに、その字が何かを答えてください。前後の文字も手がかりにして、形の似た字（一とー、力とカ、0とO、1とlとI など）を見分けてください。JSON だけを返してください：{{\"1\": 字 1 字, ...}}。"
          "字でない図形や字の一部なら \"NON\"、読めなければ \"UNKNOWN\"。")
 
-def cut(fl):
-    """A run of imitated bold (one path) as one fill per character (added 2026-12-24, results/preregistration-first3-2026-12.md). Pieces side by side belong together
-    when they are close and as wide as one character at most (the two halves of 化), but not two figures of equal height (26). A wrong cut is meant to end as "?"."""
-    w, h = read_page.extent(fl)
-    if not (fl.line or fl.bold and len(fl) > 1 and w > 1.3 * h): return [fl]
-    ext = lambda g: (min(x for s in g for x, _ in s), min(y for s in g for _, y in s), max(x for s in g for x, _ in s), max(y for s in g for _, y in s))
-    G = [(list(g), ext(g)) for g in glyphs.split_glyphs(fl)]; h = max(b[3] - b[1] for _, b in G); out = []
-    figure = lambda b: 0.6 * h < b[3] - b[1] < 0.88 * h and 0.3 * h < b[2] - b[0] < 0.62 * h
-    foot = min(b[1] for _, b in G); tiny = lambda g: all(max(e[2] - e[0], e[3] - e[1]) < 0.2 * h for e in (ext([s]) for s in g))
-    mark = lambda g, b: tiny(g) or max(b[2] - b[0], b[3] - b[1]) < 0.36 * h and (b[1] + b[3]) / 2 - foot < 0.33 * h      # a colon; a full stop or a comma
-    for g, b in G:
-        p = out[-1] if out else None
-        if p and b[0] - p[1][2] < CLOSE * h and b[2] - p[1][0] <= 1.05 * h and not mark(g, b) and not mark(*p) and not (figure(p[1]) and figure(b) and abs(p[1][1] - b[1]) < 0.05 * h and abs(p[1][3] - b[3]) < 0.05 * h):
-            p[0].extend(g); p[1] = ext(p[0])
-        else: out.append([g, b])
-    return [glyphs.Fill(g).like(fl) for g, _ in out]
-
-CLOSE = 0.2
+from read_page import cut
 
 def sideways(B, b):
     """Is the line this glyph stands in printed sideways, as in the labels of a chart's axis? The neighbour above or below is close, and nearer than the one left or right.

@@ -1,7 +1,7 @@
 """How well are issues read with a first table made by AI alone (first_table.py)? (added 2026-12-24, results/preregistration-first-2026-12.md)
 Usage: python run_first.py <out.json> <shapes.json>=<issue,issue..> ...    reads the issues (files in the shapes file's <dir>) with three tables:
   ai = names with a second support, the others "?" (the method); alike = every name Haiku gave alike at all places; truth = names from the first issue's text layer.
-W = workers. Every page is kept in <out.json> as soon as it is read.
+W = workers; MORE=! reads with doubt=8. Every page is kept in <out.json> as soon as it is read.
 """
 import json, os, sys
 from multiprocessing import Pool
@@ -26,7 +26,7 @@ if __name__ == "__main__":
     for f, issues in specs:
         D, T, i = tables(f, W); info[D["issue"]] = i
         for a, t in ((a, T[a]) for a in ARMS):
-            key = f"{READ}|{D['issue']}|{a}"; run_other.TABLE[key] = t; jobs += [(pdf, key) for i in issues.split(",") for pdf in pages(D["dir"], i)]
+            key = f"{READ}{os.environ.get('MORE', '')}|{D['issue']}|{a}"; run_other.TABLE[key] = t; jobs += [(pdf, key) for i in issues.split(",") for pdf in pages(D["dir"], i)]
     with Pool(W) as p:
         for f, key, x, c in p.imap_unordered(read, jobs):
             _, k, a = key.split("|"); res.setdefault(k, {}).setdefault(Path(f).name[:-12], {})[a] = {**{q: x[q] for q in ("over_char", "short", "truth_chars", "q", "held2", "left", "misread")}, "in_line": c}
