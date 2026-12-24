@@ -29,3 +29,22 @@ Written before the pages below are prepared or read. Looked at so far: number of
 - **D4 no harm**: missing rises by more than 0.5 points in no issue; at most 3 more held pages in all (bold text that was not seen before can now be "?").
 
 All pass: the change stays the standard. D1 fails: it is switched off again. No code change between this commit and the result. No API.
+
+## Addendum: round 1 and round 2 (2026-12-24, before the issues of round 2 are prepared or read)
+
+**Round 1** (7 issues, 89 pages, 118,473 characters; the truth of shuku 2026-03 and 2026-04 taken from the original PDFs): D1 passes (no misread added, 3 real ones in all, ィ for イ, also with the old arm), D2 passes (at most 0.17% without any shape, before up to 13.5%), **D3 fails** (shuku 13,299 → 10,807 missing, -19%, bar a third), **D4 fails** on held pages (16 → 20, bar +3).
+
+**Causes and changes**, made on the issues of round 1 and checked on gdp 2026-03, maikin 2023-08, shouhi 2022-05, all read before:
+1. Entries seen only in imitated bold took part in finding the enlargement and pushed the right one out. They, and the glyphs of bold runs, are now used only after everything else (`regions`, `heavy`).
+2. The right enlargement could miss the list of 12 candidates by a hair: 40 (`Z_TOP`). This changes every report, also without bold.
+3. A bold run in a size the table does not have is read under an enlargement if 80% of its width is accepted there (`bold_runs`).
+4. In a run less than half read, characters that depend on their size are "?" (`whole_marks`; － had been read as ー twice on gdp).
+
+**Round 2, unread issues**
+| report | table | read |
+|---|---|---|
+| shuku | 2026-03 (read before) | 2026-01, 02 |
+| geppo | 2025-07 (read before) | 2025-08, 09 |
+| jinsui | 2023-07 | 2023-08, 2023-10 |
+
+Same arms and bars: D1, D2, D4 over all of them, D3 over shuku. All pass: the change stays the standard. D1 fails: it is switched off. Otherwise the owner decides. No code change between this commit and the result.

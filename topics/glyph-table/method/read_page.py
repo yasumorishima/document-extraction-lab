@@ -318,7 +318,10 @@ def _split(table, subs, th):
 
 def whole_marks(table, parts):
     """Added 2026-12-24 (results/preregistration-bold-2026-12.md): in a run of imitated bold, a small mark or a dash right beside an unread piece may be
-    a piece of that character, and one inside another character's box is (the dot of 海): "?"."""
+    a piece of that character, and one inside another character's box is (the dot of 海): "?".
+    When less than half of the run is read, the characters that depend on their size are "?" too (a － was read as ー)."""
+    if 2 * sum(b[2] - b[0] for b, k in parts if k >= 0) < sum(b[2] - b[0] for b, _ in parts):     # the table does not know the size of this run
+        parts = [(b, -1 if k >= 0 and table[k][1] in SIZE_PAIRS | LOW | MID | DASH else k) for b, k in parts]
     h = max(b[3] - b[1] for b, _ in parts); lost = [b for b, k in parts if k < 0]
     return [(b, -1 if k >= 0 and table[k][1] in LOW | MID | DASH and (any(u[0] - MARK_GAP * h <= b[2] and b[0] <= u[2] + MARK_GAP * h for u in lost)
              or any(u is not b and u[0] < b[0] and b[2] < u[2] and u[1] < b[1] and b[3] < u[3] for u, _ in parts)) else k) for b, k in parts]
@@ -409,7 +412,7 @@ def orientation(table, fills, th):
     return best[0]
 
 Z_MIN, Z_MAX, Z_STEP = 0.6, 1.7, 1.01
-Z_SAMPLE, Z_ROUNDS, Z_VOTES, Z_TOP, Z_STRETCH = 100, 12, 8, 12, 1.2
+Z_SAMPLE, Z_ROUNDS, Z_VOTES, Z_TOP, Z_STRETCH = 100, 12, 8, 40 if glyphs.FILL_AND_STROKE else 12, 1.2     # Z_TOP was 12 until 2026-12-24: the right enlargement could miss the list by a hair
 ONE = (1.0, 1.0)
 Z_NEAR, Z_SHARE, Z_TH = 8, 0.375, 0.85
 Z_DOT, Z_LIKE = 3.0, 4
@@ -427,7 +430,11 @@ def extent(fl):
     xs = [x for s in fl for x, _ in s]; ys = [y for s in fl for _, y in s]
     return max(xs) - min(xs), max(ys) - min(ys)
 
-def best_zoom(table, fills, th):
+def plain(table, k, bold):
+    """The entry k, or -1 if it was seen only in imitated bold and those do not count (2026-12-24)."""
+    return k if k < 0 or bold or not isinstance(table[k][0], glyphs.Bold) else -1
+
+def best_zoom(table, fills, th, bold=False):
     """(votes, (zx, zy)): the enlargement under which the table accepts the most of these fills (a sample of them). Width and height have their own
     factor: a pasted table can be stretched. Candidates come from the measures alone: the glyphs of one pasted table agree on the ratio to their
     own table entries, every other entry points somewhere else. Sizes seen only in imitated bold (glyphs.Bold, 2026-12-24) give no candidates."""
@@ -448,7 +455,7 @@ def best_zoom(table, fills, th):
     if not bins: return 0, (1.0, 1.0)
     first = sorted(bins, key=lambda m: -bins[m])[:200]
     top = sorted(first, key=lambda m: -sum(bins.get((m[0] + i, m[1] + j), 0) for i in (-1, 0, 1) for j in (-1, 0, 1)) - bins[m])[:Z_TOP]
-    votes = lambda z: sum(1 for fl in fills if (k := _draw(table, zoomed(fl, z), th)[1]) >= 0 and table[k][1] not in SIZE_PAIRS | BARS)
+    votes = lambda z: sum(1 for fl in fills if (k := plain(table, _draw(table, zoomed(fl, z), th)[1], bold)) >= 0 and table[k][1] not in SIZE_PAIRS | BARS)
     v, z = max((votes(z), z) for z in ((Z_STEP ** a, Z_STEP ** b) for a, b in top))
     for _ in range(2):                                 # climb to the middle of the peak
         v, z = max([(v, z)] + [(votes(y), y) for y in ((z[0] * f, z[1] * g) for f, g in ((0.995, 1), (1.005, 1), (1, 0.995), (1, 1.005)))])
@@ -512,7 +519,7 @@ def unvoiced(items, table):
             if max(n[2] - n[0], n[3] - n[1]) <= 0.5 * size and 0.4 <= x <= 1.3 and 0.5 <= y <= 1.4: out.append(i); break
     return out
 
-def regions(table, items, src, th, doubt=False):
+def regions(table, items, src, th, doubt=False, heavy=frozenset()):
     """Added 2026-12-23 (results/preregistration-scale-2026-12.md). A report can paste each table or chart at its own scale, another one every month.
     items = [(bitmap, k, flag)], src = the fill of each item, None if it is a part of one. Repeatedly: the enlargement under which most of the unread
     fills are accepted; a fill is read under it only if at least Z_SHARE of its Z_NEAR nearest glyphs are accepted under it too, those already read as
@@ -523,12 +530,14 @@ def regions(table, items, src, th, doubt=False):
     doubt (added 2026-12-23, results/preregistration-doubt-2026-12.md): a shape that is ambiguous at its printed size (O and 0 alike) is not read as
     one of those characters under an enlargement: the enlarged entry has the same look-alike, it was only never seen at that size.
     doubt=4 (results/preregistration-standard2-2026-12.md): nor as any other character: the table knows the shape at its printed size, so it is not enlarged (a 6 the table
-    could not tell from 0 and 9 was read as an enlarged 5). Many sizes are tried, so a chance match is likelier than at the printed size: at least Z_TH alike."""
+    could not tell from 0 and 9 was read as an enlarged 5). Many sizes are tried, so a chance match is likelier than at the printed size: at least Z_TH alike.
+    heavy (added 2026-12-24, results/preregistration-bold-2026-12.md, addendum): items from imitated bold. They are nobody's neighbours (but for the characters that depend on their size), and they are only tried once the rest is done."""
     if doubt >= 4: th = max(th, Z_TH)
     zs = [ONE if k >= 0 else None for _, k, _ in items]; mid = [((b[0] + b[2]) / 2, (b[1] + b[3]) / 2) for b, _, _ in items]
-    big = [i for i, (b, _, _) in enumerate(items) if max(b[2] - b[0], b[3] - b[1]) >= 2.0 and max(b[2] - b[0], b[3] - b[1]) < 40]; cell = 25.0; grid = {}
-    for i in big: grid.setdefault((int(mid[i][0] // cell), int(mid[i][1] // cell)), []).append(i)
-    def near(i):
+    big = [i for i, (b, _, _) in enumerate(items) if max(b[2] - b[0], b[3] - b[1]) >= 2.0 and max(b[2] - b[0], b[3] - b[1]) < 40]; cell = 25.0; grid, full = {}, {}
+    for i in big:
+        for g in (full,) if i in heavy else (full, grid): g.setdefault((int(mid[i][0] // cell), int(mid[i][1] // cell)), []).append(i)
+    def near(i, grid=grid):
         x, y = mid[i]; gx, gy = int(x // cell), int(y // cell)
         c = [j for a in (-1, 0, 1) for b in (-1, 0, 1) for j in grid.get((gx + a, gy + b), ()) if j != i]
         return sorted(c, key=lambda j: (mid[j][0] - x) ** 2 + (mid[j][1] - y) ** 2)[:Z_NEAR]
@@ -542,17 +551,19 @@ def regions(table, items, src, th, doubt=False):
         x, y = mid[i]; gx, gy = int(x // 10), int(y // 10)
         n = sorted((j for a in (-1, 0, 1) for b in (-1, 0, 1) for j in cells.get((gx + a, gy + b), ()) if j != i), key=lambda j: (mid[j][0] - x) ** 2 + (mid[j][1] - y) ** 2)[:Z_LIKE]
         return bool(n) and 2 * sum(abs(wh[j][0] - w) <= 0.15 and abs(wh[j][1] - h) <= 0.15 for j in n) >= len(n)
-    for _ in range(Z_ROUNDS):
-        todo = [i for i in big if zs[i] is None and src[i] is not None and i not in dead]
-        if len(todo) < Z_VOTES: break
-        votes, z = best_zoom(table, [src[i] for i in todo], th)
-        if votes < Z_VOTES: break
+    bold = not heavy and not any(isinstance(e[0], glyphs.Bold) for e in table); rounds = 0     # first without the entries seen only in imitated bold, then with them (2026-12-24)
+    while rounds < Z_ROUNDS:
+        rounds += 1; todo = [i for i in big if zs[i] is None and src[i] is not None and i not in dead and (bold or i not in heavy)]
+        votes, z = best_zoom(table, [src[i] for i in todo], th, bold) if len(todo) >= Z_VOTES else (0, None)
+        if votes < Z_VOTES:
+            if bold: break
+            bold, rounds, dead = True, 0, set(); continue
         seen = {}
         def at(i):                                     # what glyph i is under z
-            if i not in seen: seen[i] = _draw(table, zoomed(src[i], z), th)[1] if src[i] is not None else -1
+            if i not in seen: seen[i] = plain(table, _draw(table, zoomed(src[i], z), th)[1], bold) if src[i] is not None else -1
             return seen[i]
         def agrees(j): return at(j) >= 0 and (items[j][1] < 0 or same_char(table[at(j)][1], table[items[j][1]][1]))
-        hit = [i for i in range(len(items)) if zs[i] is None and at(i) >= 0]; new = []
+        hit = [i for i in range(len(items)) if zs[i] is None and (bold or i not in heavy) and at(i) >= 0]; new = []
         for i in hit:
             n = hood.setdefault(i, near(i))
             if len(n) >= 3 and sum(map(agrees, n)) >= Z_SHARE * len(n) and not dotted(i): new.append(i)
@@ -565,13 +576,38 @@ def regions(table, items, src, th, doubt=False):
     for i, (b, k, _) in enumerate(items):              # read at the printed size, but standing among enlarged or unread ones
         if zs[i] != ONE: continue
         if table[k][1] in SIZE_PAIRS | set("_￣"):
-            n = hood.setdefault(i, near(i))
+            n = near(i, full)
             if n and sum(zs[j] == ONE for j in n) < Z_SHARE * len(n): items[i] = (b, -1, False); continue
         if not used: continue
         n = hood.setdefault(i, near(i)); around = [zs[j] for j in n if zs[j] not in (None, ONE)]
         if len(around) < max(2, Z_SHARE * len(n)): continue
         z = sorted(around)[len(around) // 2]; kz = _draw(table, zoomed(src[i], z), th)[1] if src[i] is not None else -1
         if kz < 0 or not same_char(table[kz][1], table[k][1]): items[i] = (b, -1, False)
+    return used
+
+RUN_SHARE, RUN_MIN, RUN_ROUNDS = 0.8, 4, 6
+
+def bold_runs(table, items, runs, th):
+    """Added 2026-12-24 (results/preregistration-bold-2026-12.md, addendum): a run of imitated bold in a size the table does not have. The enlargement comes
+    from the shapes of all such runs; a run is read under it only if RUN_SHARE of its width is accepted there and at least RUN_MIN shapes are. Characters that
+    are another character when enlarged stay "?". runs = [(first item, number of items, fill)]. Changes items in place (their number too); returns the enlargements used."""
+    th = max(th, Z_TH); width = lambda ps: sum(b[2] - b[0] for b, _, *_ in ps); used = []; new = {}
+    todo = [r for r in runs if sum(b[2] - b[0] for b, k, _ in items[r[0]:r[0] + r[1]] if k >= 0) < RUN_SHARE * width(items[r[0]:r[0] + r[1]])]
+    for _ in range(RUN_ROUNDS):
+        part = [glyphs.Fill(g).like(fl) for _, _, fl in todo for g in glyphs.split_glyphs(fl)]
+        part = [g for g in part if 2.0 <= max(extent(g)) < 40]
+        if len(part) < RUN_MIN: break
+        votes, z = best_zoom(table, part, th, True)
+        if votes < RUN_MIN: break
+        hit = []
+        for r in todo:
+            cut = whole_marks(table, _split(table, zoomed(r[2], z), th)); good = [p for p in cut if p[1] >= 0]
+            if len(good) >= RUN_MIN and width(good) >= RUN_SHARE * width(cut):
+                hit.append(r); new[r[0]] = [((b[0] / z[0], b[1] / z[1], b[2] / z[0], b[3] / z[1], 0, 0, []), -1 if k >= 0 and table[k][1] in SIZE_PAIRS else k, False) for b, k in cut]
+        if not hit: break
+        used.append([round(q, 4) for q in z]); todo = [r for r in todo if r[0] not in new]
+    for a, n, _ in sorted(runs, key=lambda r: -r[0]):
+        if a in new: items[a:a + n] = new[a]
     return used
 
 P_SIZE, P_GAP, P_GAP1, P_WIDE, P_FOOT, P_FREE = (0.06, 0.25), 0.6, 0.8, (0.2, 1.0), (-0.08, 0.22), 0.7
@@ -705,24 +741,26 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
             g = glyphs.Fill(sub for sub in fl if not glyphs.is_rule(sub)).like(fl)
             if g: kept.append(g)
         fills = kept
-    items, src = [], []
+    items, src, runs, heavy = [], [], [], set()
     for subs in fills:
         whole, k = _draw(table, subs, th)
         if k >= 0 or (table.one_per_fill and not subs.line) or len(subs) == 1:
             parts = [(whole or (outline(subs) if zoom_parts else glyphs.bitmap(subs)), k)]
         else:
             parts = _split(table, subs, th)
-            if subs.line: parts = whole_marks(table, parts)
+            if subs.line: parts = whole_marks(table, parts); runs.append((len(items), len(parts), subs))
         if subs.bold and not subs.line and table.one_per_fill and len(subs) > 1 and k < 0:      # ".0" or "60" in imitated bold: one path, too narrow to be a line
             cut = _split(table, subs, th)
             if all(j >= 0 and unicodedata.normalize("NFKC", table[j][1]) in FIGURES for _, j in cut): parts = cut
+        if subs.bold: heavy.update(range(len(items), len(items) + len(parts)))
         for b, k in parts:
             flag = False
             if k >= 0:
                 s = glyphs.dice(table[k][0], b); flag = risky(table, b, k, s, thin)
             items.append((b, k, flag)); src.append(subs if len(parts) == 1 else None)
     if doubt >= 2 and zoom != 1.0: items = [(b, -1, False) if k >= 0 and table[k][1] in SIZE_PAIRS else (b, k, f) for b, k, f in items]
-    zooms = regions(table, items, src, th, doubt) if zoom_parts else []
+    zooms = regions(table, items, src, th, doubt, heavy) if zoom_parts else []
+    if zoom_parts and runs: zooms += bold_runs(table, items, runs, th)
     n_points = len(points(table, items)) if point else 0
     if doubt >= 2:
         for i in stacked(items, table if doubt >= 3 else None): items[i] = (items[i][0], -1, False)
