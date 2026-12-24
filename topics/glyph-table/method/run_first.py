@@ -1,7 +1,7 @@
 """How well are issues read with a first table made by AI alone (first_table.py)? (added 2026-12-24, results/preregistration-first-2026-12.md)
 Usage: python run_first.py <out.json> <shapes.json>=<issue,issue..> ...    reads the issues (files in the shapes file's <dir>) with three tables:
   ai = names with a second support, the others "?" (the method); alike = every name Haiku gave alike at all places; truth = names from the first issue's text layer.
-W = workers; MORE=! reads with doubt=8. Every page is kept in <out.json> as soon as it is read.
+W = workers; MORE=! read with doubt=8 while the standard was doubt=7 (until round 6); the standard contains it now, so leave MORE out. Every page is kept in <out.json> as soon as it is read.
 """
 import json, os, sys
 from multiprocessing import Pool
