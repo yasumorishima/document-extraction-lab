@@ -56,9 +56,10 @@ ALONE = ("画像は、公的資料から字を 1 つだけ切り出して拡大�
 KIN = ["Il|1!ij／/\\\\()（）「」[]〔〕｜'’`´", "Oo0○〇。°゜ﾟ◯Q", "一ー-_~～〜=二ニ三ミ", ".・,、。'’`:;", "へヘ", "べベ", "ぺペ", "りリ", "力カか", "口ロ囗□", "夕タ", "工エェ", "八ハ", "卜トﾄ", "9g", "<〈＜くく", ">〉＞", "×xX", "千干于チ", "士土", "日曰", "未末", "己已巳"]
 SMALL_KANA = str.maketrans("ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ", "あいうえおつやゆよわアイウエオツヤユヨワカケ")
 
-VARIANT = str.maketrans("揭查每參數對續國說內產稅戶兩價寢黑−‐‑‒–—―〜〇", "掲査毎参数対続国説内産税戸両価寝黒-------～○")      # the same character, written as Japanese public documents print it; all dashes are one drawn line
+VARIANT = str.maketrans("揭查每參數對續國說內產稅戶兩價寢黑−‐‑‒–—―〜〇«»", "掲査毎参数対続国説内産税戸両価寝黒-------～○≪≫")      # the same character, written as Japanese public documents print it; all dashes are one drawn line
 OLD = set("揭查每參數對續國說內產稅戶兩價寢黑")
 LINES = "ー一-"
+FLIPPED = set(map(ns.same, "()[]{}「」『』〔〕【】《》<>〈〉«»"))      # printed sideways, an opening one in a line that runs up is a closing one in a line that runs down (after round 6)
 DOTS = {ns.same("."), ns.same("・")}
 def standard(c): return c.translate(VARIANT)
 
@@ -105,6 +106,7 @@ def names(D, places, single=None, second=None, ask=None, turned=None, third=None
         up = is_char(o) and any(ns.same(x) == ns.same(o) for x in said[i] + [b, get(second or {}, f"{i}/{len(a) // 2}")])
         lie = o if is_char(o) and ns.same(o) not in LINES and (n == len(a) or (n >= 2 and up)) else None
         if lie and ns.same(lie) in "69" and not all(ns.same(get(other or {}, f"{i}/{j}")) == ns.same(lie) for j in range(len(a))): lie = None
+        if lie and ns.same(lie) in FLIPPED: lie = None
         if s.get("sideways") and not (c and is_char(b) and akin(c, b)): out.append((s, lie or "?")); continue
         if not ok:
             key = f"{i}/{len(said[i]) // 2}"
@@ -113,6 +115,7 @@ def names(D, places, single=None, second=None, ask=None, turned=None, third=None
             c = o if is_char(o) and (n >= 2 or (alone and (not c or n)) or (n and mark(o))) else None
             if c and ns.same(c) in LINES and (n < 2 or (ns.same(c) != "-" and read_page.solid(tuple(s["bitmap"])) and len({ns.same(x) for x in said[i]}) > 1)): c = None      # one line, three characters
         if c and ns.same(c) in DOTS and len(DOTS & {ns.same(x) for x in said[i] + [get(second or {}, f"{i}/{len(a) // 2}")]}) > 1: c = None      # the same dot: a point or a bullet (after round 5)
+        if not up and f"{i}/{len(a) // 2}" not in (second or {}): lie = None      # another answer as it stands, and the larger model was not asked: a ど became に (after round 6)
         out.append((s, c or (s.get("packed") and lie) or "?"))
     raw = lambda i: {(d or {}).get(k, {}).get("typed") for d in (places, single, second, turned, third) for k in [str(i)] + [f"{i}/{j}" for j in range(len(said[i]))]}
     return [(s, "?" if c in {standard(o) for o in OLD} and c not in (r := raw(i)) and r & OLD else c) for i, (s, c) in enumerate(out)]      # only ever called by its old form: it may be printed so

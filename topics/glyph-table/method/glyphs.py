@@ -58,8 +58,9 @@ PAINT = (b"B", b"B*", b"b", b"b*")
 FILL_AND_STROKE = os.environ.get("FILL_AND_STROKE", "1") != "0"      # added 2026-12-24 (results/preregistration-bold-2026-12.md): imitated bold is filled and
                                                                      # stroked by one operator; before, such characters were left out without a "?". 0 = as before
 
-def filled_paths_raw(content):
-    """Yield each filled path as a list of subpaths; a subpath is a list of (x, y) in page space."""
+def filled_paths_raw(content, lines=None):
+    """Yield each filled path as a list of subpaths; a subpath is a list of (x, y) in page space.
+    lines, if a list, receives the subpaths that are only stroked (`S`, `s`), each there and back, so that its closing side is not a line of its own."""
     stack, subs, cur = [], [], []
     start = None                                     # start of the current subpath (in page space)
     ctm, saved = (1, 0, 0, 1, 0, 0), []
@@ -93,9 +94,9 @@ def filled_paths_raw(content):
         elif op == b"re" and len(stack) >= 4:
             if cur: subs.append(cur)
             x, y, w, h = stack[-4:]
-            subs.append([T(x, y), T(x + w, y), T(x + w, y + h), T(x, y + h)]); cur = []; start = T(x, y)
+            subs.append([T(x, y), T(x + w, y), T(x + w, y + h), T(x, y + h)] + ([T(x, y)] if lines is not None else [])); cur = []; start = T(x, y)
         elif op == b"h":
-            if cur: subs.append(cur); cur = []
+            if cur: subs.append(cur + cur[:1] if lines is not None else cur); cur = []
         elif op in (b"f", b"F", b"f*") or (op in PAINT and FILL_AND_STROKE):
             if cur: subs.append(cur); cur = []
             if op in PAINT: subs = [p for p in subs if min(max(q[k] for q in p) - min(q[k] for q in p) for k in (0, 1)) >= 0.01]     # a stroked line has no area
@@ -103,6 +104,9 @@ def filled_paths_raw(content):
                 fl = Fill(subs); fl.evenodd = op.endswith(b"*"); fl.bold = op in PAINT; fl.line = fl.bold and is_line(subs); yield fl
             subs = []; start = None
         elif op in (b"S", b"s", b"n") or op in PAINT:
+            if lines is not None and op in (b"S", b"s"):
+                if cur: subs.append(cur + cur[:1] if op == b"s" else cur)
+                lines += [p + p[-2:0:-1] for p in subs if len(p) > 1]
             subs, cur, start = [], [], None
         stack = []
 
@@ -147,18 +151,19 @@ def bitmap(subs, scale=8.0, evenodd=None):
     for s in subs:
         for (ax, ay), (bx, by) in zip(s, s[1:] + s[:1]):
             if ay != by: edges.append((ax, ay, bx, by))
+    cross = [[] for _ in range(h)]; ys = [y1 - (r + 0.5) / scale for r in range(h)]      # edge by edge since 2026-12-24: the same bitmaps, faster
+    for ax, ay, bx, by in edges:
+        lo, hi, d = (ay, by, 1) if by > ay else (by, ay, -1)
+        for r in range(max(0, int((y1 - hi) * scale - 0.5) - 1), min(h, int((y1 - lo) * scale - 0.5) + 3)):
+            y = ys[r]
+            if lo <= y < hi: cross[r].append((ax + (y - ay) * (bx - ax) / (by - ay), d))
     rows = []
-    for r in range(h):
-        y = y1 - (r + 0.5) / scale
-        xs_w = []
-        for ax, ay, bx, by in edges:
-            if (ay <= y < by) or (by <= y < ay):
-                xs_w.append((ax + (y - ay) * (bx - ax) / (by - ay), 1 if by > ay else -1))
+    for xs_w in cross:
         xs_w.sort(); bits = 0; wind = 0; prev = None
         for x, d in xs_w:
             if (wind % 2 if evenodd else wind) != 0 and prev is not None:
-                a = max(0, round((prev - x0) * scale)); b = min(w, round((x - x0) * scale))
-                for c in range(a, b): bits |= 1 << c
+                p = max(0, round((prev - x0) * scale)); q = min(w, round((x - x0) * scale))
+                if q > p: bits |= (1 << q) - (1 << p)
             wind += d; prev = x
         rows.append(bits)
     return (x0, y0, x1, y1, w, h, Rows(rows))
@@ -224,6 +229,13 @@ def page_fills(path):
 def page_rules(path):
     """The table rules page_fills() leaves out, each as a subpath in the same coordinates."""
     m = shown(path); out = [s for fl in filled_paths_raw(page_content(path)) for s in fl if is_rule(s)]
+    if m: a, b, c, d, e, f = m; out = [[(a*x + c*y + e, b*x + d*y + f) for x, y in s] for s in out]
+    return out
+
+def page_lines(path):
+    """The stroked lines of the page, which page_fills() ignores, each as a subpath in the same coordinates (added 2026-12-24)."""
+    m = shown(path); out = []
+    for _ in filled_paths_raw(page_content(path), out): pass
     if m: a, b, c, d, e, f = m; out = [[(a*x + c*y + e, b*x + d*y + f) for x, y in s] for s in out]
     return out
 
