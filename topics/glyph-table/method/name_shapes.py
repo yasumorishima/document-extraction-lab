@@ -108,7 +108,7 @@ def extended(table, named):
     return t
 
 def ask(cap, files, workers=24, model=MODEL, price=PRICE, dest_end=".replies.json", want=None, effort="high", turned=False):
-    """want(D, f): the keys i/j to ask, default every place of every shape not read under an enlargement. turned: show the place turned clockwise, for a line printed sideways."""
+    """want(D, f): the keys i/j to ask, default every place of every shape not read under an enlargement. turned: show the place turned, for a line printed sideways: 1 (or True) clockwise, -1 the other way, or a function of the key."""
     import anthropic
     from PIL import Image
     client = anthropic.Anthropic(max_retries=8); spent = 0.0; lock = threading.Lock()
@@ -126,10 +126,11 @@ def ask(cap, files, workers=24, model=MODEL, price=PRICE, dest_end=".replies.jso
                 nonlocal spent
                 key, (x0, y0, x1, y1) = job; k = 400 / 72
                 if spent > cap: return key, None
-                mx, my = (14, 90) if turned else (90, 14)
+                way = turned(key) if callable(turned) else int(turned); mx, my = (14, 90) if way else (90, 14)
                 L_, T_ = int(max(0, x0 - mx) * k), int(max(0, H - y1 - my) * k); crop = im.crop((L_, T_, int((x1 + mx) * k), int((H - y0 + my) * k)))
                 at = [round(x0 * k) - L_, round((H - y1) * k) - T_, max(1, round((x1 - x0) * k)), max(1, round((y1 - y0) * k))]
-                if turned: at = [crop.height - at[1] - at[3], at[0], at[3], at[2]]; crop = crop.rotate(-90, expand=True)
+                if way > 0: at = [crop.height - at[1] - at[3], at[0], at[3], at[2]]; crop = crop.rotate(-90, expand=True)
+                elif way < 0: at = [at[1], crop.width - at[0] - at[2], at[3], at[2]]; crop = crop.rotate(90, expand=True)
                 pic = picture2(crop, at, "arrow"); out = {}
                 try:
                     r = client.messages.create(model=model, max_tokens=4000, thinking={"type": "adaptive"}, output_config={"effort": effort}, messages=[{"role": "user", "content": [
@@ -139,6 +140,7 @@ def ask(cap, files, workers=24, model=MODEL, price=PRICE, dest_end=".replies.jso
                     try: out["typed"] = json.loads(text[text.index("{"):text.rindex("}") + 1])["typed"]; assert isinstance(out["typed"], str)
                     except Exception as e: out.update(broken=type(e).__name__, text=text); out.pop("typed", None)
                 except Exception as e: out = {"broken": f"api {type(e).__name__}: {str(e)[:150]}", "usd": 0}
+                if way: out["way"] = way
                 with lock: spent += out["usd"]
                 return key, out
             with ThreadPoolExecutor(workers) as ex:
