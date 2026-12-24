@@ -29,3 +29,6 @@ Before reading: `check_truth.py`, and a shape looked up at the place of every ch
 If B1, B5 and B6 pass, `doubt=8` becomes the standard, provided pages already read with the standard get no new misread.
 
 The calls stop at USD 2.6. The number of places is counted first; if the estimate is above that, the first issue is cut to its first pages that fit, before any call. No code change between this commit and the result.
+
+## Addendum (2026-12-24, before any AI call and any reading)
+Ghostscript loses text on many pages of all four issues; the truth of every page comes from the original PDFs. After that every character has a shape at its place, except bold runs (one path for many characters: titles of 令和8年) and the first digit of each label printed sideways on two pages, whose box in the truth is off by about one character. The first issue has 1,169 shapes and 2,447 places; estimate USD 1.3 to 2.9, so it is not cut. The two cheap steps (Haiku) are asked first; what is left of USD 2.6 then goes to the larger model, sideways characters included. No code was changed.
