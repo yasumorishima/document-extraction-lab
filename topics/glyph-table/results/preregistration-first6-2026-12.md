@@ -29,3 +29,8 @@ Before reading: `check_truth.py`, and a shape looked up at the place of every ch
 If B1, B5 and B6 pass, `doubt=8` becomes the standard, provided pages already read with the standard get no new misread.
 
 **Cost**: USD 1.97 of credit are left, so the calls stop at 1.7 in all. The places are counted first; if the two cheap steps (Haiku) would take more than USD 0.7, the first document is cut to its first pages that fit, before any call. After them the sideways steps are asked, then the larger model with what is left. Shapes that are not asked stay "?" and count as missing. No code change between this commit and the result.
+
+## Addendum (2026-12-24, before any AI call and any reading)
+Ghostscript keeps the text of all 52 pages. `check_truth.py` marks page 8 of ghg-202422 (99 characters only in the original): they are a second set of axis labels that is not printed (the pictures of the original and of the prepared page are alike), so its truth stays. Every character has a shape at its place, except one line on page 4 of ghg-202321.
+
+The first document has 1,955 shapes and 3,682 places: the two cheap steps would take about USD 0.95. It is cut to its first 8 pages, as registered (1,294 shapes, 2,564 places, about 0.65). The table, and the truth and alike tables, are made from those 8 pages; all 52 pages are read. No code was changed.
