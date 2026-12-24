@@ -31,3 +31,9 @@ Before reading: `check_truth.py`; a document whose text Ghostscript damages gets
 - **C4 no harm**: in no document are more than 1 point more characters missing, and not more pages are held in all.
 
 If all pass, `doubt=9` becomes the standard. No code is changed between this commit and the result.
+
+## Addendum (2026-12-24, after preparing, before any reading)
+- In ghg-202424 and ghg-202426, 1,043 characters of the text layer stand outside the page and are not printed. They are taken out of the truth, for both arms.
+- Ghostscript damages the text of every page of the kencha issue: its truth comes from the original PDF (`truth_from_original.py`).
+- The kencha issues were named with the wrong year from round 1 of the first table on: the file is the issue of August 2024 (kencha-202608 here), the earlier ones are September to November 2024. The names are kept so that the stored results can be found.
+- A shape was looked up at the place of every character of the truth; no other page lacks more than 2%.
