@@ -46,3 +46,6 @@ Every font embedded, never read. Table issues were labelled before.
 - Reported: "ai" and "own" against "both", broken replies (excluded and counted), places asked, what is still missing.
 
 Text of these public reports may have been in the model's training data; the picture shows a line of context, so the model may partly know the text. That would help the AI here and not on a private document.
+
+## Addendum (2026-12-24, before any page was read or shown to the AI)
+`check_truth.py` lists all 48 pages of 毎月勤労統計 2022-05, 2022-06 and 2022-08 as DAMAGED: Ghostscript loses the text information of these files (made with JUST PDF 3), so there is nothing to check the reading against. They are replaced by issues whose pages are not damaged: the AI names **2022-12**, and **2023-01** and **2023-02** are then read. Table (2024-05), rules and bars are unchanged.
