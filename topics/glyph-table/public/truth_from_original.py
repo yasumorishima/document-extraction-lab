@@ -8,7 +8,7 @@ for ym in issues:
     ym, _, only = ym.partition(":")
     for k in [int(k) for k in only.split(",") if k] or range(1, len(glob.glob(f"{d}/{ym}-p*-outline.pdf")) + 1):
         if b"/Encrypt" in open(f"{d}/{ym}.pdf", "rb").read():       # pdfseparate spoils it: read it where it is
-            if re.search(rf"Page +{k} rot: +(?!0)", subprocess.run(["pdfinfo", "-f", str(k), "-l", str(k), f"{d}/{ym}.pdf"], capture_output=True, text=True).stdout): sys.exit(f"{ym} p{k} is turned: not supported")
+            if re.search(rf"Page +{k} rot: +[1-9]", subprocess.run(["pdfinfo", "-f", str(k), "-l", str(k), f"{d}/{ym}.pdf"], capture_output=True, text=True).stdout): sys.exit(f"{ym} p{k} is turned: not supported")
             subprocess.run([sys.executable, f"{here}/truth_from_text.py", f"{d}/{ym}.pdf", f"{d}/{ym}-p{k}-truth.json", f"--page={k}"], check=True, stdout=subprocess.DEVNULL); continue
         with tempfile.TemporaryDirectory() as t:
             subprocess.run(["pdfseparate", "-f", str(k), "-l", str(k), f"{d}/{ym}.pdf", f"{t}/p.pdf"], check=True)
