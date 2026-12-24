@@ -42,3 +42,6 @@ The month in a file name is the number the site or the title gives; if the page 
 - Reported: held pages, `needs_table` share, broken replies, what is still missing.
 
 Since these issues are newer than what the models can have learnt from, knowing the text by heart cannot help them; the reports' standing phrases may still be familiar.
+
+## Addendum (2026-12-24, before any page was read or shown to the AI)
+Ghostscript loses the text information of 45 of the 48 pages of 建築着工統計 and of page 12 of 家計調査, although it draws the characters right (`check_drawn.py`: at most 4.8% of the ink differs). Their truth is therefore taken from the original PDFs with `truth_from_original.py`, for all pages of these two reports, instead of dropping them. No page is DAMAGED after that. The method never sees the truth. Rules and bars are unchanged.
