@@ -107,8 +107,8 @@ def extended(table, named):
     for s, c in named: read_page.add(t, tuple(s["bitmap"]), c, TH, bars=2)
     return t
 
-def ask(cap, files, workers=24, model=MODEL, price=PRICE, dest_end=".replies.json", want=None, effort="high"):
-    """want(D, f): the keys i/j to ask, default every place of every shape not read under an enlargement."""
+def ask(cap, files, workers=24, model=MODEL, price=PRICE, dest_end=".replies.json", want=None, effort="high", turned=False):
+    """want(D, f): the keys i/j to ask, default every place of every shape not read under an enlargement. turned: show the place turned clockwise, for a line printed sideways."""
     import anthropic
     from PIL import Image
     client = anthropic.Anthropic(max_retries=8); spent = 0.0; lock = threading.Lock()
@@ -126,8 +126,11 @@ def ask(cap, files, workers=24, model=MODEL, price=PRICE, dest_end=".replies.jso
                 nonlocal spent
                 key, (x0, y0, x1, y1) = job; k = 400 / 72
                 if spent > cap: return key, None
-                L_, T_ = int(max(0, x0 - 90) * k), int(max(0, H - y1 - 14) * k); crop = im.crop((L_, T_, int((x1 + 90) * k), int((H - y0 + 14) * k)))
-                pic = picture2(crop, [round(x0 * k) - L_, round((H - y1) * k) - T_, max(1, round((x1 - x0) * k)), max(1, round((y1 - y0) * k))], "arrow"); out = {}
+                mx, my = (14, 90) if turned else (90, 14)
+                L_, T_ = int(max(0, x0 - mx) * k), int(max(0, H - y1 - my) * k); crop = im.crop((L_, T_, int((x1 + mx) * k), int((H - y0 + my) * k)))
+                at = [round(x0 * k) - L_, round((H - y1) * k) - T_, max(1, round((x1 - x0) * k)), max(1, round((y1 - y0) * k))]
+                if turned: at = [crop.height - at[1] - at[3], at[0], at[3], at[2]]; crop = crop.rotate(-90, expand=True)
+                pic = picture2(crop, at, "arrow"); out = {}
                 try:
                     r = client.messages.create(model=model, max_tokens=4000, thinking={"type": "adaptive"}, output_config={"effort": effort}, messages=[{"role": "user", "content": [
                         {"type": "image", "source": {"type": "base64", "media_type": "image/png", "data": pic}}, {"type": "text", "text": PROMPT}]}])

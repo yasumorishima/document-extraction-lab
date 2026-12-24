@@ -3,6 +3,7 @@
   python name_shapes.py ask <max USD> <out.json> ...                 Haiku says what each place shows, one picture per place
   python first_table.py single <max USD> <out.json> ...              Haiku says what the shape is when it is shown alone, without its neighbours; replies in <out.json>.single.json
   python first_table.py second <max USD> <out.json> ...              a larger model is asked about one place of the shapes that Haiku did not settle; replies in <out.json>.second.json
+  python first_table.py turned <max USD> <out.json> ...              the places of characters in a line printed sideways, the picture turned upright, to both models; replies in .turned.json and .third.json
   python first_table.py sheet <model> <max USD> <out.json> ...       tried and not used: CELLS places per picture; large models then often name the neighbour
 names() says which answers are kept. Every other shape enters the table as "?", so that nothing like it is read.
 Files in <dir>: <issue>-p<n>-outline.pdf. The truth of the issue is never read here.
@@ -20,28 +21,58 @@ SHEET = ("画像は公的資料や表から切り出した {n} 個のますで�
          "番号ごとに、その字が何かを答えてください。前後の文字も手がかりにして、形の似た字（一とー、力とカ、0とO、1とlとI など）を見分けてください。JSON だけを返してください：{{\"1\": 字 1 字, ...}}。"
          "字でない図形や字の一部なら \"NON\"、読めなければ \"UNKNOWN\"。")
 
+def cut(fl):
+    """A run of imitated bold (one path) as one fill per character (added 2026-12-24, results/preregistration-first3-2026-12.md). Pieces side by side belong together
+    when they are close and as wide as one character at most (the two halves of 化), but not two figures of equal height (26). A wrong cut is meant to end as "?"."""
+    w, h = read_page.extent(fl)
+    if not (fl.line or fl.bold and len(fl) > 1 and w > 1.3 * h): return [fl]
+    ext = lambda g: (min(x for s in g for x, _ in s), min(y for s in g for _, y in s), max(x for s in g for x, _ in s), max(y for s in g for _, y in s))
+    G = [(list(g), ext(g)) for g in glyphs.split_glyphs(fl)]; h = max(b[3] - b[1] for _, b in G); out = []
+    figure = lambda b: 0.6 * h < b[3] - b[1] < 0.88 * h and 0.3 * h < b[2] - b[0] < 0.62 * h
+    foot = min(b[1] for _, b in G); tiny = lambda g: all(max(e[2] - e[0], e[3] - e[1]) < 0.2 * h for e in (ext([s]) for s in g))
+    mark = lambda g, b: tiny(g) or max(b[2] - b[0], b[3] - b[1]) < 0.36 * h and (b[1] + b[3]) / 2 - foot < 0.33 * h      # a colon; a full stop or a comma
+    for g, b in G:
+        p = out[-1] if out else None
+        if p and b[0] - p[1][2] < CLOSE * h and b[2] - p[1][0] <= 1.05 * h and not mark(g, b) and not mark(*p) and not (figure(p[1]) and figure(b) and abs(p[1][1] - b[1]) < 0.05 * h and abs(p[1][3] - b[3]) < 0.05 * h):
+            p[0].extend(g); p[1] = ext(p[0])
+        else: out.append([g, b])
+    return [glyphs.Fill(g).like(fl) for g, _ in out]
+
+CLOSE = 0.2
+
+def sideways(B, b):
+    """Is the line this glyph stands in printed sideways, as in the labels of a chart's axis? The neighbour above or below is close, and nearer than the one left or right.
+    (added 2026-12-24 after round 3; characters set one below the other are found too, and keep the name the shape alone was taken for)"""
+    w, h = b[2] - b[0], b[3] - b[1]; m = max(w, h); gx = gy = float("inf")
+    for q in B:
+        if list(q[:4]) == list(b[:4]) or max(q[2] - q[0], q[3] - q[1]) > 3 * m + 2: continue
+        if min(q[3], b[3]) - max(q[1], b[1]) > 0.3 * min(h, q[3] - q[1]): gx = min(gx, max(q[0] - b[2], b[0] - q[2], 0))
+        if min(q[2], b[2]) - max(q[0], b[0]) > 0.3 * min(w, q[2] - q[0]): gy = min(gy, max(q[1] - b[3], b[1] - q[3], 0))
+    return gy < 0.45 * m and gy < 0.8 * gx
+
 def fills(pdf):
-    """[(box, bitmap, None)] of every fill of the page that can be a character; lines, large shapes and rows of equal dots are left out."""
+    """[(box, bitmap, in imitated bold?)] of every fill of the page that can be a character; lines, large shapes and rows of equal dots are left out."""
     out = []
-    for fl in glyphs.page_fills(pdf)[0]:
+    for fl in (c for f in glyphs.page_fills(pdf)[0] for c in cut(f)):
         xs = [x for s in fl for x, _ in s]; ys = [y for s in fl for _, y in s]
         if not SMALL <= max(max(xs) - min(xs), max(ys) - min(ys)) <= BIGGEST: continue
         b = glyphs.bitmap(fl, evenodd=getattr(fl, "evenodd", False))
-        if b[6]: out.append((b[:4], b))
-    skip = read_page.drawings([(b, -1, False) for b, _ in out])
-    return Path(pdf).name[:-12], [([round(v, 2) for v in b], x, None) for i, (b, x) in enumerate(out) if i not in skip]
+        if b[6]: out.append((b[:4], b, fl.bold))
+    skip = read_page.drawings([(b, -1, False) for b, *_ in out])
+    return Path(pdf).name[:-12], [([round(v, 2) for v in b], x, bold) for i, (b, x, bold) in enumerate(out) if i not in skip]
 
 def shapes(d, issue, W):
     glyphs.SIZE_TOL = ns.TOL
-    with Pool(W) as p: G = ns.group(p.map(fills, ns.pages(d, issue), chunksize=1))
+    with Pool(W) as p: found = p.map(fills, ns.pages(d, issue), chunksize=1)
+    G = ns.group(found); B = {n: [b for b, *_ in v or ()] for n, v in found}; lying_ = lambda P: 2 * sum(sideways(B[n], b) for n, b in P) > len(P)
     pick = lambda n: sorted({round(i * (n - 1) / (PLACES - 1)) for i in range(PLACES)})
-    return {"table": None, "issue": issue, "dir": str(d), "shapes": [{"bitmap": list(b), "count": len(m), "enlarged": False, "places": [m[i] for i in pick(len(m))]} for b, m, _ in G]}
+    return {"table": None, "issue": issue, "dir": str(d), "shapes": [{"bitmap": list(b), "count": len(m), "enlarged": False, "bold": all(only), "sideways": lying_([m[i] for i in pick(len(m))]), "places": [m[i] for i in pick(len(m))]} for b, m, only in G]}
 
 ALONE = ("画像は、公的資料から字を 1 つだけ切り出して拡大したものです。何の字ですか。JSON だけを返してください：{\"typed\": 字 1 字。字でない図形（矢印、線、図の部品など）や、字の一部だけなら \"NON\"、読めなければ \"UNKNOWN\"}")
 KIN = ["Il|1!ij／/\\\\()（）「」[]〔〕｜'’`´", "Oo0○〇。°゜ﾟ◯Q", "一ー-_~～〜=二ニ三ミ", ".・,、。'’`:;", "へヘ", "べベ", "ぺペ", "りリ", "力カか", "口ロ囗□", "夕タ", "工エェ", "八ハ", "卜トﾄ", "9g", "<〈＜くく", ">〉＞", "×xX", "千干于チ", "士土", "日曰", "未末", "己已巳"]
 SMALL_KANA = str.maketrans("ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ", "あいうえおつやゆよわアイウエオツヤユヨワカケ")
 
-VARIANT = str.maketrans("揭查每參數對續國說內產稅戶兩價寢黑−‐‑‒–—―〜〈〉", "掲査毎参数対続国説内産税戸両価寝黒-------～＜＞")      # the same character, written as Japanese public documents print it; all dashes are one drawn line
+VARIANT = str.maketrans("揭查每參數對續國說內產稅戶兩價寢黑−‐‑‒–—―〜〈〉〇", "掲査毎参数対続国説内産税戸両価寝黒-------～＜＞○")      # the same character, written as Japanese public documents print it; all dashes are one drawn line
 LINES = "ー一-"
 def standard(c): return c.translate(VARIANT)
 
@@ -50,14 +81,15 @@ def akin(a, b):
     f = lambda c: standard(ns.same(c)).translate(SMALL_KANA); a, b = f(a), f(b)
     return a == b or (a.lower() == b.lower() and a.lower() in "ckopsuvwxz") or any(a in k and b in k for k in (ns.same(k) for k in KIN))
 
-def names(D, places, single=None, second=None, ask=None):
+def names(D, places, single=None, second=None, ask=None, turned=None, third=None):
     """[(shape, character or "?")] of every shape. Rules of round 2 (addendum 2 of the pre-registration; round 1 took more on trust, see results/first-2026-12.md).
     A character said at every place is kept when it has a second support:
       - the shape alone was taken for it (`akin`; a look-alike seen at fewer than PLACES places also needs the larger model), or
       - one of the CHOICE nearest among the issue's other shapes that were named alike at PLACES places has it too: enough for a shape with PLACES places, else only for marks.
         Not for a voiced kana: a half-width one is printed as two shapes, and both are then called by the whole character.
     Every other shape is shown once to a larger model (`second`). Its answer is kept when Haiku said the same at two places, or for the shape alone while the places did not
-    all agree on something else, or, for a mark, at its only place. ask, if a set, receives the places to show the larger model."""
+    all agree on something else, or, for a mark, at its only place. ask, if a set, receives the places to show the larger model.
+    A shape in a line printed sideways that was not taken for its name alone is named from the places turned upright: the same character at all of them (turned) and from the larger model (third)."""
     import numpy as np, ml_knn2, unicodedata
     S = D["shapes"]; get = lambda d, k: standard(d.get(k, {}).get("typed") or ""); is_char = lambda c: len(c) == 1 or len(ns.same(c)) == 1; mark = lambda c: unicodedata.category(c[0])[0] not in "LN"
     said = [[get(places, f"{i}/{j}") for j in range(len(s["places"]))] for i, s in enumerate(S)]
@@ -74,6 +106,9 @@ def names(D, places, single=None, second=None, ask=None):
                 seen.append(ns.same(char[sure[k]]))
                 if len(seen) == ns.CHOICE: break
             ok = ns.same(c) in seen
+        if s.get("sideways") and not (c and is_char(b) and akin(c, b)):
+            a = [get(turned or {}, f"{i}/{j}") for j in range(len(said[i]))]; o = get(third or {}, f"{i}/{len(a) // 2}")
+            out.append((s, a[0] if is_char(a[0]) and len({ns.same(x) for x in a + [o]}) == 1 and ns.same(a[0]) not in LINES else "?")); continue
         if not ok:
             key = f"{i}/{len(said[i]) // 2}"
             if ask is not None and any(map(is_char, said[i] + [b])): ask.add(key)
@@ -87,9 +122,19 @@ def unsupported(D, f):
     """The one place to show the larger model, for each shape that is not named by Haiku alone."""
     a = set(); names(D, json.load(open(f + ".replies.json")), json.load(open(f + ".single.json")), ask=a); return a
 
+def lying(D, f):
+    """The places to show turned: those of sideways shapes the shape alone does not settle."""
+    P, S = (json.load(open(f + e)) for e in (".replies.json", ".single.json")); n = names({**D, "shapes": [{**s, "sideways": False} for s in D["shapes"]]}, P); out = set()
+    for i, (s, (_, c)) in enumerate(zip(D["shapes"], n)):
+        b = standard(S.get(str(i), {}).get("typed") or "")
+        if s.get("sideways") and not (c != "?" and len(ns.same(b)) == 1 and akin(c, b)): out |= {f"{i}/{j}" for j in range(len(s["places"]))}
+    return out
+
+def middle(D, f): return {f"{k.split('/')[0]}/{len(D['shapes'][int(k.split('/')[0])]['places']) // 2}" for k in lying(D, f)}
+
 def table(named):
     t = read_page.Table()
-    for s, c in named: read_page.add(t, tuple(s["bitmap"]), c, ns.TH, bars=2)
+    for s, c in named: read_page.add(t, (glyphs.Bold if s.get("bold") else tuple)(s["bitmap"]), c, ns.TH, bars=2)
     return t
 
 def single(cap, files, workers=24):
@@ -165,6 +210,9 @@ def sheet(model, cap, files, workers=8):
 if __name__ == "__main__":
     if sys.argv[1] == "single": single(float(sys.argv[2]), sys.argv[3:])
     elif sys.argv[1] == "second": from check_ml_api import PRICE; ns.ask(float(sys.argv[2]), sys.argv[3:], 8, SECOND, PRICE[SECOND], ".second.json", unsupported, "medium")
+    elif sys.argv[1] == "turned":
+        from check_ml_api import PRICE
+        ns.ask(float(sys.argv[2]), sys.argv[3:], dest_end=".turned.json", want=lying, turned=True); ns.ask(float(sys.argv[2]), sys.argv[3:], 8, SECOND, PRICE[SECOND], ".third.json", middle, "medium", turned=True)
     elif sys.argv[1] == "sheet": sheet(sys.argv[2], float(sys.argv[3]), sys.argv[4:])
     else:
         D = shapes(Path(sys.argv[2]).resolve(), sys.argv[3], int(os.environ.get("W", 4))); json.dump(D, open(sys.argv[4], "w"), ensure_ascii=False)
