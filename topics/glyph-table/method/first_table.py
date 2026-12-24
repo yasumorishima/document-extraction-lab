@@ -20,28 +20,47 @@ SHEET = ("画像は公的資料や表から切り出した {n} 個のますで�
          "番号ごとに、その字が何かを答えてください。前後の文字も手がかりにして、形の似た字（一とー、力とカ、0とO、1とlとI など）を見分けてください。JSON だけを返してください：{{\"1\": 字 1 字, ...}}。"
          "字でない図形や字の一部なら \"NON\"、読めなければ \"UNKNOWN\"。")
 
+def cut(fl):
+    """A run of imitated bold (one path) as one fill per character (added 2026-12-24, results/preregistration-first3-2026-12.md). Pieces side by side belong together
+    when they are close and as wide as one character at most (the two halves of 化), but not two figures of equal height (26). A wrong cut is meant to end as "?"."""
+    w, h = read_page.extent(fl)
+    if not (fl.line or fl.bold and len(fl) > 1 and w > 1.3 * h): return [fl]
+    ext = lambda g: (min(x for s in g for x, _ in s), min(y for s in g for _, y in s), max(x for s in g for x, _ in s), max(y for s in g for _, y in s))
+    G = [(list(g), ext(g)) for g in glyphs.split_glyphs(fl)]; h = max(b[3] - b[1] for _, b in G); out = []
+    figure = lambda b: 0.6 * h < b[3] - b[1] < 0.88 * h and 0.3 * h < b[2] - b[0] < 0.62 * h
+    foot = min(b[1] for _, b in G); tiny = lambda g: all(max(e[2] - e[0], e[3] - e[1]) < 0.2 * h for e in (ext([s]) for s in g))
+    mark = lambda g, b: tiny(g) or max(b[2] - b[0], b[3] - b[1]) < 0.36 * h and (b[1] + b[3]) / 2 - foot < 0.33 * h      # a colon; a full stop or a comma
+    for g, b in G:
+        p = out[-1] if out else None
+        if p and b[0] - p[1][2] < CLOSE * h and b[2] - p[1][0] <= 1.05 * h and not mark(g, b) and not mark(*p) and not (figure(p[1]) and figure(b) and abs(p[1][1] - b[1]) < 0.05 * h and abs(p[1][3] - b[3]) < 0.05 * h):
+            p[0].extend(g); p[1] = ext(p[0])
+        else: out.append([g, b])
+    return [glyphs.Fill(g).like(fl) for g, _ in out]
+
+CLOSE = 0.2
+
 def fills(pdf):
-    """[(box, bitmap, None)] of every fill of the page that can be a character; lines, large shapes and rows of equal dots are left out."""
+    """[(box, bitmap, in imitated bold?)] of every fill of the page that can be a character; lines, large shapes and rows of equal dots are left out."""
     out = []
-    for fl in glyphs.page_fills(pdf)[0]:
+    for fl in (c for f in glyphs.page_fills(pdf)[0] for c in cut(f)):
         xs = [x for s in fl for x, _ in s]; ys = [y for s in fl for _, y in s]
         if not SMALL <= max(max(xs) - min(xs), max(ys) - min(ys)) <= BIGGEST: continue
         b = glyphs.bitmap(fl, evenodd=getattr(fl, "evenodd", False))
-        if b[6]: out.append((b[:4], b))
-    skip = read_page.drawings([(b, -1, False) for b, _ in out])
-    return Path(pdf).name[:-12], [([round(v, 2) for v in b], x, None) for i, (b, x) in enumerate(out) if i not in skip]
+        if b[6]: out.append((b[:4], b, fl.bold))
+    skip = read_page.drawings([(b, -1, False) for b, *_ in out])
+    return Path(pdf).name[:-12], [([round(v, 2) for v in b], x, bold) for i, (b, x, bold) in enumerate(out) if i not in skip]
 
 def shapes(d, issue, W):
     glyphs.SIZE_TOL = ns.TOL
     with Pool(W) as p: G = ns.group(p.map(fills, ns.pages(d, issue), chunksize=1))
     pick = lambda n: sorted({round(i * (n - 1) / (PLACES - 1)) for i in range(PLACES)})
-    return {"table": None, "issue": issue, "dir": str(d), "shapes": [{"bitmap": list(b), "count": len(m), "enlarged": False, "places": [m[i] for i in pick(len(m))]} for b, m, _ in G]}
+    return {"table": None, "issue": issue, "dir": str(d), "shapes": [{"bitmap": list(b), "count": len(m), "enlarged": False, "bold": all(only), "places": [m[i] for i in pick(len(m))]} for b, m, only in G]}
 
 ALONE = ("画像は、公的資料から字を 1 つだけ切り出して拡大したものです。何の字ですか。JSON だけを返してください：{\"typed\": 字 1 字。字でない図形（矢印、線、図の部品など）や、字の一部だけなら \"NON\"、読めなければ \"UNKNOWN\"}")
 KIN = ["Il|1!ij／/\\\\()（）「」[]〔〕｜'’`´", "Oo0○〇。°゜ﾟ◯Q", "一ー-_~～〜=二ニ三ミ", ".・,、。'’`:;", "へヘ", "べベ", "ぺペ", "りリ", "力カか", "口ロ囗□", "夕タ", "工エェ", "八ハ", "卜トﾄ", "9g", "<〈＜くく", ">〉＞", "×xX", "千干于チ", "士土", "日曰", "未末", "己已巳"]
 SMALL_KANA = str.maketrans("ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ", "あいうえおつやゆよわアイウエオツヤユヨワカケ")
 
-VARIANT = str.maketrans("揭查每參數對續國說內產稅戶兩價寢黑−‐‑‒–—―〜〈〉", "掲査毎参数対続国説内産税戸両価寝黒-------～＜＞")      # the same character, written as Japanese public documents print it; all dashes are one drawn line
+VARIANT = str.maketrans("揭查每參數對續國說內產稅戶兩價寢黑−‐‑‒–—―〜〈〉〇", "掲査毎参数対続国説内産税戸両価寝黒-------～＜＞○")      # the same character, written as Japanese public documents print it; all dashes are one drawn line
 LINES = "ー一-"
 def standard(c): return c.translate(VARIANT)
 
@@ -89,7 +108,7 @@ def unsupported(D, f):
 
 def table(named):
     t = read_page.Table()
-    for s, c in named: read_page.add(t, tuple(s["bitmap"]), c, ns.TH, bars=2)
+    for s, c in named: read_page.add(t, (glyphs.Bold if s.get("bold") else tuple)(s["bitmap"]), c, ns.TH, bars=2)
     return t
 
 def single(cap, files, workers=24):
