@@ -57,9 +57,17 @@ KIN = ["Il|1!ij／/\\\\()（）「」[]〔〕｜'’`´", "Oo0○〇。°゜ﾟ�
 SMALL_KANA = str.maketrans("ぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ", "あいうえおつやゆよわアイウエオツヤユヨワカケ")
 
 VARIANT = str.maketrans("揭查每參數對續國說內產稅戶兩價寢黑−‐‑‒–—―〜〇", "掲査毎参数対続国説内産税戸両価寝黒-------～○")      # the same character, written as Japanese public documents print it; all dashes are one drawn line
+OLD = set("揭查每參數對續國說內產稅戶兩價寢黑")
 LINES = "ー一-"
 DOTS = {ns.same("."), ns.same("・")}
 def standard(c): return c.translate(VARIANT)
+
+ANGLES, NARROW = {**dict.fromkeys("<＜〈", "<＜〈"), **dict.fromkeys(">＞〉", ">＞〉")}, 0.43
+def angled(c, b):
+    """A less-than sign or an angle bracket, whichever the shape (its bitmap) is: the models mix them up, but on the public reports a bracket is 0.29-0.38 times as wide as high,
+    the half-width sign 0.48-0.59 times and the full-width one 0.94 times or more (added 2026-12-24, results/conversions-2026-12.md)."""
+    if c not in ANGLES: return c
+    w, h = b[2] - b[0], b[3] - b[1]; q = min(w, h) / max(w, h); return ANGLES[c][2 if q < NARROW else 0 if q < 0.75 else 1]
 
 def akin(a, b):
     """Could the same drawing be either character, once its size, its height on the line and its neighbours are gone?"""
@@ -78,7 +86,7 @@ def names(D, places, single=None, second=None, ask=None, turned=None, third=None
     since round 5 two places are enough when an answer for the picture as it stands is that character too. A packed shape is tried this way only when it got no name as it stands.
     6 and 9 are each other upside down, and a line may run down instead of up: they also need the same answer from the places turned the other way (other)."""
     import numpy as np, ml_knn2, unicodedata
-    S = D["shapes"]; get = lambda d, k: standard(d.get(k, {}).get("typed") or ""); is_char = lambda c: len(c) == 1 or len(ns.same(c)) == 1; mark = lambda c: unicodedata.category(c[0])[0] not in "LN"
+    S = D["shapes"]; get = lambda d, k: angled(standard(d.get(k, {}).get("typed") or ""), S[int(k.split("/")[0])]["places"][0][1]); is_char = lambda c: len(c) == 1 or len(ns.same(c)) == 1; mark = lambda c: unicodedata.category(c[0])[0] not in "LN"
     said = [[get(places, f"{i}/{j}") for j in range(len(s["places"]))] for i, s in enumerate(S)]
     char = [a[0] if is_char(a[0]) and len({ns.same(x) for x in a}) == 1 else None for a in said]
     if single is None: return [(s, c or "?") for s, c in zip(S, char)]
@@ -106,7 +114,8 @@ def names(D, places, single=None, second=None, ask=None, turned=None, third=None
             if c and ns.same(c) in LINES and (n < 2 or (ns.same(c) != "-" and read_page.solid(tuple(s["bitmap"])) and len({ns.same(x) for x in said[i]}) > 1)): c = None      # one line, three characters
         if c and ns.same(c) in DOTS and len(DOTS & {ns.same(x) for x in said[i] + [get(second or {}, f"{i}/{len(a) // 2}")]}) > 1: c = None      # the same dot: a point or a bullet (after round 5)
         out.append((s, c or (s.get("packed") and lie) or "?"))
-    return out
+    raw = lambda i: {(d or {}).get(k, {}).get("typed") for d in (places, single, second, turned, third) for k in [str(i)] + [f"{i}/{j}" for j in range(len(said[i]))]}
+    return [(s, "?" if c in {standard(o) for o in OLD} and c not in (r := raw(i)) and r & OLD else c) for i, (s, c) in enumerate(out)]      # only ever called by its old form: it may be printed so
 
 def unsupported(D, f):
     """The one place to show the larger model, for each shape that is not named by Haiku alone."""

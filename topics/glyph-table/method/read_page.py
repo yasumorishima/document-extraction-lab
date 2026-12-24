@@ -121,6 +121,10 @@ def labelled_glyphs(pdf, truth_path, with_size=False):
             out.append((mark(glyphs.bitmap(ss, evenodd=subs.evenodd)), (ch, size, *font) if with_size else ch))
     return out, stray, per_fill
 
+def width_free(c):
+    """The character without the difference of full and half width (Ａ = A, ｶ = カ), and nothing more: NFKC also makes ① 1, ² 2 and ㎡ m2 (added 2026-12-24, results/conversions-2026-12.md)."""
+    return unicodedata.normalize("NFKC", c) if len(c) != 1 or unicodedata.decomposition(c).startswith(("<wide>", "<narrow>")) else c
+
 def same_char(a, b):
     """Characters that differ only in width form (： and :, ２ and 2) count as the same,
     as the scoring does."""

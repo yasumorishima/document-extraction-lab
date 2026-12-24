@@ -61,7 +61,7 @@ def printed(boxes, b, ch):
     """Is this character in the text layer at this place? The main measure since 2026-12-23: every accepted glyph is looked up by position, so a real
     mark left unread cannot cancel a drawing read as a mark (over_char and bag count per page). Where boxes overlap, any of them may hold it."""
     cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
-    return any(nf(c) == nf(ch) and x - 0.1 * size <= cx <= x + adv + 0.1 * size and y - 0.35 * size <= cy <= y + size for c, x, adv, y, size, *_ in boxes)
+    return any(read_page.width_free(c) == read_page.width_free(ch) and x - 0.1 * size <= cx <= x + adv + 0.1 * size and y - 0.35 * size <= cy <= y + size for c, x, adv, y, size, *_ in boxes)
 
 def broken(r, n):
     """The page was read (not held) but its text layer says something else for more than 5% of the characters: the text layer is wrong, not the
