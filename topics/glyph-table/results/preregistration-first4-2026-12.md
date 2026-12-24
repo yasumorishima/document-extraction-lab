@@ -24,3 +24,6 @@ Before reading: `check_truth.py`, and a shape looked up at the place of every ch
 - **B6 sideways characters**: at least 80% of the characters printed sideways are read right with ai.
 
 The calls stop at USD 5 in all. No code change between this commit and the result.
+
+## Addendum (2026-12-24, before any AI call and any reading)
+Ghostscript loses the text of kanko 2026-02 and 2026-03 and turns the text of page 5 of every minkan issue by 90 degrees; the truth of these pages comes from the original PDFs. After that every character has a shape at its place, except in bold runs (one path for many characters): the title of minkan and part of its page 5. The outlined pages were compared with the originals by eye: the same drawings, thin strokes a little heavier. Page 5 of minkan is printed sideways as a whole. No code was changed.
