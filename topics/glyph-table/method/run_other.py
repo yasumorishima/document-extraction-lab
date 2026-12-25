@@ -11,7 +11,7 @@ the small mark whose box it lies in is not labelled as that mark.
 and its table is built without labels of an impossible size (`strangers`, results/preregistration-scale2-2026-12.md). held2 (results/preregistration-hold-2026-12.md) = the hold decided without lines, markers and dots; the reading is the same.
 ITEMS=<dir> also stores every glyph read.
 """
-import glob, json, os, pickle, re, sys, time, unicodedata
+import glob, json, math, os, pickle, re, sys, time, unicodedata
 from collections import Counter
 from multiprocessing import Pool
 from pathlib import Path
@@ -128,7 +128,9 @@ def read_one(job):
         q_ = [(b[0] + dx * z, b[1] + dy * z, b[2] + dx * z, b[3] + dy * z) for b, _ in items]; there = on(q_); q_ = [back(b) for b, _ in items]
         if on(q_) > there: items[:] = [(back(b), c) for b, c in items]; dx = dy = 0
     if os.environ.get("ITEMS"): pickle.dump((items, {**info, "turn": info["turn"] if dx or dy else 0}), open(f"{os.environ['ITEMS']}/{Path(pdf).name[:-12]}{arm}.pickle", "wb"))
+    tilt = math.radians(info["skew"] or 0) if abs(info["skew"] or 0) > read_page.SKEW_MIN_DEG else 0.0      # places are reported in the straightened frame: turned back since 2026-12-25 (tools/misread_tilted.py)
     for bx, ch in items:
+        if tilt: x, y = (bx[0] + bx[2]) / 2, (bx[1] + bx[3]) / 2; mx, my = math.cos(tilt) * x - math.sin(tilt) * y - x, math.sin(tilt) * x + math.cos(tilt) * y - y; bx = [bx[0] + mx, bx[1] + my, bx[2] + mx, bx[3] + my]
         bx = [bx[0] / z + dx, bx[1] / z + dy, bx[2] / z + dx, bx[3] / z + dy]; t = truth_char(boxes, bx)
         if ch is None: blank["not a character" if t is None else "character"] += 1; left[t] += t is not None
         elif t is None or nf(t) != nf(ch): wrong.append([ch, t, [round(v, 2) for v in bx]])
