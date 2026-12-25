@@ -1,3593 +1,544 @@
 {
 "one issue as the table, standard": {
-"di-202411-p1": {
-"short": 34,
-"truth_chars": 209,
-"held2": false,
-"misread": []
-},
-"di-202411-p2": {
-"short": 16,
-"truth_chars": 1120,
-"held2": false,
-"misread": []
-},
-"di-202411-p6": {
-"short": 14,
-"truth_chars": 706,
-"held2": true,
-"misread": []
-},
-"di-202411-p7": {
-"short": 4,
-"truth_chars": 5873,
-"held2": false,
-"misread": []
-},
-"di-202411-p4": {
-"short": 179,
-"truth_chars": 1346,
-"held2": false,
-"misread": []
-},
-"di-202411-p8": {
-"short": 5,
-"truth_chars": 5952,
-"held2": false,
-"misread": []
-},
-"di-202411-p9": {
-"short": 84,
-"truth_chars": 2241,
-"held2": false,
-"misread": []
-},
-"di-202411-p10": {
-"short": 84,
-"truth_chars": 1802,
-"held2": false,
-"misread": []
-},
-"di-202411-p3": {
-"short": 187,
-"truth_chars": 1398,
-"held2": false,
-"misread": []
-},
-"di-202411-p11": {
-"short": 84,
-"truth_chars": 1669,
-"held2": false,
-"misread": []
-},
-"di-202411-p12": {
-"short": 268,
-"truth_chars": 1515,
-"held2": false,
-"misread": []
-},
-"di-202411-p5": {
-"short": 115,
-"truth_chars": 1272,
-"held2": false,
-"misread": []
-},
-"di-202411-p13": {
-"short": 34,
-"truth_chars": 652,
-"held2": true,
-"misread": []
-},
-"di-202411-p16": {
-"short": 2,
-"truth_chars": 1470,
-"held2": false,
-"misread": []
-},
-"di-202411-p14": {
-"short": 5,
-"truth_chars": 5042,
-"held2": false,
-"misread": []
-},
-"di-202411-p17": {
-"short": 10,
-"truth_chars": 1055,
-"held2": false,
-"misread": []
-},
-"di-202411-p18": {
-"short": 19,
-"truth_chars": 1164,
-"held2": false,
-"misread": []
-},
-"di-202411-p19": {
-"short": 2,
-"truth_chars": 972,
-"held2": false,
-"misread": []
-},
-"di-202411-p20": {
-"short": 1,
-"truth_chars": 1280,
-"held2": false,
-"misread": []
-},
-"di-202411-p21": {
-"short": 18,
-"truth_chars": 2082,
-"held2": false,
-"misread": []
-},
-"di-202411-p23": {
-"short": 35,
-"truth_chars": 1058,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p1": {
-"short": 6,
-"truth_chars": 174,
-"held2": false,
-"misread": []
-},
-"di-202411-p22": {
-"short": 2,
-"truth_chars": 2488,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p2": {
-"short": 1,
-"truth_chars": 643,
-"held2": false,
-"misread": []
-},
-"di-202411-p15": {
-"short": 44,
-"truth_chars": 326,
-"held2": true,
-"misread": []
-},
-"shouhi-202305-p4": {
-"short": 4,
-"truth_chars": 855,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p3": {
-"short": 10,
-"truth_chars": 1083,
-"held2": false,
-"misread": []
-},
-"di-202411-p24": {
-"short": 5,
-"truth_chars": 3408,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p6": {
-"short": 64,
-"truth_chars": 1285,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p7": {
-"short": 80,
-"truth_chars": 1200,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p10": {
-"short": 8,
-"truth_chars": 1813,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p11": {
-"short": 2,
-"truth_chars": 1593,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p12": {
-"short": 4,
-"truth_chars": 1826,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p13": {
-"short": 17,
-"truth_chars": 1107,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p14": {
-"short": 1,
-"truth_chars": 626,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p15": {
-"short": 8,
-"truth_chars": 641,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p16": {
-"short": 1,
-"truth_chars": 840,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p17": {
-"short": 6,
-"truth_chars": 1149,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p18": {
-"short": 0,
-"truth_chars": 210,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p8": {
-"short": 599,
-"truth_chars": 3309,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p5": {
-"short": 6,
-"truth_chars": 790,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p9": {
-"short": 287,
-"truth_chars": 2579,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p3": {
-"short": 2,
-"truth_chars": 350,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p4": {
-"short": 12,
-"truth_chars": 291,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p5": {
-"short": 10,
-"truth_chars": 779,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p6": {
-"short": 14,
-"truth_chars": 487,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p8": {
-"short": 3,
-"truth_chars": 2210,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p7": {
-"short": 4,
-"truth_chars": 3247,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p9": {
-"short": 75,
-"truth_chars": 2106,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p11": {
-"short": 0,
-"truth_chars": 2698,
-"held2": false,
-"misread": [
-[
-"1",
-null,
-[
-292.55,
-15.07,
-295.94,
-23.03
-]
-],
-[
-"1",
-null,
-[
-298.65,
-15.07,
-302.04,
-23.03
-]
-]
-]
-},
-"maikin-202506-p2": {
-"short": 299,
-"truth_chars": 3078,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p12": {
-"short": 29,
-"truth_chars": 1589,
-"held2": false,
-"misread": [
-[
-"1",
-null,
-[
-292.75,
-14.97,
-296.14,
-22.93
-]
-]
-]
-},
-"maikin-202506-p13": {
-"short": 2,
-"truth_chars": 3202,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p14": {
-"short": 4,
-"truth_chars": 2174,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p1": {
-"short": 302,
-"truth_chars": 1268,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p15": {
-"short": 0,
-"truth_chars": 1862,
-"held2": false,
-"misread": [
-[
-"-",
-null,
-[
-279.78,
-18.9,
-284.98,
-19.39
-]
-],
-[
-"1",
-null,
-[
-292.76,
-14.97,
-296.18,
-23.0
-]
-],
-[
-"-",
-null,
-[
-309.78,
-18.9,
-314.98,
-19.39
-]
-]
-]
-},
-"geppo-202508-p1": {
-"short": 10,
-"truth_chars": 238,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p16": {
-"short": 1,
-"truth_chars": 1329,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p3": {
-"short": 35,
-"truth_chars": 871,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p2": {
-"short": 93,
-"truth_chars": 1820,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p17": {
-"short": 66,
-"truth_chars": 2692,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p4": {
-"short": 20,
-"truth_chars": 988,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p6": {
-"short": 17,
-"truth_chars": 988,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p5": {
-"short": 24,
-"truth_chars": 1057,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p7": {
-"short": 8,
-"truth_chars": 1043,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p8": {
-"short": 41,
-"truth_chars": 1014,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p10": {
-"short": 6,
-"truth_chars": 864,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p9": {
-"short": 38,
-"truth_chars": 1108,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p2": {
-"short": 183,
-"truth_chars": 415,
-"held2": true,
-"misread": [
-[
-"ー",
-"2",
-[
-379.32,
-732.21,
-385.32,
-732.81
-]
-],
-[
-"ー",
-"2",
-[
-117.6,
-715.05,
-123.48,
-715.65
-]
-],
-[
-"ー",
-"3",
-[
-312.6,
-715.05,
-318.6,
-715.65
-]
-]
-]
-},
-"shuku-202603-p1": {
-"short": 372,
-"truth_chars": 638,
-"held2": true,
-"misread": []
-},
-"shuku-202603-p3": {
-"short": 278,
-"truth_chars": 2668,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p4": {
-"short": 337,
-"truth_chars": 962,
-"held2": true,
-"misread": []
-},
-"shuku-202603-p7": {
-"short": 27,
-"truth_chars": 41,
-"held2": true,
-"misread": []
-},
-"shuku-202603-p5": {
-"short": 337,
-"truth_chars": 945,
-"held2": true,
-"misread": []
-},
-"shuku-202603-p6": {
-"short": 313,
-"truth_chars": 1026,
-"held2": true,
-"misread": []
-},
-"shuku-202603-p8": {
-"short": 388,
-"truth_chars": 1027,
-"held2": true,
-"misread": []
-},
-"shuku-202603-p9": {
-"short": 195,
-"truth_chars": 3330,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p11": {
-"short": 42,
-"truth_chars": 296,
-"held2": false,
-"misread": []
-},
-"jinsui-202208-p1": {
-"short": 34,
-"truth_chars": 2502,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p10": {
-"short": 100,
-"truth_chars": 1765,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p12": {
-"short": 365,
-"truth_chars": 925,
-"held2": true,
-"misread": []
-},
-"jinsui-202208-p2": {
-"short": 513,
-"truth_chars": 2902,
-"held2": false,
-"misread": []
-},
-"juchu-202409-p1": {
-"short": 19,
-"truth_chars": 211,
-"held2": false,
-"misread": []
-},
-"juchu-202409-p2": {
-"short": 0,
-"truth_chars": 1061,
-"held2": false,
-"misread": []
-},
-"juchu-202409-p3": {
-"short": 20,
-"truth_chars": 874,
-"held2": false,
-"misread": []
-},
-"jinsui-202208-p4": {
-"short": 81,
-"truth_chars": 1207,
-"held2": false,
-"misread": []
-},
-"juchu-202409-p4": {
-"short": 15,
-"truth_chars": 1327,
-"held2": false,
-"misread": []
-},
-"jinsui-202208-p3": {
-"short": 1265,
-"truth_chars": 3595,
-"held2": true,
-"misread": []
-},
-"juchu-202409-p6": {
-"short": 19,
-"truth_chars": 842,
-"held2": false,
-"misread": []
-},
-"juchu-202409-p7": {
-"short": 17,
-"truth_chars": 1357,
-"held2": false,
-"misread": []
-},
-"juchu-202409-p5": {
-"short": 12,
-"truth_chars": 453,
-"held2": false,
-"misread": []
-},
-"juchu-202409-p9": {
-"short": 28,
-"truth_chars": 824,
-"held2": false,
-"misread": []
-},
-"juchu-202409-p11": {
-"short": 5,
-"truth_chars": 738,
-"held2": false,
-"misread": []
-},
-"juchu-202409-p8": {
-"short": 23,
-"truth_chars": 362,
-"held2": false,
-"misread": []
-},
-"juchu-202409-p10": {
-"short": 26,
-"truth_chars": 1025,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p2": {
-"short": 301,
-"truth_chars": 1758,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p3": {
-"short": 408,
-"truth_chars": 1810,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p1": {
-"short": 851,
-"truth_chars": 2184,
-"held2": true,
-"misread": []
-},
-"gdp-202603-p4": {
-"short": 438,
-"truth_chars": 1547,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p7": {
-"short": 94,
-"truth_chars": 2086,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p8": {
-"short": 201,
-"truth_chars": 1807,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p10": {
-"short": 72,
-"truth_chars": 2633,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p6": {
-"short": 248,
-"truth_chars": 2148,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p10": {
-"short": 197,
-"truth_chars": 1728,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p9": {
-"short": 300,
-"truth_chars": 2062,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p5": {
-"short": 497,
-"truth_chars": 2457,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p14": {
-"short": 165,
-"truth_chars": 1858,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p12": {
-"short": 405,
-"truth_chars": 2007,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p13": {
-"short": 407,
-"truth_chars": 2011,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p11": {
-"short": 333,
-"truth_chars": 2352,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p17": {
-"short": 127,
-"truth_chars": 799,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p18": {
-"short": 73,
-"truth_chars": 291,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p15": {
-"short": 66,
-"truth_chars": 772,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p16": {
-"short": 156,
-"truth_chars": 1015,
-"held2": false,
-"misread": []
-},
-"jiko-202506-p1": {
-"short": 78,
-"truth_chars": 743,
-"held2": false,
-"misread": []
-},
-"jiko-202506-p2": {
-"short": 257,
-"truth_chars": 630,
-"held2": true,
-"misread": []
-},
-"jiko-202506-p3": {
-"short": 199,
-"truth_chars": 867,
-"held2": true,
-"misread": []
-},
-"jiko-202506-p6": {
-"short": 130,
-"truth_chars": 777,
-"held2": false,
-"misread": []
-},
-"jiko-202506-p4": {
-"short": 286,
-"truth_chars": 918,
-"held2": true,
-"misread": []
-},
-"jiko-202506-p5": {
-"short": 162,
-"truth_chars": 633,
-"held2": true,
-"misread": []
-},
-"jiko-202506-p9": {
-"short": 59,
-"truth_chars": 783,
-"held2": false,
-"misread": []
-},
-"jiko-202506-p8": {
-"short": 115,
-"truth_chars": 624,
-"held2": false,
-"misread": []
-},
-"kanko-202602-p3": {
-"short": 24,
-"truth_chars": 1639,
-"held2": false,
-"misread": []
-},
-"jiko-202506-p7": {
-"short": 151,
-"truth_chars": 996,
-"held2": false,
-"misread": []
-},
-"kanko-202602-p2": {
-"short": 41,
-"truth_chars": 1473,
-"held2": false,
-"misread": []
-},
-"kanko-202602-p5": {
-"short": 60,
-"truth_chars": 851,
-"held2": false,
-"misread": []
-},
-"kanko-202602-p4": {
-"short": 24,
-"truth_chars": 3463,
-"held2": false,
-"misread": []
-},
-"minkan-202602-p1": {
-"short": 260,
-"truth_chars": 1195,
-"held2": false,
-"misread": []
-},
-"minkan-202602-p3": {
-"short": 12,
-"truth_chars": 739,
-"held2": false,
-"misread": []
-},
-"minkan-202602-p2": {
-"short": 3,
-"truth_chars": 1836,
-"held2": false,
-"misread": []
-},
-"minkan-202602-p4": {
-"short": 11,
-"truth_chars": 1011,
-"held2": false,
-"misread": []
-},
-"minkan-202602-p5": {
-"short": 176,
-"truth_chars": 693,
-"held2": false,
-"misread": []
-},
-"kanko-202602-p1": {
-"short": 252,
-"truth_chars": 1302,
-"held2": false,
-"misread": []
-},
-"bos-202602-p2": {
-"short": 15,
-"truth_chars": 818,
-"held2": false,
-"misread": []
-},
-"bos-202602-p3": {
-"short": 14,
-"truth_chars": 585,
-"held2": false,
-"misread": []
-},
-"bos-202602-p1": {
-"short": 49,
-"truth_chars": 751,
-"held2": false,
-"misread": []
-},
-"bos-202602-p4": {
-"short": 33,
-"truth_chars": 732,
-"held2": false,
-"misread": []
-},
-"bos-202602-p6": {
-"short": 41,
-"truth_chars": 1197,
-"held2": false,
-"misread": []
-},
-"bos-202602-p7": {
-"short": 692,
-"truth_chars": 2093,
-"held2": true,
-"misread": []
-},
-"kanko-202602-p6": {
-"short": 145,
-"truth_chars": 811,
-"held2": false,
-"misread": []
-},
-"bos-202602-p8": {
-"short": 1258,
-"truth_chars": 2108,
-"held2": true,
-"misread": []
-},
-"kencha-202610-p1": {
-"short": 5,
-"truth_chars": 239,
-"held2": false,
-"misread": []
-},
-"bos-202602-p10": {
-"short": 15,
-"truth_chars": 2163,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p2": {
-"short": 8,
-"truth_chars": 686,
-"held2": false,
-"misread": []
-},
-"bos-202602-p5": {
-"short": 335,
-"truth_chars": 857,
-"held2": true,
-"misread": []
-},
-"kencha-202610-p3": {
-"short": 12,
-"truth_chars": 571,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p5": {
-"short": 84,
-"truth_chars": 1606,
-"held2": false,
-"misread": []
-},
-"bos-202602-p9": {
-"short": 911,
-"truth_chars": 1716,
-"held2": true,
-"misread": []
-},
-"kencha-202610-p4": {
-"short": 16,
-"truth_chars": 2169,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p8": {
-"short": 7,
-"truth_chars": 627,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p6": {
-"short": 216,
-"truth_chars": 3191,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p11": {
-"short": 7,
-"truth_chars": 1242,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p10": {
-"short": 116,
-"truth_chars": 2231,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p9": {
-"short": 134,
-"truth_chars": 2981,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p12": {
-"short": 12,
-"truth_chars": 1274,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p7": {
-"short": 1,
-"truth_chars": 3550,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p13": {
-"short": 14,
-"truth_chars": 1537,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p14": {
-"short": 4,
-"truth_chars": 2537,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p16": {
-"short": 69,
-"truth_chars": 1005,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p15": {
-"short": 18,
-"truth_chars": 3769,
-"held2": false,
-"misread": []
-},
-"roudou-202002-p3": {
-"short": 192,
-"truth_chars": 1633,
-"held2": false,
-"misread": []
-},
-"roudou-202002-p2": {
-"short": 125,
-"truth_chars": 1580,
-"held2": false,
-"misread": []
-},
-"roudou-202002-p4": {
-"short": 184,
-"truth_chars": 1386,
-"held2": false,
-"misread": []
-},
-"roudou-202002-p5": {
-"short": 194,
-"truth_chars": 1412,
-"held2": false,
-"misread": []
-},
-"roudou-202002-p1": {
-"short": 218,
-"truth_chars": 1724,
-"held2": false,
-"misread": []
-}
+"di-202411-p1": {"short":34,"truth_chars":209,"held2":false,"misread":[]},
+"di-202411-p2": {"short":16,"truth_chars":1120,"held2":false,"misread":[]},
+"di-202411-p6": {"short":14,"truth_chars":706,"held2":true,"misread":[]},
+"di-202411-p7": {"short":4,"truth_chars":5873,"held2":false,"misread":[]},
+"di-202411-p4": {"short":179,"truth_chars":1346,"held2":false,"misread":[]},
+"di-202411-p8": {"short":5,"truth_chars":5952,"held2":false,"misread":[]},
+"di-202411-p9": {"short":84,"truth_chars":2241,"held2":false,"misread":[]},
+"di-202411-p10": {"short":84,"truth_chars":1802,"held2":false,"misread":[]},
+"di-202411-p3": {"short":187,"truth_chars":1398,"held2":false,"misread":[]},
+"di-202411-p11": {"short":84,"truth_chars":1669,"held2":false,"misread":[]},
+"di-202411-p12": {"short":268,"truth_chars":1515,"held2":false,"misread":[]},
+"di-202411-p5": {"short":115,"truth_chars":1272,"held2":false,"misread":[]},
+"di-202411-p13": {"short":34,"truth_chars":652,"held2":true,"misread":[]},
+"di-202411-p16": {"short":2,"truth_chars":1470,"held2":false,"misread":[]},
+"di-202411-p14": {"short":5,"truth_chars":5042,"held2":false,"misread":[]},
+"di-202411-p17": {"short":10,"truth_chars":1055,"held2":false,"misread":[]},
+"di-202411-p18": {"short":19,"truth_chars":1164,"held2":false,"misread":[]},
+"di-202411-p19": {"short":2,"truth_chars":972,"held2":false,"misread":[]},
+"di-202411-p20": {"short":1,"truth_chars":1280,"held2":false,"misread":[]},
+"di-202411-p21": {"short":18,"truth_chars":2082,"held2":false,"misread":[]},
+"di-202411-p23": {"short":35,"truth_chars":1058,"held2":false,"misread":[]},
+"shouhi-202305-p1": {"short":6,"truth_chars":174,"held2":false,"misread":[]},
+"di-202411-p22": {"short":2,"truth_chars":2488,"held2":false,"misread":[]},
+"shouhi-202305-p2": {"short":1,"truth_chars":643,"held2":false,"misread":[]},
+"di-202411-p15": {"short":44,"truth_chars":326,"held2":true,"misread":[]},
+"shouhi-202305-p4": {"short":4,"truth_chars":855,"held2":false,"misread":[]},
+"shouhi-202305-p3": {"short":10,"truth_chars":1083,"held2":false,"misread":[]},
+"di-202411-p24": {"short":5,"truth_chars":3408,"held2":false,"misread":[]},
+"shouhi-202305-p6": {"short":64,"truth_chars":1285,"held2":false,"misread":[]},
+"shouhi-202305-p7": {"short":80,"truth_chars":1200,"held2":false,"misread":[]},
+"shouhi-202305-p10": {"short":8,"truth_chars":1813,"held2":false,"misread":[]},
+"shouhi-202305-p11": {"short":2,"truth_chars":1593,"held2":false,"misread":[]},
+"shouhi-202305-p12": {"short":4,"truth_chars":1826,"held2":false,"misread":[]},
+"shouhi-202305-p13": {"short":17,"truth_chars":1107,"held2":false,"misread":[]},
+"shouhi-202305-p14": {"short":1,"truth_chars":626,"held2":false,"misread":[]},
+"shouhi-202305-p15": {"short":8,"truth_chars":641,"held2":false,"misread":[]},
+"shouhi-202305-p16": {"short":1,"truth_chars":840,"held2":false,"misread":[]},
+"shouhi-202305-p17": {"short":6,"truth_chars":1149,"held2":false,"misread":[]},
+"shouhi-202305-p18": {"short":0,"truth_chars":210,"held2":false,"misread":[]},
+"shouhi-202305-p8": {"short":599,"truth_chars":3309,"held2":false,"misread":[]},
+"shouhi-202305-p5": {"short":6,"truth_chars":790,"held2":false,"misread":[]},
+"shouhi-202305-p9": {"short":287,"truth_chars":2579,"held2":false,"misread":[]},
+"maikin-202506-p3": {"short":2,"truth_chars":350,"held2":false,"misread":[]},
+"maikin-202506-p4": {"short":12,"truth_chars":291,"held2":false,"misread":[]},
+"maikin-202506-p5": {"short":10,"truth_chars":779,"held2":false,"misread":[]},
+"maikin-202506-p6": {"short":14,"truth_chars":487,"held2":false,"misread":[]},
+"maikin-202506-p8": {"short":3,"truth_chars":2210,"held2":false,"misread":[]},
+"maikin-202506-p7": {"short":4,"truth_chars":3247,"held2":false,"misread":[]},
+"maikin-202506-p9": {"short":75,"truth_chars":2106,"held2":false,"misread":[]},
+"maikin-202506-p11": {"short":0,"truth_chars":2698,"held2":false,"misread":[["1",null,[292.55,15.07,295.94,23.03]],["1",null,[298.65,15.07,302.04,23.03]]]},
+"maikin-202506-p2": {"short":299,"truth_chars":3078,"held2":false,"misread":[]},
+"maikin-202506-p12": {"short":29,"truth_chars":1589,"held2":false,"misread":[["1",null,[292.75,14.97,296.14,22.93]]]},
+"maikin-202506-p13": {"short":2,"truth_chars":3202,"held2":false,"misread":[]},
+"maikin-202506-p14": {"short":4,"truth_chars":2174,"held2":false,"misread":[]},
+"maikin-202506-p1": {"short":302,"truth_chars":1268,"held2":false,"misread":[]},
+"maikin-202506-p15": {"short":0,"truth_chars":1862,"held2":false,"misread":[["-",null,[279.78,18.9,284.98,19.39]],["1",null,[292.76,14.97,296.18,23.0]],["-",null,[309.78,18.9,314.98,19.39]]]},
+"geppo-202508-p1": {"short":10,"truth_chars":238,"held2":false,"misread":[]},
+"maikin-202506-p16": {"short":1,"truth_chars":1329,"held2":false,"misread":[]},
+"geppo-202508-p3": {"short":35,"truth_chars":871,"held2":false,"misread":[]},
+"geppo-202508-p2": {"short":93,"truth_chars":1820,"held2":false,"misread":[]},
+"maikin-202506-p17": {"short":66,"truth_chars":2692,"held2":false,"misread":[]},
+"geppo-202508-p4": {"short":20,"truth_chars":988,"held2":false,"misread":[]},
+"geppo-202508-p6": {"short":17,"truth_chars":988,"held2":false,"misread":[]},
+"geppo-202508-p5": {"short":24,"truth_chars":1057,"held2":false,"misread":[]},
+"geppo-202508-p7": {"short":8,"truth_chars":1043,"held2":false,"misread":[]},
+"geppo-202508-p8": {"short":41,"truth_chars":1014,"held2":false,"misread":[]},
+"geppo-202508-p10": {"short":6,"truth_chars":864,"held2":false,"misread":[]},
+"geppo-202508-p9": {"short":38,"truth_chars":1108,"held2":false,"misread":[]},
+"shuku-202603-p2": {"short":183,"truth_chars":415,"held2":true,"misread":[["ー","2",[379.32,732.21,385.32,732.81]],["ー","2",[117.6,715.05,123.48,715.65]],["ー","3",[312.6,715.05,318.6,715.65]]]},
+"shuku-202603-p1": {"short":372,"truth_chars":638,"held2":true,"misread":[]},
+"shuku-202603-p3": {"short":278,"truth_chars":2668,"held2":false,"misread":[]},
+"shuku-202603-p4": {"short":337,"truth_chars":962,"held2":true,"misread":[]},
+"shuku-202603-p7": {"short":27,"truth_chars":41,"held2":true,"misread":[]},
+"shuku-202603-p5": {"short":337,"truth_chars":945,"held2":true,"misread":[]},
+"shuku-202603-p6": {"short":313,"truth_chars":1026,"held2":true,"misread":[]},
+"shuku-202603-p8": {"short":388,"truth_chars":1027,"held2":true,"misread":[]},
+"shuku-202603-p9": {"short":195,"truth_chars":3330,"held2":false,"misread":[]},
+"shuku-202603-p11": {"short":42,"truth_chars":296,"held2":false,"misread":[]},
+"jinsui-202208-p1": {"short":34,"truth_chars":2502,"held2":false,"misread":[]},
+"shuku-202603-p10": {"short":100,"truth_chars":1765,"held2":false,"misread":[]},
+"shuku-202603-p12": {"short":365,"truth_chars":925,"held2":true,"misread":[]},
+"jinsui-202208-p2": {"short":513,"truth_chars":2902,"held2":false,"misread":[]},
+"juchu-202409-p1": {"short":19,"truth_chars":211,"held2":false,"misread":[]},
+"juchu-202409-p2": {"short":0,"truth_chars":1061,"held2":false,"misread":[]},
+"juchu-202409-p3": {"short":20,"truth_chars":874,"held2":false,"misread":[]},
+"jinsui-202208-p4": {"short":81,"truth_chars":1207,"held2":false,"misread":[]},
+"juchu-202409-p4": {"short":15,"truth_chars":1327,"held2":false,"misread":[]},
+"jinsui-202208-p3": {"short":1265,"truth_chars":3595,"held2":true,"misread":[]},
+"juchu-202409-p6": {"short":19,"truth_chars":842,"held2":false,"misread":[]},
+"juchu-202409-p7": {"short":17,"truth_chars":1357,"held2":false,"misread":[]},
+"juchu-202409-p5": {"short":12,"truth_chars":453,"held2":false,"misread":[]},
+"juchu-202409-p9": {"short":28,"truth_chars":824,"held2":false,"misread":[]},
+"juchu-202409-p11": {"short":5,"truth_chars":738,"held2":false,"misread":[]},
+"juchu-202409-p8": {"short":23,"truth_chars":362,"held2":false,"misread":[]},
+"juchu-202409-p10": {"short":26,"truth_chars":1025,"held2":false,"misread":[]},
+"gdp-202603-p2": {"short":301,"truth_chars":1758,"held2":false,"misread":[]},
+"gdp-202603-p3": {"short":408,"truth_chars":1810,"held2":false,"misread":[]},
+"gdp-202603-p1": {"short":851,"truth_chars":2184,"held2":true,"misread":[]},
+"gdp-202603-p4": {"short":438,"truth_chars":1547,"held2":false,"misread":[]},
+"gdp-202603-p7": {"short":94,"truth_chars":2086,"held2":false,"misread":[]},
+"gdp-202603-p8": {"short":201,"truth_chars":1807,"held2":false,"misread":[]},
+"maikin-202506-p10": {"short":72,"truth_chars":2633,"held2":false,"misread":[]},
+"gdp-202603-p6": {"short":248,"truth_chars":2148,"held2":false,"misread":[]},
+"gdp-202603-p10": {"short":197,"truth_chars":1728,"held2":false,"misread":[]},
+"gdp-202603-p9": {"short":300,"truth_chars":2062,"held2":false,"misread":[]},
+"gdp-202603-p5": {"short":497,"truth_chars":2457,"held2":false,"misread":[]},
+"gdp-202603-p14": {"short":165,"truth_chars":1858,"held2":false,"misread":[]},
+"gdp-202603-p12": {"short":405,"truth_chars":2007,"held2":false,"misread":[]},
+"gdp-202603-p13": {"short":407,"truth_chars":2011,"held2":false,"misread":[]},
+"gdp-202603-p11": {"short":333,"truth_chars":2352,"held2":false,"misread":[]},
+"gdp-202603-p17": {"short":127,"truth_chars":799,"held2":false,"misread":[]},
+"gdp-202603-p18": {"short":73,"truth_chars":291,"held2":false,"misread":[]},
+"gdp-202603-p15": {"short":66,"truth_chars":772,"held2":false,"misread":[]},
+"gdp-202603-p16": {"short":156,"truth_chars":1015,"held2":false,"misread":[]},
+"jiko-202506-p1": {"short":78,"truth_chars":743,"held2":false,"misread":[]},
+"jiko-202506-p2": {"short":257,"truth_chars":630,"held2":true,"misread":[]},
+"jiko-202506-p3": {"short":199,"truth_chars":867,"held2":true,"misread":[]},
+"jiko-202506-p6": {"short":130,"truth_chars":777,"held2":false,"misread":[]},
+"jiko-202506-p4": {"short":286,"truth_chars":918,"held2":true,"misread":[]},
+"jiko-202506-p5": {"short":162,"truth_chars":633,"held2":true,"misread":[]},
+"jiko-202506-p9": {"short":59,"truth_chars":783,"held2":false,"misread":[]},
+"jiko-202506-p8": {"short":115,"truth_chars":624,"held2":false,"misread":[]},
+"kanko-202602-p3": {"short":24,"truth_chars":1639,"held2":false,"misread":[]},
+"jiko-202506-p7": {"short":151,"truth_chars":996,"held2":false,"misread":[]},
+"kanko-202602-p2": {"short":41,"truth_chars":1473,"held2":false,"misread":[]},
+"kanko-202602-p5": {"short":60,"truth_chars":851,"held2":false,"misread":[]},
+"kanko-202602-p4": {"short":24,"truth_chars":3463,"held2":false,"misread":[]},
+"minkan-202602-p1": {"short":260,"truth_chars":1195,"held2":false,"misread":[]},
+"minkan-202602-p3": {"short":12,"truth_chars":739,"held2":false,"misread":[]},
+"minkan-202602-p2": {"short":3,"truth_chars":1836,"held2":false,"misread":[]},
+"minkan-202602-p4": {"short":11,"truth_chars":1011,"held2":false,"misread":[]},
+"minkan-202602-p5": {"short":176,"truth_chars":693,"held2":false,"misread":[]},
+"kanko-202602-p1": {"short":252,"truth_chars":1302,"held2":false,"misread":[]},
+"bos-202602-p2": {"short":15,"truth_chars":818,"held2":false,"misread":[]},
+"bos-202602-p3": {"short":14,"truth_chars":585,"held2":false,"misread":[]},
+"bos-202602-p1": {"short":49,"truth_chars":751,"held2":false,"misread":[]},
+"bos-202602-p4": {"short":33,"truth_chars":732,"held2":false,"misread":[]},
+"bos-202602-p6": {"short":41,"truth_chars":1197,"held2":false,"misread":[]},
+"bos-202602-p7": {"short":692,"truth_chars":2093,"held2":true,"misread":[]},
+"kanko-202602-p6": {"short":145,"truth_chars":811,"held2":false,"misread":[]},
+"bos-202602-p8": {"short":1258,"truth_chars":2108,"held2":true,"misread":[]},
+"kencha-202610-p1": {"short":5,"truth_chars":239,"held2":false,"misread":[]},
+"bos-202602-p10": {"short":15,"truth_chars":2163,"held2":false,"misread":[]},
+"kencha-202610-p2": {"short":8,"truth_chars":686,"held2":false,"misread":[]},
+"bos-202602-p5": {"short":335,"truth_chars":857,"held2":true,"misread":[]},
+"kencha-202610-p3": {"short":12,"truth_chars":571,"held2":false,"misread":[]},
+"kencha-202610-p5": {"short":84,"truth_chars":1606,"held2":false,"misread":[]},
+"bos-202602-p9": {"short":911,"truth_chars":1716,"held2":true,"misread":[]},
+"kencha-202610-p4": {"short":16,"truth_chars":2169,"held2":false,"misread":[]},
+"kencha-202610-p8": {"short":7,"truth_chars":627,"held2":false,"misread":[]},
+"kencha-202610-p6": {"short":216,"truth_chars":3191,"held2":false,"misread":[]},
+"kencha-202610-p11": {"short":7,"truth_chars":1242,"held2":false,"misread":[]},
+"kencha-202610-p10": {"short":116,"truth_chars":2231,"held2":false,"misread":[]},
+"kencha-202610-p9": {"short":134,"truth_chars":2981,"held2":false,"misread":[]},
+"kencha-202610-p12": {"short":12,"truth_chars":1274,"held2":false,"misread":[]},
+"kencha-202610-p7": {"short":1,"truth_chars":3550,"held2":false,"misread":[]},
+"kencha-202610-p13": {"short":14,"truth_chars":1537,"held2":false,"misread":[]},
+"kencha-202610-p14": {"short":4,"truth_chars":2537,"held2":false,"misread":[]},
+"kencha-202610-p16": {"short":69,"truth_chars":1005,"held2":false,"misread":[]},
+"kencha-202610-p15": {"short":18,"truth_chars":3769,"held2":false,"misread":[]},
+"roudou-202002-p3": {"short":192,"truth_chars":1633,"held2":false,"misread":[]},
+"roudou-202002-p2": {"short":125,"truth_chars":1580,"held2":false,"misread":[]},
+"roudou-202002-p4": {"short":184,"truth_chars":1386,"held2":false,"misread":[]},
+"roudou-202002-p5": {"short":194,"truth_chars":1412,"held2":false,"misread":[]},
+"roudou-202002-p1": {"short":218,"truth_chars":1724,"held2":false,"misread":[]}
 },
 "one issue as the table, new": {
-"di-202411-p1|di-202410": {
-"short": 34,
-"truth_chars": 209,
-"held2": false,
-"misread": []
-},
-"di-202411-p2|di-202410": {
-"short": 16,
-"truth_chars": 1120,
-"held2": false,
-"misread": []
-},
-"di-202411-p6|di-202410": {
-"short": 14,
-"truth_chars": 706,
-"held2": true,
-"misread": []
-},
-"di-202411-p7|di-202410": {
-"short": 4,
-"truth_chars": 5873,
-"held2": false,
-"misread": []
-},
-"di-202411-p4|di-202410": {
-"short": 179,
-"truth_chars": 1346,
-"held2": false,
-"misread": []
-},
-"di-202411-p3|di-202410": {
-"short": 187,
-"truth_chars": 1398,
-"held2": false,
-"misread": []
-},
-"di-202411-p8|di-202410": {
-"short": 5,
-"truth_chars": 5952,
-"held2": false,
-"misread": []
-},
-"di-202411-p9|di-202410": {
-"short": 84,
-"truth_chars": 2241,
-"held2": false,
-"misread": []
-},
-"di-202411-p10|di-202410": {
-"short": 84,
-"truth_chars": 1802,
-"held2": false,
-"misread": []
-},
-"di-202411-p11|di-202410": {
-"short": 84,
-"truth_chars": 1669,
-"held2": false,
-"misread": []
-},
-"di-202411-p12|di-202410": {
-"short": 268,
-"truth_chars": 1515,
-"held2": false,
-"misread": []
-},
-"di-202411-p5|di-202410": {
-"short": 115,
-"truth_chars": 1272,
-"held2": false,
-"misread": []
-},
-"di-202411-p13|di-202410": {
-"short": 34,
-"truth_chars": 652,
-"held2": true,
-"misread": []
-},
-"di-202411-p16|di-202410": {
-"short": 2,
-"truth_chars": 1470,
-"held2": false,
-"misread": []
-},
-"di-202411-p14|di-202410": {
-"short": 5,
-"truth_chars": 5042,
-"held2": false,
-"misread": []
-},
-"di-202411-p19|di-202410": {
-"short": 2,
-"truth_chars": 972,
-"held2": false,
-"misread": []
-},
-"di-202411-p17|di-202410": {
-"short": 10,
-"truth_chars": 1055,
-"held2": false,
-"misread": []
-},
-"di-202411-p18|di-202410": {
-"short": 19,
-"truth_chars": 1164,
-"held2": false,
-"misread": []
-},
-"di-202411-p20|di-202410": {
-"short": 1,
-"truth_chars": 1280,
-"held2": false,
-"misread": []
-},
-"di-202411-p21|di-202410": {
-"short": 18,
-"truth_chars": 2082,
-"held2": false,
-"misread": []
-},
-"di-202411-p22|di-202410": {
-"short": 2,
-"truth_chars": 2488,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p1|shouhi-202304": {
-"short": 6,
-"truth_chars": 174,
-"held2": false,
-"misread": []
-},
-"di-202411-p15|di-202410": {
-"short": 44,
-"truth_chars": 326,
-"held2": true,
-"misread": []
-},
-"di-202411-p23|di-202410": {
-"short": 35,
-"truth_chars": 1058,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p2|shouhi-202304": {
-"short": 1,
-"truth_chars": 643,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p3|shouhi-202304": {
-"short": 10,
-"truth_chars": 1083,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p4|shouhi-202304": {
-"short": 4,
-"truth_chars": 855,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p6|shouhi-202304": {
-"short": 64,
-"truth_chars": 1285,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p7|shouhi-202304": {
-"short": 80,
-"truth_chars": 1200,
-"held2": false,
-"misread": []
-},
-"di-202411-p24|di-202410": {
-"short": 5,
-"truth_chars": 3408,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p10|shouhi-202304": {
-"short": 8,
-"truth_chars": 1813,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p11|shouhi-202304": {
-"short": 2,
-"truth_chars": 1593,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p12|shouhi-202304": {
-"short": 4,
-"truth_chars": 1826,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p13|shouhi-202304": {
-"short": 17,
-"truth_chars": 1107,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p14|shouhi-202304": {
-"short": 1,
-"truth_chars": 626,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p15|shouhi-202304": {
-"short": 8,
-"truth_chars": 641,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p16|shouhi-202304": {
-"short": 1,
-"truth_chars": 840,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p17|shouhi-202304": {
-"short": 6,
-"truth_chars": 1149,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p18|shouhi-202304": {
-"short": 0,
-"truth_chars": 210,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p5|shouhi-202304": {
-"short": 6,
-"truth_chars": 790,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p8|shouhi-202304": {
-"short": 599,
-"truth_chars": 3309,
-"held2": false,
-"misread": []
-},
-"shouhi-202305-p9|shouhi-202304": {
-"short": 287,
-"truth_chars": 2579,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p3|maikin-202505": {
-"short": 2,
-"truth_chars": 350,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p4|maikin-202505": {
-"short": 12,
-"truth_chars": 291,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p6|maikin-202505": {
-"short": 14,
-"truth_chars": 487,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p5|maikin-202505": {
-"short": 10,
-"truth_chars": 779,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p8|maikin-202505": {
-"short": 3,
-"truth_chars": 2210,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p7|maikin-202505": {
-"short": 4,
-"truth_chars": 3247,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p9|maikin-202505": {
-"short": 75,
-"truth_chars": 2106,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p2|maikin-202505": {
-"short": 299,
-"truth_chars": 3078,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p11|maikin-202505": {
-"short": 0,
-"truth_chars": 2698,
-"held2": false,
-"misread": [
-[
-"1",
-null,
-[
-292.55,
-15.07,
-295.94,
-23.03
-]
-],
-[
-"1",
-null,
-[
-298.65,
-15.07,
-302.04,
-23.03
-]
-]
-]
-},
-"maikin-202506-p1|maikin-202505": {
-"short": 302,
-"truth_chars": 1268,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p12|maikin-202505": {
-"short": 29,
-"truth_chars": 1589,
-"held2": false,
-"misread": [
-[
-"1",
-null,
-[
-292.75,
-14.97,
-296.14,
-22.93
-]
-]
-]
-},
-"maikin-202506-p14|maikin-202505": {
-"short": 4,
-"truth_chars": 2174,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p13|maikin-202505": {
-"short": 2,
-"truth_chars": 3202,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p15|maikin-202505": {
-"short": 0,
-"truth_chars": 1862,
-"held2": false,
-"misread": [
-[
-"-",
-null,
-[
-279.78,
-18.9,
-284.98,
-19.39
-]
-],
-[
-"1",
-null,
-[
-292.76,
-14.97,
-296.18,
-23.0
-]
-],
-[
-"-",
-null,
-[
-309.78,
-18.9,
-314.98,
-19.39
-]
-]
-]
-},
-"maikin-202506-p16|maikin-202505": {
-"short": 1,
-"truth_chars": 1329,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p1|geppo-202504": {
-"short": 10,
-"truth_chars": 238,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p17|maikin-202505": {
-"short": 66,
-"truth_chars": 2692,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p3|geppo-202504": {
-"short": 35,
-"truth_chars": 871,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p4|geppo-202504": {
-"short": 20,
-"truth_chars": 988,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p2|geppo-202504": {
-"short": 93,
-"truth_chars": 1820,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p6|geppo-202504": {
-"short": 17,
-"truth_chars": 988,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p5|geppo-202504": {
-"short": 24,
-"truth_chars": 1057,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p7|geppo-202504": {
-"short": 8,
-"truth_chars": 1043,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p8|geppo-202504": {
-"short": 41,
-"truth_chars": 1014,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p9|geppo-202504": {
-"short": 38,
-"truth_chars": 1108,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p10|geppo-202504": {
-"short": 6,
-"truth_chars": 864,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p2|shuku-202601": {
-"short": 183,
-"truth_chars": 415,
-"held2": true,
-"misread": [
-[
-"ー",
-"2",
-[
-379.32,
-732.21,
-385.32,
-732.81
-]
-],
-[
-"ー",
-"2",
-[
-117.6,
-715.05,
-123.48,
-715.65
-]
-],
-[
-"ー",
-"3",
-[
-312.6,
-715.05,
-318.6,
-715.65
-]
-]
-]
-},
-"shuku-202603-p1|shuku-202601": {
-"short": 372,
-"truth_chars": 638,
-"held2": true,
-"misread": []
-},
-"shuku-202603-p3|shuku-202601": {
-"short": 278,
-"truth_chars": 2668,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p4|shuku-202601": {
-"short": 337,
-"truth_chars": 962,
-"held2": true,
-"misread": []
-},
-"shuku-202603-p7|shuku-202601": {
-"short": 27,
-"truth_chars": 41,
-"held2": true,
-"misread": []
-},
-"shuku-202603-p5|shuku-202601": {
-"short": 337,
-"truth_chars": 945,
-"held2": true,
-"misread": []
-},
-"shuku-202603-p6|shuku-202601": {
-"short": 313,
-"truth_chars": 1026,
-"held2": true,
-"misread": []
-},
-"shuku-202603-p8|shuku-202601": {
-"short": 388,
-"truth_chars": 1027,
-"held2": true,
-"misread": []
-},
-"shuku-202603-p9|shuku-202601": {
-"short": 195,
-"truth_chars": 3330,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p10|shuku-202601": {
-"short": 100,
-"truth_chars": 1765,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p11|shuku-202601": {
-"short": 42,
-"truth_chars": 296,
-"held2": false,
-"misread": []
-},
-"jinsui-202208-p1|jinsui-201910": {
-"short": 34,
-"truth_chars": 2502,
-"held2": false,
-"misread": []
-},
-"jinsui-202208-p2|jinsui-201910": {
-"short": 513,
-"truth_chars": 2902,
-"held2": false,
-"misread": []
-},
-"jinsui-202208-p4|jinsui-201910": {
-"short": 81,
-"truth_chars": 1207,
-"held2": false,
-"misread": []
-},
-"juchu-202409-p1|juchu-202404": {
-"short": 20,
-"truth_chars": 211,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p12|shuku-202601": {
-"short": 365,
-"truth_chars": 925,
-"held2": true,
-"misread": []
-},
-"juchu-202409-p2|juchu-202404": {
-"short": 0,
-"truth_chars": 1061,
-"held2": false,
-"misread": []
-},
-"juchu-202409-p3|juchu-202404": {
-"short": 20,
-"truth_chars": 874,
-"held2": false,
-"misread": []
-},
-"juchu-202409-p4|juchu-202404": {
-"short": 15,
-"truth_chars": 1327,
-"held2": false,
-"misread": []
-},
-"juchu-202409-p5|juchu-202404": {
-"short": 12,
-"truth_chars": 453,
-"held2": false,
-"misread": []
-},
-"juchu-202409-p7|juchu-202404": {
-"short": 17,
-"truth_chars": 1357,
-"held2": false,
-"misread": []
-},
-"juchu-202409-p6|juchu-202404": {
-"short": 19,
-"truth_chars": 842,
-"held2": false,
-"misread": []
-},
-"juchu-202409-p9|juchu-202404": {
-"short": 28,
-"truth_chars": 824,
-"held2": false,
-"misread": []
-},
-"jinsui-202208-p3|jinsui-201910": {
-"short": 1265,
-"truth_chars": 3595,
-"held2": true,
-"misread": []
-},
-"juchu-202409-p8|juchu-202404": {
-"short": 23,
-"truth_chars": 362,
-"held2": false,
-"misread": []
-},
-"juchu-202409-p11|juchu-202404": {
-"short": 5,
-"truth_chars": 738,
-"held2": false,
-"misread": []
-},
-"juchu-202409-p10|juchu-202404": {
-"short": 26,
-"truth_chars": 1025,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p2|gdp-202503": {
-"short": 301,
-"truth_chars": 1758,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p1|gdp-202503": {
-"short": 851,
-"truth_chars": 2184,
-"held2": true,
-"misread": []
-},
-"gdp-202603-p3|gdp-202503": {
-"short": 408,
-"truth_chars": 1810,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p10|maikin-202505": {
-"short": 72,
-"truth_chars": 2633,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p4|gdp-202503": {
-"short": 438,
-"truth_chars": 1547,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p7|gdp-202503": {
-"short": 94,
-"truth_chars": 2086,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p8|gdp-202503": {
-"short": 201,
-"truth_chars": 1807,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p6|gdp-202503": {
-"short": 248,
-"truth_chars": 2148,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p10|gdp-202503": {
-"short": 197,
-"truth_chars": 1728,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p9|gdp-202503": {
-"short": 300,
-"truth_chars": 2062,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p5|gdp-202503": {
-"short": 497,
-"truth_chars": 2457,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p14|gdp-202503": {
-"short": 165,
-"truth_chars": 1858,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p12|gdp-202503": {
-"short": 405,
-"truth_chars": 2007,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p13|gdp-202503": {
-"short": 407,
-"truth_chars": 2011,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p11|gdp-202503": {
-"short": 333,
-"truth_chars": 2352,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p18|gdp-202503": {
-"short": 73,
-"truth_chars": 291,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p15|gdp-202503": {
-"short": 66,
-"truth_chars": 772,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p17|gdp-202503": {
-"short": 127,
-"truth_chars": 799,
-"held2": false,
-"misread": []
-},
-"jiko-202506-p1|jiko-202606": {
-"short": 78,
-"truth_chars": 743,
-"held2": false,
-"misread": []
-},
-"jiko-202506-p2|jiko-202606": {
-"short": 226,
-"truth_chars": 630,
-"held2": true,
-"misread": []
-},
-"gdp-202603-p16|gdp-202503": {
-"short": 156,
-"truth_chars": 1015,
-"held2": false,
-"misread": []
-},
-"jiko-202506-p3|jiko-202606": {
-"short": 199,
-"truth_chars": 867,
-"held2": true,
-"misread": []
-},
-"jiko-202506-p4|jiko-202606": {
-"short": 286,
-"truth_chars": 918,
-"held2": true,
-"misread": []
-},
-"jiko-202506-p6|jiko-202606": {
-"short": 130,
-"truth_chars": 777,
-"held2": false,
-"misread": []
-},
-"jiko-202506-p5|jiko-202606": {
-"short": 162,
-"truth_chars": 633,
-"held2": true,
-"misread": []
-},
-"jiko-202506-p9|jiko-202606": {
-"short": 59,
-"truth_chars": 783,
-"held2": false,
-"misread": []
-},
-"jiko-202506-p8|jiko-202606": {
-"short": 115,
-"truth_chars": 624,
-"held2": false,
-"misread": []
-},
-"kanko-202602-p2|kanko-202603": {
-"short": 41,
-"truth_chars": 1473,
-"held2": false,
-"misread": []
-},
-"jiko-202506-p7|jiko-202606": {
-"short": 151,
-"truth_chars": 996,
-"held2": false,
-"misread": []
-},
-"kanko-202602-p3|kanko-202603": {
-"short": 24,
-"truth_chars": 1639,
-"held2": false,
-"misread": []
-},
-"kanko-202602-p5|kanko-202603": {
-"short": 40,
-"truth_chars": 851,
-"held2": false,
-"misread": []
-},
-"minkan-202602-p1|minkan-202603": {
-"short": 256,
-"truth_chars": 1195,
-"held2": false,
-"misread": []
-},
-"kanko-202602-p4|kanko-202603": {
-"short": 25,
-"truth_chars": 3463,
-"held2": false,
-"misread": []
-},
-"minkan-202602-p2|minkan-202603": {
-"short": 2,
-"truth_chars": 1836,
-"held2": false,
-"misread": []
-},
-"minkan-202602-p4|minkan-202603": {
-"short": 6,
-"truth_chars": 1011,
-"held2": false,
-"misread": []
-},
-"minkan-202602-p3|minkan-202603": {
-"short": 5,
-"truth_chars": 739,
-"held2": false,
-"misread": []
-},
-"kanko-202602-p1|kanko-202603": {
-"short": 252,
-"truth_chars": 1302,
-"held2": false,
-"misread": []
-},
-"minkan-202602-p5|minkan-202603": {
-"short": 166,
-"truth_chars": 693,
-"held2": false,
-"misread": []
-},
-"bos-202602-p2|bos-202603": {
-"short": 15,
-"truth_chars": 818,
-"held2": false,
-"misread": []
-},
-"bos-202602-p1|bos-202603": {
-"short": 49,
-"truth_chars": 751,
-"held2": false,
-"misread": []
-},
-"bos-202602-p3|bos-202603": {
-"short": 14,
-"truth_chars": 585,
-"held2": false,
-"misread": []
-},
-"bos-202602-p4|bos-202603": {
-"short": 33,
-"truth_chars": 732,
-"held2": false,
-"misread": []
-},
-"bos-202602-p6|bos-202603": {
-"short": 39,
-"truth_chars": 1197,
-"held2": false,
-"misread": []
-},
-"bos-202602-p7|bos-202603": {
-"short": 485,
-"truth_chars": 2093,
-"held2": false,
-"misread": []
-},
-"kanko-202602-p6|kanko-202603": {
-"short": 145,
-"truth_chars": 811,
-"held2": false,
-"misread": []
-},
-"bos-202602-p10|bos-202603": {
-"short": 15,
-"truth_chars": 2163,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p1|kencha-202609": {
-"short": 5,
-"truth_chars": 239,
-"held2": false,
-"misread": []
-},
-"bos-202602-p9|bos-202603": {
-"short": 842,
-"truth_chars": 1716,
-"held2": true,
-"misread": []
-},
-"bos-202602-p8|bos-202603": {
-"short": 776,
-"truth_chars": 2108,
-"held2": true,
-"misread": []
-},
-"bos-202602-p5|bos-202603": {
-"short": 335,
-"truth_chars": 857,
-"held2": true,
-"misread": []
-},
-"kencha-202610-p3|kencha-202609": {
-"short": 12,
-"truth_chars": 571,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p2|kencha-202609": {
-"short": 8,
-"truth_chars": 686,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p5|kencha-202609": {
-"short": 84,
-"truth_chars": 1606,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p6|kencha-202609": {
-"short": 216,
-"truth_chars": 3191,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p8|kencha-202609": {
-"short": 7,
-"truth_chars": 627,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p4|kencha-202609": {
-"short": 16,
-"truth_chars": 2169,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p7|kencha-202609": {
-"short": 1,
-"truth_chars": 3550,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p11|kencha-202609": {
-"short": 7,
-"truth_chars": 1242,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p12|kencha-202609": {
-"short": 12,
-"truth_chars": 1274,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p10|kencha-202609": {
-"short": 116,
-"truth_chars": 2231,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p9|kencha-202609": {
-"short": 134,
-"truth_chars": 2981,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p13|kencha-202609": {
-"short": 14,
-"truth_chars": 1537,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p14|kencha-202609": {
-"short": 4,
-"truth_chars": 2537,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p16|kencha-202609": {
-"short": 69,
-"truth_chars": 1005,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p15|kencha-202609": {
-"short": 18,
-"truth_chars": 3769,
-"held2": false,
-"misread": []
-},
-"roudou-202002-p2|roudou-202103": {
-"short": 125,
-"truth_chars": 1580,
-"held2": false,
-"misread": []
-},
-"roudou-202002-p3|roudou-202103": {
-"short": 192,
-"truth_chars": 1633,
-"held2": false,
-"misread": []
-},
-"roudou-202002-p4|roudou-202103": {
-"short": 184,
-"truth_chars": 1386,
-"held2": false,
-"misread": []
-},
-"roudou-202002-p5|roudou-202103": {
-"short": 194,
-"truth_chars": 1412,
-"held2": false,
-"misread": []
-},
-"roudou-202002-p1|roudou-202103": {
-"short": 219,
-"truth_chars": 1724,
-"held2": false,
-"misread": []
-}
+"di-202411-p1|di-202410": {"short":34,"truth_chars":209,"held2":false,"misread":[]},
+"di-202411-p2|di-202410": {"short":16,"truth_chars":1120,"held2":false,"misread":[]},
+"di-202411-p6|di-202410": {"short":14,"truth_chars":706,"held2":true,"misread":[]},
+"di-202411-p7|di-202410": {"short":4,"truth_chars":5873,"held2":false,"misread":[]},
+"di-202411-p4|di-202410": {"short":179,"truth_chars":1346,"held2":false,"misread":[]},
+"di-202411-p3|di-202410": {"short":187,"truth_chars":1398,"held2":false,"misread":[]},
+"di-202411-p8|di-202410": {"short":5,"truth_chars":5952,"held2":false,"misread":[]},
+"di-202411-p9|di-202410": {"short":84,"truth_chars":2241,"held2":false,"misread":[]},
+"di-202411-p10|di-202410": {"short":84,"truth_chars":1802,"held2":false,"misread":[]},
+"di-202411-p11|di-202410": {"short":84,"truth_chars":1669,"held2":false,"misread":[]},
+"di-202411-p12|di-202410": {"short":268,"truth_chars":1515,"held2":false,"misread":[]},
+"di-202411-p5|di-202410": {"short":115,"truth_chars":1272,"held2":false,"misread":[]},
+"di-202411-p13|di-202410": {"short":34,"truth_chars":652,"held2":true,"misread":[]},
+"di-202411-p16|di-202410": {"short":2,"truth_chars":1470,"held2":false,"misread":[]},
+"di-202411-p14|di-202410": {"short":5,"truth_chars":5042,"held2":false,"misread":[]},
+"di-202411-p19|di-202410": {"short":2,"truth_chars":972,"held2":false,"misread":[]},
+"di-202411-p17|di-202410": {"short":10,"truth_chars":1055,"held2":false,"misread":[]},
+"di-202411-p18|di-202410": {"short":19,"truth_chars":1164,"held2":false,"misread":[]},
+"di-202411-p20|di-202410": {"short":1,"truth_chars":1280,"held2":false,"misread":[]},
+"di-202411-p21|di-202410": {"short":18,"truth_chars":2082,"held2":false,"misread":[]},
+"di-202411-p22|di-202410": {"short":2,"truth_chars":2488,"held2":false,"misread":[]},
+"shouhi-202305-p1|shouhi-202304": {"short":6,"truth_chars":174,"held2":false,"misread":[]},
+"di-202411-p15|di-202410": {"short":44,"truth_chars":326,"held2":true,"misread":[]},
+"di-202411-p23|di-202410": {"short":35,"truth_chars":1058,"held2":false,"misread":[]},
+"shouhi-202305-p2|shouhi-202304": {"short":1,"truth_chars":643,"held2":false,"misread":[]},
+"shouhi-202305-p3|shouhi-202304": {"short":10,"truth_chars":1083,"held2":false,"misread":[]},
+"shouhi-202305-p4|shouhi-202304": {"short":4,"truth_chars":855,"held2":false,"misread":[]},
+"shouhi-202305-p6|shouhi-202304": {"short":64,"truth_chars":1285,"held2":false,"misread":[]},
+"shouhi-202305-p7|shouhi-202304": {"short":80,"truth_chars":1200,"held2":false,"misread":[]},
+"di-202411-p24|di-202410": {"short":5,"truth_chars":3408,"held2":false,"misread":[]},
+"shouhi-202305-p10|shouhi-202304": {"short":8,"truth_chars":1813,"held2":false,"misread":[]},
+"shouhi-202305-p11|shouhi-202304": {"short":2,"truth_chars":1593,"held2":false,"misread":[]},
+"shouhi-202305-p12|shouhi-202304": {"short":4,"truth_chars":1826,"held2":false,"misread":[]},
+"shouhi-202305-p13|shouhi-202304": {"short":17,"truth_chars":1107,"held2":false,"misread":[]},
+"shouhi-202305-p14|shouhi-202304": {"short":1,"truth_chars":626,"held2":false,"misread":[]},
+"shouhi-202305-p15|shouhi-202304": {"short":8,"truth_chars":641,"held2":false,"misread":[]},
+"shouhi-202305-p16|shouhi-202304": {"short":1,"truth_chars":840,"held2":false,"misread":[]},
+"shouhi-202305-p17|shouhi-202304": {"short":6,"truth_chars":1149,"held2":false,"misread":[]},
+"shouhi-202305-p18|shouhi-202304": {"short":0,"truth_chars":210,"held2":false,"misread":[]},
+"shouhi-202305-p5|shouhi-202304": {"short":6,"truth_chars":790,"held2":false,"misread":[]},
+"shouhi-202305-p8|shouhi-202304": {"short":599,"truth_chars":3309,"held2":false,"misread":[]},
+"shouhi-202305-p9|shouhi-202304": {"short":287,"truth_chars":2579,"held2":false,"misread":[]},
+"maikin-202506-p3|maikin-202505": {"short":2,"truth_chars":350,"held2":false,"misread":[]},
+"maikin-202506-p4|maikin-202505": {"short":12,"truth_chars":291,"held2":false,"misread":[]},
+"maikin-202506-p6|maikin-202505": {"short":14,"truth_chars":487,"held2":false,"misread":[]},
+"maikin-202506-p5|maikin-202505": {"short":10,"truth_chars":779,"held2":false,"misread":[]},
+"maikin-202506-p8|maikin-202505": {"short":3,"truth_chars":2210,"held2":false,"misread":[]},
+"maikin-202506-p7|maikin-202505": {"short":4,"truth_chars":3247,"held2":false,"misread":[]},
+"maikin-202506-p9|maikin-202505": {"short":75,"truth_chars":2106,"held2":false,"misread":[]},
+"maikin-202506-p2|maikin-202505": {"short":299,"truth_chars":3078,"held2":false,"misread":[]},
+"maikin-202506-p11|maikin-202505": {"short":0,"truth_chars":2698,"held2":false,"misread":[["1",null,[292.55,15.07,295.94,23.03]],["1",null,[298.65,15.07,302.04,23.03]]]},
+"maikin-202506-p1|maikin-202505": {"short":302,"truth_chars":1268,"held2":false,"misread":[]},
+"maikin-202506-p12|maikin-202505": {"short":29,"truth_chars":1589,"held2":false,"misread":[["1",null,[292.75,14.97,296.14,22.93]]]},
+"maikin-202506-p14|maikin-202505": {"short":4,"truth_chars":2174,"held2":false,"misread":[]},
+"maikin-202506-p13|maikin-202505": {"short":2,"truth_chars":3202,"held2":false,"misread":[]},
+"maikin-202506-p15|maikin-202505": {"short":0,"truth_chars":1862,"held2":false,"misread":[["-",null,[279.78,18.9,284.98,19.39]],["1",null,[292.76,14.97,296.18,23.0]],["-",null,[309.78,18.9,314.98,19.39]]]},
+"maikin-202506-p16|maikin-202505": {"short":1,"truth_chars":1329,"held2":false,"misread":[]},
+"geppo-202508-p1|geppo-202504": {"short":10,"truth_chars":238,"held2":false,"misread":[]},
+"maikin-202506-p17|maikin-202505": {"short":66,"truth_chars":2692,"held2":false,"misread":[]},
+"geppo-202508-p3|geppo-202504": {"short":35,"truth_chars":871,"held2":false,"misread":[]},
+"geppo-202508-p4|geppo-202504": {"short":20,"truth_chars":988,"held2":false,"misread":[]},
+"geppo-202508-p2|geppo-202504": {"short":93,"truth_chars":1820,"held2":false,"misread":[]},
+"geppo-202508-p6|geppo-202504": {"short":17,"truth_chars":988,"held2":false,"misread":[]},
+"geppo-202508-p5|geppo-202504": {"short":24,"truth_chars":1057,"held2":false,"misread":[]},
+"geppo-202508-p7|geppo-202504": {"short":8,"truth_chars":1043,"held2":false,"misread":[]},
+"geppo-202508-p8|geppo-202504": {"short":41,"truth_chars":1014,"held2":false,"misread":[]},
+"geppo-202508-p9|geppo-202504": {"short":38,"truth_chars":1108,"held2":false,"misread":[]},
+"geppo-202508-p10|geppo-202504": {"short":6,"truth_chars":864,"held2":false,"misread":[]},
+"shuku-202603-p2|shuku-202601": {"short":183,"truth_chars":415,"held2":true,"misread":[["ー","2",[379.32,732.21,385.32,732.81]],["ー","2",[117.6,715.05,123.48,715.65]],["ー","3",[312.6,715.05,318.6,715.65]]]},
+"shuku-202603-p1|shuku-202601": {"short":372,"truth_chars":638,"held2":true,"misread":[]},
+"shuku-202603-p3|shuku-202601": {"short":278,"truth_chars":2668,"held2":false,"misread":[]},
+"shuku-202603-p4|shuku-202601": {"short":337,"truth_chars":962,"held2":true,"misread":[]},
+"shuku-202603-p7|shuku-202601": {"short":27,"truth_chars":41,"held2":true,"misread":[]},
+"shuku-202603-p5|shuku-202601": {"short":337,"truth_chars":945,"held2":true,"misread":[]},
+"shuku-202603-p6|shuku-202601": {"short":313,"truth_chars":1026,"held2":true,"misread":[]},
+"shuku-202603-p8|shuku-202601": {"short":388,"truth_chars":1027,"held2":true,"misread":[]},
+"shuku-202603-p9|shuku-202601": {"short":195,"truth_chars":3330,"held2":false,"misread":[]},
+"shuku-202603-p10|shuku-202601": {"short":100,"truth_chars":1765,"held2":false,"misread":[]},
+"shuku-202603-p11|shuku-202601": {"short":42,"truth_chars":296,"held2":false,"misread":[]},
+"jinsui-202208-p1|jinsui-201910": {"short":34,"truth_chars":2502,"held2":false,"misread":[]},
+"jinsui-202208-p2|jinsui-201910": {"short":513,"truth_chars":2902,"held2":false,"misread":[]},
+"jinsui-202208-p4|jinsui-201910": {"short":81,"truth_chars":1207,"held2":false,"misread":[]},
+"juchu-202409-p1|juchu-202404": {"short":20,"truth_chars":211,"held2":false,"misread":[]},
+"shuku-202603-p12|shuku-202601": {"short":365,"truth_chars":925,"held2":true,"misread":[]},
+"juchu-202409-p2|juchu-202404": {"short":0,"truth_chars":1061,"held2":false,"misread":[]},
+"juchu-202409-p3|juchu-202404": {"short":20,"truth_chars":874,"held2":false,"misread":[]},
+"juchu-202409-p4|juchu-202404": {"short":15,"truth_chars":1327,"held2":false,"misread":[]},
+"juchu-202409-p5|juchu-202404": {"short":12,"truth_chars":453,"held2":false,"misread":[]},
+"juchu-202409-p7|juchu-202404": {"short":17,"truth_chars":1357,"held2":false,"misread":[]},
+"juchu-202409-p6|juchu-202404": {"short":19,"truth_chars":842,"held2":false,"misread":[]},
+"juchu-202409-p9|juchu-202404": {"short":28,"truth_chars":824,"held2":false,"misread":[]},
+"jinsui-202208-p3|jinsui-201910": {"short":1265,"truth_chars":3595,"held2":true,"misread":[]},
+"juchu-202409-p8|juchu-202404": {"short":23,"truth_chars":362,"held2":false,"misread":[]},
+"juchu-202409-p11|juchu-202404": {"short":5,"truth_chars":738,"held2":false,"misread":[]},
+"juchu-202409-p10|juchu-202404": {"short":26,"truth_chars":1025,"held2":false,"misread":[]},
+"gdp-202603-p2|gdp-202503": {"short":301,"truth_chars":1758,"held2":false,"misread":[]},
+"gdp-202603-p1|gdp-202503": {"short":851,"truth_chars":2184,"held2":true,"misread":[]},
+"gdp-202603-p3|gdp-202503": {"short":408,"truth_chars":1810,"held2":false,"misread":[]},
+"maikin-202506-p10|maikin-202505": {"short":72,"truth_chars":2633,"held2":false,"misread":[]},
+"gdp-202603-p4|gdp-202503": {"short":438,"truth_chars":1547,"held2":false,"misread":[]},
+"gdp-202603-p7|gdp-202503": {"short":94,"truth_chars":2086,"held2":false,"misread":[]},
+"gdp-202603-p8|gdp-202503": {"short":201,"truth_chars":1807,"held2":false,"misread":[]},
+"gdp-202603-p6|gdp-202503": {"short":248,"truth_chars":2148,"held2":false,"misread":[]},
+"gdp-202603-p10|gdp-202503": {"short":197,"truth_chars":1728,"held2":false,"misread":[]},
+"gdp-202603-p9|gdp-202503": {"short":300,"truth_chars":2062,"held2":false,"misread":[]},
+"gdp-202603-p5|gdp-202503": {"short":497,"truth_chars":2457,"held2":false,"misread":[]},
+"gdp-202603-p14|gdp-202503": {"short":165,"truth_chars":1858,"held2":false,"misread":[]},
+"gdp-202603-p12|gdp-202503": {"short":405,"truth_chars":2007,"held2":false,"misread":[]},
+"gdp-202603-p13|gdp-202503": {"short":407,"truth_chars":2011,"held2":false,"misread":[]},
+"gdp-202603-p11|gdp-202503": {"short":333,"truth_chars":2352,"held2":false,"misread":[]},
+"gdp-202603-p18|gdp-202503": {"short":73,"truth_chars":291,"held2":false,"misread":[]},
+"gdp-202603-p15|gdp-202503": {"short":66,"truth_chars":772,"held2":false,"misread":[]},
+"gdp-202603-p17|gdp-202503": {"short":127,"truth_chars":799,"held2":false,"misread":[]},
+"jiko-202506-p1|jiko-202606": {"short":78,"truth_chars":743,"held2":false,"misread":[]},
+"jiko-202506-p2|jiko-202606": {"short":226,"truth_chars":630,"held2":true,"misread":[]},
+"gdp-202603-p16|gdp-202503": {"short":156,"truth_chars":1015,"held2":false,"misread":[]},
+"jiko-202506-p3|jiko-202606": {"short":199,"truth_chars":867,"held2":true,"misread":[]},
+"jiko-202506-p4|jiko-202606": {"short":286,"truth_chars":918,"held2":true,"misread":[]},
+"jiko-202506-p6|jiko-202606": {"short":130,"truth_chars":777,"held2":false,"misread":[]},
+"jiko-202506-p5|jiko-202606": {"short":162,"truth_chars":633,"held2":true,"misread":[]},
+"jiko-202506-p9|jiko-202606": {"short":59,"truth_chars":783,"held2":false,"misread":[]},
+"jiko-202506-p8|jiko-202606": {"short":115,"truth_chars":624,"held2":false,"misread":[]},
+"kanko-202602-p2|kanko-202603": {"short":41,"truth_chars":1473,"held2":false,"misread":[]},
+"jiko-202506-p7|jiko-202606": {"short":151,"truth_chars":996,"held2":false,"misread":[]},
+"kanko-202602-p3|kanko-202603": {"short":24,"truth_chars":1639,"held2":false,"misread":[]},
+"kanko-202602-p5|kanko-202603": {"short":40,"truth_chars":851,"held2":false,"misread":[]},
+"minkan-202602-p1|minkan-202603": {"short":256,"truth_chars":1195,"held2":false,"misread":[]},
+"kanko-202602-p4|kanko-202603": {"short":25,"truth_chars":3463,"held2":false,"misread":[]},
+"minkan-202602-p2|minkan-202603": {"short":2,"truth_chars":1836,"held2":false,"misread":[]},
+"minkan-202602-p4|minkan-202603": {"short":6,"truth_chars":1011,"held2":false,"misread":[]},
+"minkan-202602-p3|minkan-202603": {"short":5,"truth_chars":739,"held2":false,"misread":[]},
+"kanko-202602-p1|kanko-202603": {"short":252,"truth_chars":1302,"held2":false,"misread":[]},
+"minkan-202602-p5|minkan-202603": {"short":166,"truth_chars":693,"held2":false,"misread":[]},
+"bos-202602-p2|bos-202603": {"short":15,"truth_chars":818,"held2":false,"misread":[]},
+"bos-202602-p1|bos-202603": {"short":49,"truth_chars":751,"held2":false,"misread":[]},
+"bos-202602-p3|bos-202603": {"short":14,"truth_chars":585,"held2":false,"misread":[]},
+"bos-202602-p4|bos-202603": {"short":33,"truth_chars":732,"held2":false,"misread":[]},
+"bos-202602-p6|bos-202603": {"short":39,"truth_chars":1197,"held2":false,"misread":[]},
+"bos-202602-p7|bos-202603": {"short":485,"truth_chars":2093,"held2":false,"misread":[]},
+"kanko-202602-p6|kanko-202603": {"short":145,"truth_chars":811,"held2":false,"misread":[]},
+"bos-202602-p10|bos-202603": {"short":15,"truth_chars":2163,"held2":false,"misread":[]},
+"kencha-202610-p1|kencha-202609": {"short":5,"truth_chars":239,"held2":false,"misread":[]},
+"bos-202602-p9|bos-202603": {"short":842,"truth_chars":1716,"held2":true,"misread":[]},
+"bos-202602-p8|bos-202603": {"short":776,"truth_chars":2108,"held2":true,"misread":[]},
+"bos-202602-p5|bos-202603": {"short":335,"truth_chars":857,"held2":true,"misread":[]},
+"kencha-202610-p3|kencha-202609": {"short":12,"truth_chars":571,"held2":false,"misread":[]},
+"kencha-202610-p2|kencha-202609": {"short":8,"truth_chars":686,"held2":false,"misread":[]},
+"kencha-202610-p5|kencha-202609": {"short":84,"truth_chars":1606,"held2":false,"misread":[]},
+"kencha-202610-p6|kencha-202609": {"short":216,"truth_chars":3191,"held2":false,"misread":[]},
+"kencha-202610-p8|kencha-202609": {"short":7,"truth_chars":627,"held2":false,"misread":[]},
+"kencha-202610-p4|kencha-202609": {"short":16,"truth_chars":2169,"held2":false,"misread":[]},
+"kencha-202610-p7|kencha-202609": {"short":1,"truth_chars":3550,"held2":false,"misread":[]},
+"kencha-202610-p11|kencha-202609": {"short":7,"truth_chars":1242,"held2":false,"misread":[]},
+"kencha-202610-p12|kencha-202609": {"short":12,"truth_chars":1274,"held2":false,"misread":[]},
+"kencha-202610-p10|kencha-202609": {"short":116,"truth_chars":2231,"held2":false,"misread":[]},
+"kencha-202610-p9|kencha-202609": {"short":134,"truth_chars":2981,"held2":false,"misread":[]},
+"kencha-202610-p13|kencha-202609": {"short":14,"truth_chars":1537,"held2":false,"misread":[]},
+"kencha-202610-p14|kencha-202609": {"short":4,"truth_chars":2537,"held2":false,"misread":[]},
+"kencha-202610-p16|kencha-202609": {"short":69,"truth_chars":1005,"held2":false,"misread":[]},
+"kencha-202610-p15|kencha-202609": {"short":18,"truth_chars":3769,"held2":false,"misread":[]},
+"roudou-202002-p2|roudou-202103": {"short":125,"truth_chars":1580,"held2":false,"misread":[]},
+"roudou-202002-p3|roudou-202103": {"short":192,"truth_chars":1633,"held2":false,"misread":[]},
+"roudou-202002-p4|roudou-202103": {"short":184,"truth_chars":1386,"held2":false,"misread":[]},
+"roudou-202002-p5|roudou-202103": {"short":194,"truth_chars":1412,"held2":false,"misread":[]},
+"roudou-202002-p1|roudou-202103": {"short":219,"truth_chars":1724,"held2":false,"misread":[]}
 },
 "two issues, standard": {
-"jinsui-202208-p1|jinsui-201910+jinsui-202005": {
-"short": 34,
-"truth_chars": 2502,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p1|geppo-202504+geppo-202507": {
-"short": 4,
-"truth_chars": 238,
-"held2": false,
-"misread": []
-},
-"jinsui-202208-p4|jinsui-201910+jinsui-202005": {
-"short": 84,
-"truth_chars": 1207,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p3|geppo-202504+geppo-202507": {
-"short": 2,
-"truth_chars": 871,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p2|geppo-202504+geppo-202507": {
-"short": 22,
-"truth_chars": 1820,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p4|geppo-202504+geppo-202507": {
-"short": 17,
-"truth_chars": 988,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p5|geppo-202504+geppo-202507": {
-"short": 17,
-"truth_chars": 1057,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p6|geppo-202504+geppo-202507": {
-"short": 13,
-"truth_chars": 988,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p7|geppo-202504+geppo-202507": {
-"short": 8,
-"truth_chars": 1043,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p8|geppo-202504+geppo-202507": {
-"short": 21,
-"truth_chars": 1014,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p9|geppo-202504+geppo-202507": {
-"short": 37,
-"truth_chars": 1108,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p10|geppo-202504+geppo-202507": {
-"short": 6,
-"truth_chars": 864,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p2|shuku-202601+shuku-202602": {
-"short": 14,
-"truth_chars": 415,
-"held2": false,
-"misread": [
-[
-"ー",
-"2",
-[
-117.6,
-715.05,
-123.48,
-715.65
-]
-]
-]
-},
-"shuku-202603-p1|shuku-202601+shuku-202602": {
-"short": 14,
-"truth_chars": 638,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p4|shuku-202601+shuku-202602": {
-"short": 12,
-"truth_chars": 962,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p3|shuku-202601+shuku-202602": {
-"short": 16,
-"truth_chars": 2668,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p5|shuku-202601+shuku-202602": {
-"short": 8,
-"truth_chars": 945,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p7|shuku-202601+shuku-202602": {
-"short": 0,
-"truth_chars": 41,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p8|shuku-202601+shuku-202602": {
-"short": 25,
-"truth_chars": 1027,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p6|shuku-202601+shuku-202602": {
-"short": 16,
-"truth_chars": 1026,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p10|shuku-202601+shuku-202602": {
-"short": 9,
-"truth_chars": 1765,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p11|shuku-202601+shuku-202602": {
-"short": 10,
-"truth_chars": 296,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p12|shuku-202601+shuku-202602": {
-"short": 6,
-"truth_chars": 925,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p9|shuku-202601+shuku-202602": {
-"short": 6,
-"truth_chars": 3330,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p1|kencha-202609+kencha-202611": {
-"short": 2,
-"truth_chars": 239,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p2|kencha-202609+kencha-202611": {
-"short": 5,
-"truth_chars": 686,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p3|kencha-202609+kencha-202611": {
-"short": 12,
-"truth_chars": 571,
-"held2": false,
-"misread": []
-},
-"jinsui-202208-p3|jinsui-201910+jinsui-202005": {
-"short": 756,
-"truth_chars": 3595,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p5|kencha-202609+kencha-202611": {
-"short": 84,
-"truth_chars": 1606,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p4|kencha-202609+kencha-202611": {
-"short": 16,
-"truth_chars": 2169,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p8|kencha-202609+kencha-202611": {
-"short": 6,
-"truth_chars": 627,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p6|kencha-202609+kencha-202611": {
-"short": 216,
-"truth_chars": 3191,
-"held2": false,
-"misread": []
-},
-"jinsui-202208-p2|jinsui-201910+jinsui-202005": {
-"short": 395,
-"truth_chars": 2902,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p7|kencha-202609+kencha-202611": {
-"short": 1,
-"truth_chars": 3550,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p11|kencha-202609+kencha-202611": {
-"short": 7,
-"truth_chars": 1242,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p10|kencha-202609+kencha-202611": {
-"short": 116,
-"truth_chars": 2231,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p9|kencha-202609+kencha-202611": {
-"short": 134,
-"truth_chars": 2981,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p12|kencha-202609+kencha-202611": {
-"short": 12,
-"truth_chars": 1274,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p13|kencha-202609+kencha-202611": {
-"short": 14,
-"truth_chars": 1537,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p14|kencha-202609+kencha-202611": {
-"short": 4,
-"truth_chars": 2537,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p16|kencha-202609+kencha-202611": {
-"short": 56,
-"truth_chars": 1005,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p15|kencha-202609+kencha-202611": {
-"short": 18,
-"truth_chars": 3769,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p4|gdp-202503+gdp-202602": {
-"short": 397,
-"truth_chars": 1547,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p3|gdp-202503+gdp-202602": {
-"short": 232,
-"truth_chars": 1810,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p2|gdp-202503+gdp-202602": {
-"short": 314,
-"truth_chars": 1758,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p7|gdp-202503+gdp-202602": {
-"short": 103,
-"truth_chars": 2086,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p8|gdp-202503+gdp-202602": {
-"short": 194,
-"truth_chars": 1807,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p6|gdp-202503+gdp-202602": {
-"short": 228,
-"truth_chars": 2148,
-"held2": false,
-"misread": [
-[
-"0",
-"O",
-[
-207.57,
-770.5,
-211.25,
-777.06
-]
-]
-]
-},
-"gdp-202603-p5|gdp-202503+gdp-202602": {
-"short": 374,
-"truth_chars": 2457,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p1|gdp-202503+gdp-202602": {
-"short": 708,
-"truth_chars": 2184,
-"held2": true,
-"misread": []
-},
-"kanko-202602-p2|kanko-202603+kanko-202601": {
-"short": 33,
-"truth_chars": 1473,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p9|gdp-202503+gdp-202602": {
-"short": 267,
-"truth_chars": 2062,
-"held2": false,
-"misread": []
-},
-"kanko-202602-p3|kanko-202603+kanko-202601": {
-"short": 24,
-"truth_chars": 1639,
-"held2": false,
-"misread": []
-},
-"kanko-202602-p5|kanko-202603+kanko-202601": {
-"short": 60,
-"truth_chars": 851,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p10|gdp-202503+gdp-202602": {
-"short": 121,
-"truth_chars": 1728,
-"held2": false,
-"misread": []
-},
-"kanko-202602-p4|kanko-202603+kanko-202601": {
-"short": 23,
-"truth_chars": 3463,
-"held2": false,
-"misread": []
-},
-"minkan-202602-p2|minkan-202603+minkan-202601": {
-"short": 1,
-"truth_chars": 1836,
-"held2": false,
-"misread": []
-},
-"minkan-202602-p1|minkan-202603+minkan-202601": {
-"short": 260,
-"truth_chars": 1195,
-"held2": false,
-"misread": []
-},
-"minkan-202602-p3|minkan-202603+minkan-202601": {
-"short": 12,
-"truth_chars": 739,
-"held2": false,
-"misread": []
-},
-"minkan-202602-p4|minkan-202603+minkan-202601": {
-"short": 11,
-"truth_chars": 1011,
-"held2": false,
-"misread": []
-},
-"minkan-202602-p5|minkan-202603+minkan-202601": {
-"short": 177,
-"truth_chars": 693,
-"held2": false,
-"misread": []
-},
-"bos-202602-p2|bos-202603+bos-202601": {
-"short": 12,
-"truth_chars": 818,
-"held2": false,
-"misread": []
-},
-"bos-202602-p1|bos-202603+bos-202601": {
-"short": 30,
-"truth_chars": 751,
-"held2": false,
-"misread": []
-},
-"bos-202602-p3|bos-202603+bos-202601": {
-"short": 10,
-"truth_chars": 585,
-"held2": false,
-"misread": []
-},
-"kanko-202602-p1|kanko-202603+kanko-202601": {
-"short": 184,
-"truth_chars": 1302,
-"held2": false,
-"misread": []
-},
-"bos-202602-p4|bos-202603+bos-202601": {
-"short": 17,
-"truth_chars": 732,
-"held2": false,
-"misread": []
-},
-"bos-202602-p7|bos-202603+bos-202601": {
-"short": 690,
-"truth_chars": 2093,
-"held2": true,
-"misread": []
-},
-"bos-202602-p6|bos-202603+bos-202601": {
-"short": 46,
-"truth_chars": 1197,
-"held2": false,
-"misread": []
-},
-"bos-202602-p8|bos-202603+bos-202601": {
-"short": 690,
-"truth_chars": 2108,
-"held2": true,
-"misread": []
-},
-"kanko-202602-p6|kanko-202603+kanko-202601": {
-"short": 86,
-"truth_chars": 811,
-"held2": false,
-"misread": []
-},
-"bos-202602-p9|bos-202603+bos-202601": {
-"short": 345,
-"truth_chars": 1716,
-"held2": false,
-"misread": []
-},
-"bos-202602-p10|bos-202603+bos-202601": {
-"short": 15,
-"truth_chars": 2163,
-"held2": false,
-"misread": []
-},
-"bos-202602-p5|bos-202603+bos-202601": {
-"short": 329,
-"truth_chars": 857,
-"held2": true,
-"misread": []
-},
-"maikin-202506-p4|maikin-202505+maikin-202507": {
-"short": 5,
-"truth_chars": 291,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p3|maikin-202505+maikin-202507": {
-"short": 0,
-"truth_chars": 350,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p6|maikin-202505+maikin-202507": {
-"short": 6,
-"truth_chars": 487,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p5|maikin-202505+maikin-202507": {
-"short": 1,
-"truth_chars": 779,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p7|maikin-202505+maikin-202507": {
-"short": 4,
-"truth_chars": 3247,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p8|maikin-202505+maikin-202507": {
-"short": 3,
-"truth_chars": 2210,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p9|maikin-202505+maikin-202507": {
-"short": 75,
-"truth_chars": 2106,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p11|maikin-202505+maikin-202507": {
-"short": 0,
-"truth_chars": 2698,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p12|maikin-202505+maikin-202507": {
-"short": 29,
-"truth_chars": 1589,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p2|maikin-202505+maikin-202507": {
-"short": 299,
-"truth_chars": 3078,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p13|maikin-202505+maikin-202507": {
-"short": 2,
-"truth_chars": 3202,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p15|maikin-202505+maikin-202507": {
-"short": 0,
-"truth_chars": 1862,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p14|maikin-202505+maikin-202507": {
-"short": 0,
-"truth_chars": 2174,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p16|maikin-202505+maikin-202507": {
-"short": 1,
-"truth_chars": 1329,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p17|maikin-202505+maikin-202507": {
-"short": 75,
-"truth_chars": 2692,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p1|maikin-202505+maikin-202507": {
-"short": 401,
-"truth_chars": 1268,
-"held2": true,
-"misread": []
-},
-"maikin-202506-p10|maikin-202505+maikin-202507": {
-"short": 72,
-"truth_chars": 2633,
-"held2": false,
-"misread": []
-}
+"jinsui-202208-p1|jinsui-201910+jinsui-202005": {"short":34,"truth_chars":2502,"held2":false,"misread":[]},
+"geppo-202508-p1|geppo-202504+geppo-202507": {"short":4,"truth_chars":238,"held2":false,"misread":[]},
+"jinsui-202208-p4|jinsui-201910+jinsui-202005": {"short":84,"truth_chars":1207,"held2":false,"misread":[]},
+"geppo-202508-p3|geppo-202504+geppo-202507": {"short":2,"truth_chars":871,"held2":false,"misread":[]},
+"geppo-202508-p2|geppo-202504+geppo-202507": {"short":22,"truth_chars":1820,"held2":false,"misread":[]},
+"geppo-202508-p4|geppo-202504+geppo-202507": {"short":17,"truth_chars":988,"held2":false,"misread":[]},
+"geppo-202508-p5|geppo-202504+geppo-202507": {"short":17,"truth_chars":1057,"held2":false,"misread":[]},
+"geppo-202508-p6|geppo-202504+geppo-202507": {"short":13,"truth_chars":988,"held2":false,"misread":[]},
+"geppo-202508-p7|geppo-202504+geppo-202507": {"short":8,"truth_chars":1043,"held2":false,"misread":[]},
+"geppo-202508-p8|geppo-202504+geppo-202507": {"short":21,"truth_chars":1014,"held2":false,"misread":[]},
+"geppo-202508-p9|geppo-202504+geppo-202507": {"short":37,"truth_chars":1108,"held2":false,"misread":[]},
+"geppo-202508-p10|geppo-202504+geppo-202507": {"short":6,"truth_chars":864,"held2":false,"misread":[]},
+"shuku-202603-p2|shuku-202601+shuku-202602": {"short":14,"truth_chars":415,"held2":false,"misread":[["ー","2",[117.6,715.05,123.48,715.65]]]},
+"shuku-202603-p1|shuku-202601+shuku-202602": {"short":14,"truth_chars":638,"held2":false,"misread":[]},
+"shuku-202603-p4|shuku-202601+shuku-202602": {"short":12,"truth_chars":962,"held2":false,"misread":[]},
+"shuku-202603-p3|shuku-202601+shuku-202602": {"short":16,"truth_chars":2668,"held2":false,"misread":[]},
+"shuku-202603-p5|shuku-202601+shuku-202602": {"short":8,"truth_chars":945,"held2":false,"misread":[]},
+"shuku-202603-p7|shuku-202601+shuku-202602": {"short":0,"truth_chars":41,"held2":false,"misread":[]},
+"shuku-202603-p8|shuku-202601+shuku-202602": {"short":25,"truth_chars":1027,"held2":false,"misread":[]},
+"shuku-202603-p6|shuku-202601+shuku-202602": {"short":16,"truth_chars":1026,"held2":false,"misread":[]},
+"shuku-202603-p10|shuku-202601+shuku-202602": {"short":9,"truth_chars":1765,"held2":false,"misread":[]},
+"shuku-202603-p11|shuku-202601+shuku-202602": {"short":10,"truth_chars":296,"held2":false,"misread":[]},
+"shuku-202603-p12|shuku-202601+shuku-202602": {"short":6,"truth_chars":925,"held2":false,"misread":[]},
+"shuku-202603-p9|shuku-202601+shuku-202602": {"short":6,"truth_chars":3330,"held2":false,"misread":[]},
+"kencha-202610-p1|kencha-202609+kencha-202611": {"short":2,"truth_chars":239,"held2":false,"misread":[]},
+"kencha-202610-p2|kencha-202609+kencha-202611": {"short":5,"truth_chars":686,"held2":false,"misread":[]},
+"kencha-202610-p3|kencha-202609+kencha-202611": {"short":12,"truth_chars":571,"held2":false,"misread":[]},
+"jinsui-202208-p3|jinsui-201910+jinsui-202005": {"short":756,"truth_chars":3595,"held2":false,"misread":[]},
+"kencha-202610-p5|kencha-202609+kencha-202611": {"short":84,"truth_chars":1606,"held2":false,"misread":[]},
+"kencha-202610-p4|kencha-202609+kencha-202611": {"short":16,"truth_chars":2169,"held2":false,"misread":[]},
+"kencha-202610-p8|kencha-202609+kencha-202611": {"short":6,"truth_chars":627,"held2":false,"misread":[]},
+"kencha-202610-p6|kencha-202609+kencha-202611": {"short":216,"truth_chars":3191,"held2":false,"misread":[]},
+"jinsui-202208-p2|jinsui-201910+jinsui-202005": {"short":395,"truth_chars":2902,"held2":false,"misread":[]},
+"kencha-202610-p7|kencha-202609+kencha-202611": {"short":1,"truth_chars":3550,"held2":false,"misread":[]},
+"kencha-202610-p11|kencha-202609+kencha-202611": {"short":7,"truth_chars":1242,"held2":false,"misread":[]},
+"kencha-202610-p10|kencha-202609+kencha-202611": {"short":116,"truth_chars":2231,"held2":false,"misread":[]},
+"kencha-202610-p9|kencha-202609+kencha-202611": {"short":134,"truth_chars":2981,"held2":false,"misread":[]},
+"kencha-202610-p12|kencha-202609+kencha-202611": {"short":12,"truth_chars":1274,"held2":false,"misread":[]},
+"kencha-202610-p13|kencha-202609+kencha-202611": {"short":14,"truth_chars":1537,"held2":false,"misread":[]},
+"kencha-202610-p14|kencha-202609+kencha-202611": {"short":4,"truth_chars":2537,"held2":false,"misread":[]},
+"kencha-202610-p16|kencha-202609+kencha-202611": {"short":56,"truth_chars":1005,"held2":false,"misread":[]},
+"kencha-202610-p15|kencha-202609+kencha-202611": {"short":18,"truth_chars":3769,"held2":false,"misread":[]},
+"gdp-202603-p4|gdp-202503+gdp-202602": {"short":397,"truth_chars":1547,"held2":false,"misread":[]},
+"gdp-202603-p3|gdp-202503+gdp-202602": {"short":232,"truth_chars":1810,"held2":false,"misread":[]},
+"gdp-202603-p2|gdp-202503+gdp-202602": {"short":314,"truth_chars":1758,"held2":false,"misread":[]},
+"gdp-202603-p7|gdp-202503+gdp-202602": {"short":103,"truth_chars":2086,"held2":false,"misread":[]},
+"gdp-202603-p8|gdp-202503+gdp-202602": {"short":194,"truth_chars":1807,"held2":false,"misread":[]},
+"gdp-202603-p6|gdp-202503+gdp-202602": {"short":228,"truth_chars":2148,"held2":false,"misread":[["0","O",[207.57,770.5,211.25,777.06]]]},
+"gdp-202603-p5|gdp-202503+gdp-202602": {"short":374,"truth_chars":2457,"held2":false,"misread":[]},
+"gdp-202603-p1|gdp-202503+gdp-202602": {"short":708,"truth_chars":2184,"held2":true,"misread":[]},
+"kanko-202602-p2|kanko-202603+kanko-202601": {"short":33,"truth_chars":1473,"held2":false,"misread":[]},
+"gdp-202603-p9|gdp-202503+gdp-202602": {"short":267,"truth_chars":2062,"held2":false,"misread":[]},
+"kanko-202602-p3|kanko-202603+kanko-202601": {"short":24,"truth_chars":1639,"held2":false,"misread":[]},
+"kanko-202602-p5|kanko-202603+kanko-202601": {"short":60,"truth_chars":851,"held2":false,"misread":[]},
+"gdp-202603-p10|gdp-202503+gdp-202602": {"short":121,"truth_chars":1728,"held2":false,"misread":[]},
+"kanko-202602-p4|kanko-202603+kanko-202601": {"short":23,"truth_chars":3463,"held2":false,"misread":[]},
+"minkan-202602-p2|minkan-202603+minkan-202601": {"short":1,"truth_chars":1836,"held2":false,"misread":[]},
+"minkan-202602-p1|minkan-202603+minkan-202601": {"short":260,"truth_chars":1195,"held2":false,"misread":[]},
+"minkan-202602-p3|minkan-202603+minkan-202601": {"short":12,"truth_chars":739,"held2":false,"misread":[]},
+"minkan-202602-p4|minkan-202603+minkan-202601": {"short":11,"truth_chars":1011,"held2":false,"misread":[]},
+"minkan-202602-p5|minkan-202603+minkan-202601": {"short":177,"truth_chars":693,"held2":false,"misread":[]},
+"bos-202602-p2|bos-202603+bos-202601": {"short":12,"truth_chars":818,"held2":false,"misread":[]},
+"bos-202602-p1|bos-202603+bos-202601": {"short":30,"truth_chars":751,"held2":false,"misread":[]},
+"bos-202602-p3|bos-202603+bos-202601": {"short":10,"truth_chars":585,"held2":false,"misread":[]},
+"kanko-202602-p1|kanko-202603+kanko-202601": {"short":184,"truth_chars":1302,"held2":false,"misread":[]},
+"bos-202602-p4|bos-202603+bos-202601": {"short":17,"truth_chars":732,"held2":false,"misread":[]},
+"bos-202602-p7|bos-202603+bos-202601": {"short":690,"truth_chars":2093,"held2":true,"misread":[]},
+"bos-202602-p6|bos-202603+bos-202601": {"short":46,"truth_chars":1197,"held2":false,"misread":[]},
+"bos-202602-p8|bos-202603+bos-202601": {"short":690,"truth_chars":2108,"held2":true,"misread":[]},
+"kanko-202602-p6|kanko-202603+kanko-202601": {"short":86,"truth_chars":811,"held2":false,"misread":[]},
+"bos-202602-p9|bos-202603+bos-202601": {"short":345,"truth_chars":1716,"held2":false,"misread":[]},
+"bos-202602-p10|bos-202603+bos-202601": {"short":15,"truth_chars":2163,"held2":false,"misread":[]},
+"bos-202602-p5|bos-202603+bos-202601": {"short":329,"truth_chars":857,"held2":true,"misread":[]},
+"maikin-202506-p4|maikin-202505+maikin-202507": {"short":5,"truth_chars":291,"held2":false,"misread":[]},
+"maikin-202506-p3|maikin-202505+maikin-202507": {"short":0,"truth_chars":350,"held2":false,"misread":[]},
+"maikin-202506-p6|maikin-202505+maikin-202507": {"short":6,"truth_chars":487,"held2":false,"misread":[]},
+"maikin-202506-p5|maikin-202505+maikin-202507": {"short":1,"truth_chars":779,"held2":false,"misread":[]},
+"maikin-202506-p7|maikin-202505+maikin-202507": {"short":4,"truth_chars":3247,"held2":false,"misread":[]},
+"maikin-202506-p8|maikin-202505+maikin-202507": {"short":3,"truth_chars":2210,"held2":false,"misread":[]},
+"maikin-202506-p9|maikin-202505+maikin-202507": {"short":75,"truth_chars":2106,"held2":false,"misread":[]},
+"maikin-202506-p11|maikin-202505+maikin-202507": {"short":0,"truth_chars":2698,"held2":false,"misread":[]},
+"maikin-202506-p12|maikin-202505+maikin-202507": {"short":29,"truth_chars":1589,"held2":false,"misread":[]},
+"maikin-202506-p2|maikin-202505+maikin-202507": {"short":299,"truth_chars":3078,"held2":false,"misread":[]},
+"maikin-202506-p13|maikin-202505+maikin-202507": {"short":2,"truth_chars":3202,"held2":false,"misread":[]},
+"maikin-202506-p15|maikin-202505+maikin-202507": {"short":0,"truth_chars":1862,"held2":false,"misread":[]},
+"maikin-202506-p14|maikin-202505+maikin-202507": {"short":0,"truth_chars":2174,"held2":false,"misread":[]},
+"maikin-202506-p16|maikin-202505+maikin-202507": {"short":1,"truth_chars":1329,"held2":false,"misread":[]},
+"maikin-202506-p17|maikin-202505+maikin-202507": {"short":75,"truth_chars":2692,"held2":false,"misread":[]},
+"maikin-202506-p1|maikin-202505+maikin-202507": {"short":401,"truth_chars":1268,"held2":true,"misread":[]},
+"maikin-202506-p10|maikin-202505+maikin-202507": {"short":72,"truth_chars":2633,"held2":false,"misread":[]}
 },
 "two issues, new (before round 2's rules)": {
-"jinsui-202208-p1|jinsui-201910+jinsui-202005": {
-"short": 34,
-"truth_chars": 2502,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p1|geppo-202504+geppo-202507": {
-"short": 4,
-"truth_chars": 238,
-"held2": false,
-"misread": []
-},
-"jinsui-202208-p4|jinsui-201910+jinsui-202005": {
-"short": 84,
-"truth_chars": 1207,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p3|geppo-202504+geppo-202507": {
-"short": 2,
-"truth_chars": 871,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p2|geppo-202504+geppo-202507": {
-"short": 22,
-"truth_chars": 1820,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p4|geppo-202504+geppo-202507": {
-"short": 17,
-"truth_chars": 988,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p5|geppo-202504+geppo-202507": {
-"short": 17,
-"truth_chars": 1057,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p6|geppo-202504+geppo-202507": {
-"short": 13,
-"truth_chars": 988,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p7|geppo-202504+geppo-202507": {
-"short": 8,
-"truth_chars": 1043,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p8|geppo-202504+geppo-202507": {
-"short": 21,
-"truth_chars": 1014,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p10|geppo-202504+geppo-202507": {
-"short": 6,
-"truth_chars": 864,
-"held2": false,
-"misread": []
-},
-"geppo-202508-p9|geppo-202504+geppo-202507": {
-"short": 37,
-"truth_chars": 1108,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p2|shuku-202601+shuku-202602": {
-"short": 14,
-"truth_chars": 415,
-"held2": false,
-"misread": [
-[
-"ー",
-"2",
-[
-117.6,
-715.05,
-123.48,
-715.65
-]
-]
-]
-},
-"shuku-202603-p1|shuku-202601+shuku-202602": {
-"short": 14,
-"truth_chars": 638,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p4|shuku-202601+shuku-202602": {
-"short": 12,
-"truth_chars": 962,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p5|shuku-202601+shuku-202602": {
-"short": 8,
-"truth_chars": 945,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p6|shuku-202601+shuku-202602": {
-"short": 16,
-"truth_chars": 1026,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p7|shuku-202601+shuku-202602": {
-"short": 0,
-"truth_chars": 41,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p3|shuku-202601+shuku-202602": {
-"short": 16,
-"truth_chars": 2668,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p8|shuku-202601+shuku-202602": {
-"short": 25,
-"truth_chars": 1027,
-"held2": false,
-"misread": []
-},
-"jinsui-202208-p3|jinsui-201910+jinsui-202005": {
-"short": 756,
-"truth_chars": 3595,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p11|shuku-202601+shuku-202602": {
-"short": 10,
-"truth_chars": 296,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p10|shuku-202601+shuku-202602": {
-"short": 9,
-"truth_chars": 1765,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p1|kencha-202609+kencha-202611": {
-"short": 2,
-"truth_chars": 239,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p12|shuku-202601+shuku-202602": {
-"short": 6,
-"truth_chars": 925,
-"held2": false,
-"misread": []
-},
-"shuku-202603-p9|shuku-202601+shuku-202602": {
-"short": 6,
-"truth_chars": 3330,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p2|kencha-202609+kencha-202611": {
-"short": 5,
-"truth_chars": 686,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p3|kencha-202609+kencha-202611": {
-"short": 12,
-"truth_chars": 571,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p5|kencha-202609+kencha-202611": {
-"short": 84,
-"truth_chars": 1606,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p4|kencha-202609+kencha-202611": {
-"short": 16,
-"truth_chars": 2169,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p8|kencha-202609+kencha-202611": {
-"short": 6,
-"truth_chars": 627,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p6|kencha-202609+kencha-202611": {
-"short": 216,
-"truth_chars": 3191,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p10|kencha-202609+kencha-202611": {
-"short": 116,
-"truth_chars": 2231,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p7|kencha-202609+kencha-202611": {
-"short": 1,
-"truth_chars": 3550,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p9|kencha-202609+kencha-202611": {
-"short": 134,
-"truth_chars": 2981,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p11|kencha-202609+kencha-202611": {
-"short": 7,
-"truth_chars": 1242,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p12|kencha-202609+kencha-202611": {
-"short": 12,
-"truth_chars": 1274,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p13|kencha-202609+kencha-202611": {
-"short": 14,
-"truth_chars": 1537,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p14|kencha-202609+kencha-202611": {
-"short": 4,
-"truth_chars": 2537,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p16|kencha-202609+kencha-202611": {
-"short": 56,
-"truth_chars": 1005,
-"held2": false,
-"misread": []
-},
-"jinsui-202208-p2|jinsui-201910+jinsui-202005": {
-"short": 395,
-"truth_chars": 2902,
-"held2": false,
-"misread": []
-},
-"kencha-202610-p15|kencha-202609+kencha-202611": {
-"short": 18,
-"truth_chars": 3769,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p4|gdp-202503+gdp-202602": {
-"short": 397,
-"truth_chars": 1547,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p3|gdp-202503+gdp-202602": {
-"short": 232,
-"truth_chars": 1810,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p2|gdp-202503+gdp-202602": {
-"short": 314,
-"truth_chars": 1758,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p7|gdp-202503+gdp-202602": {
-"short": 103,
-"truth_chars": 2086,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p5|gdp-202503+gdp-202602": {
-"short": 374,
-"truth_chars": 2457,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p8|gdp-202503+gdp-202602": {
-"short": 194,
-"truth_chars": 1807,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p10|gdp-202503+gdp-202602": {
-"short": 121,
-"truth_chars": 1728,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p9|gdp-202503+gdp-202602": {
-"short": 267,
-"truth_chars": 2062,
-"held2": false,
-"misread": []
-},
-"gdp-202603-p1|gdp-202503+gdp-202602": {
-"short": 708,
-"truth_chars": 2184,
-"held2": true,
-"misread": []
-},
-"gdp-202603-p6|gdp-202503+gdp-202602": {
-"short": 228,
-"truth_chars": 2148,
-"held2": false,
-"misread": [
-[
-"0",
-"O",
-[
-207.57,
-770.5,
-211.25,
-777.06
-]
-]
-]
-},
-"kanko-202602-p3|kanko-202603+kanko-202601": {
-"short": 24,
-"truth_chars": 1639,
-"held2": false,
-"misread": []
-},
-"kanko-202602-p5|kanko-202603+kanko-202601": {
-"short": 40,
-"truth_chars": 851,
-"held2": false,
-"misread": []
-},
-"kanko-202602-p2|kanko-202603+kanko-202601": {
-"short": 33,
-"truth_chars": 1473,
-"held2": false,
-"misread": []
-},
-"minkan-202602-p1|minkan-202603+minkan-202601": {
-"short": 256,
-"truth_chars": 1195,
-"held2": false,
-"misread": []
-},
-"kanko-202602-p4|kanko-202603+kanko-202601": {
-"short": 23,
-"truth_chars": 3463,
-"held2": false,
-"misread": []
-},
-"minkan-202602-p2|minkan-202603+minkan-202601": {
-"short": 0,
-"truth_chars": 1836,
-"held2": false,
-"misread": []
-},
-"minkan-202602-p3|minkan-202603+minkan-202601": {
-"short": 5,
-"truth_chars": 739,
-"held2": false,
-"misread": []
-},
-"kanko-202602-p1|kanko-202603+kanko-202601": {
-"short": 184,
-"truth_chars": 1302,
-"held2": false,
-"misread": []
-},
-"minkan-202602-p4|minkan-202603+minkan-202601": {
-"short": 6,
-"truth_chars": 1011,
-"held2": false,
-"misread": []
-},
-"kanko-202602-p6|kanko-202603+kanko-202601": {
-"short": 86,
-"truth_chars": 811,
-"held2": false,
-"misread": []
-},
-"bos-202602-p3|bos-202603+bos-202601": {
-"short": 10,
-"truth_chars": 585,
-"held2": false,
-"misread": []
-},
-"bos-202602-p1|bos-202603+bos-202601": {
-"short": 30,
-"truth_chars": 751,
-"held2": false,
-"misread": []
-},
-"minkan-202602-p5|minkan-202603+minkan-202601": {
-"short": 163,
-"truth_chars": 693,
-"held2": false,
-"misread": []
-},
-"bos-202602-p2|bos-202603+bos-202601": {
-"short": 12,
-"truth_chars": 818,
-"held2": false,
-"misread": []
-},
-"bos-202602-p4|bos-202603+bos-202601": {
-"short": 17,
-"truth_chars": 732,
-"held2": false,
-"misread": []
-},
-"bos-202602-p6|bos-202603+bos-202601": {
-"short": 44,
-"truth_chars": 1197,
-"held2": false,
-"misread": []
-},
-"bos-202602-p7|bos-202603+bos-202601": {
-"short": 483,
-"truth_chars": 2093,
-"held2": false,
-"misread": []
-},
-"bos-202602-p9|bos-202603+bos-202601": {
-"short": 276,
-"truth_chars": 1716,
-"held2": false,
-"misread": []
-},
-"bos-202602-p8|bos-202603+bos-202601": {
-"short": 483,
-"truth_chars": 2108,
-"held2": false,
-"misread": []
-},
-"bos-202602-p5|bos-202603+bos-202601": {
-"short": 329,
-"truth_chars": 857,
-"held2": true,
-"misread": []
-},
-"maikin-202506-p3|maikin-202505+maikin-202507": {
-"short": 0,
-"truth_chars": 350,
-"held2": false,
-"misread": []
-},
-"bos-202602-p10|bos-202603+bos-202601": {
-"short": 15,
-"truth_chars": 2163,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p4|maikin-202505+maikin-202507": {
-"short": 5,
-"truth_chars": 291,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p5|maikin-202505+maikin-202507": {
-"short": 1,
-"truth_chars": 779,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p6|maikin-202505+maikin-202507": {
-"short": 6,
-"truth_chars": 487,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p8|maikin-202505+maikin-202507": {
-"short": 3,
-"truth_chars": 2210,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p7|maikin-202505+maikin-202507": {
-"short": 4,
-"truth_chars": 3247,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p9|maikin-202505+maikin-202507": {
-"short": 75,
-"truth_chars": 2106,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p11|maikin-202505+maikin-202507": {
-"short": 0,
-"truth_chars": 2698,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p12|maikin-202505+maikin-202507": {
-"short": 29,
-"truth_chars": 1589,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p13|maikin-202505+maikin-202507": {
-"short": 2,
-"truth_chars": 3202,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p2|maikin-202505+maikin-202507": {
-"short": 299,
-"truth_chars": 3078,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p15|maikin-202505+maikin-202507": {
-"short": 0,
-"truth_chars": 1862,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p14|maikin-202505+maikin-202507": {
-"short": 0,
-"truth_chars": 2174,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p16|maikin-202505+maikin-202507": {
-"short": 1,
-"truth_chars": 1329,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p17|maikin-202505+maikin-202507": {
-"short": 75,
-"truth_chars": 2692,
-"held2": false,
-"misread": []
-},
-"maikin-202506-p1|maikin-202505+maikin-202507": {
-"short": 401,
-"truth_chars": 1268,
-"held2": true,
-"misread": []
-},
-"maikin-202506-p10|maikin-202505+maikin-202507": {
-"short": 72,
-"truth_chars": 2633,
-"held2": false,
-"misread": []
-}
+"jinsui-202208-p1|jinsui-201910+jinsui-202005": {"short":34,"truth_chars":2502,"held2":false,"misread":[]},
+"geppo-202508-p1|geppo-202504+geppo-202507": {"short":4,"truth_chars":238,"held2":false,"misread":[]},
+"jinsui-202208-p4|jinsui-201910+jinsui-202005": {"short":84,"truth_chars":1207,"held2":false,"misread":[]},
+"geppo-202508-p3|geppo-202504+geppo-202507": {"short":2,"truth_chars":871,"held2":false,"misread":[]},
+"geppo-202508-p2|geppo-202504+geppo-202507": {"short":22,"truth_chars":1820,"held2":false,"misread":[]},
+"geppo-202508-p4|geppo-202504+geppo-202507": {"short":17,"truth_chars":988,"held2":false,"misread":[]},
+"geppo-202508-p5|geppo-202504+geppo-202507": {"short":17,"truth_chars":1057,"held2":false,"misread":[]},
+"geppo-202508-p6|geppo-202504+geppo-202507": {"short":13,"truth_chars":988,"held2":false,"misread":[]},
+"geppo-202508-p7|geppo-202504+geppo-202507": {"short":8,"truth_chars":1043,"held2":false,"misread":[]},
+"geppo-202508-p8|geppo-202504+geppo-202507": {"short":21,"truth_chars":1014,"held2":false,"misread":[]},
+"geppo-202508-p10|geppo-202504+geppo-202507": {"short":6,"truth_chars":864,"held2":false,"misread":[]},
+"geppo-202508-p9|geppo-202504+geppo-202507": {"short":37,"truth_chars":1108,"held2":false,"misread":[]},
+"shuku-202603-p2|shuku-202601+shuku-202602": {"short":14,"truth_chars":415,"held2":false,"misread":[["ー","2",[117.6,715.05,123.48,715.65]]]},
+"shuku-202603-p1|shuku-202601+shuku-202602": {"short":14,"truth_chars":638,"held2":false,"misread":[]},
+"shuku-202603-p4|shuku-202601+shuku-202602": {"short":12,"truth_chars":962,"held2":false,"misread":[]},
+"shuku-202603-p5|shuku-202601+shuku-202602": {"short":8,"truth_chars":945,"held2":false,"misread":[]},
+"shuku-202603-p6|shuku-202601+shuku-202602": {"short":16,"truth_chars":1026,"held2":false,"misread":[]},
+"shuku-202603-p7|shuku-202601+shuku-202602": {"short":0,"truth_chars":41,"held2":false,"misread":[]},
+"shuku-202603-p3|shuku-202601+shuku-202602": {"short":16,"truth_chars":2668,"held2":false,"misread":[]},
+"shuku-202603-p8|shuku-202601+shuku-202602": {"short":25,"truth_chars":1027,"held2":false,"misread":[]},
+"jinsui-202208-p3|jinsui-201910+jinsui-202005": {"short":756,"truth_chars":3595,"held2":false,"misread":[]},
+"shuku-202603-p11|shuku-202601+shuku-202602": {"short":10,"truth_chars":296,"held2":false,"misread":[]},
+"shuku-202603-p10|shuku-202601+shuku-202602": {"short":9,"truth_chars":1765,"held2":false,"misread":[]},
+"kencha-202610-p1|kencha-202609+kencha-202611": {"short":2,"truth_chars":239,"held2":false,"misread":[]},
+"shuku-202603-p12|shuku-202601+shuku-202602": {"short":6,"truth_chars":925,"held2":false,"misread":[]},
+"shuku-202603-p9|shuku-202601+shuku-202602": {"short":6,"truth_chars":3330,"held2":false,"misread":[]},
+"kencha-202610-p2|kencha-202609+kencha-202611": {"short":5,"truth_chars":686,"held2":false,"misread":[]},
+"kencha-202610-p3|kencha-202609+kencha-202611": {"short":12,"truth_chars":571,"held2":false,"misread":[]},
+"kencha-202610-p5|kencha-202609+kencha-202611": {"short":84,"truth_chars":1606,"held2":false,"misread":[]},
+"kencha-202610-p4|kencha-202609+kencha-202611": {"short":16,"truth_chars":2169,"held2":false,"misread":[]},
+"kencha-202610-p8|kencha-202609+kencha-202611": {"short":6,"truth_chars":627,"held2":false,"misread":[]},
+"kencha-202610-p6|kencha-202609+kencha-202611": {"short":216,"truth_chars":3191,"held2":false,"misread":[]},
+"kencha-202610-p10|kencha-202609+kencha-202611": {"short":116,"truth_chars":2231,"held2":false,"misread":[]},
+"kencha-202610-p7|kencha-202609+kencha-202611": {"short":1,"truth_chars":3550,"held2":false,"misread":[]},
+"kencha-202610-p9|kencha-202609+kencha-202611": {"short":134,"truth_chars":2981,"held2":false,"misread":[]},
+"kencha-202610-p11|kencha-202609+kencha-202611": {"short":7,"truth_chars":1242,"held2":false,"misread":[]},
+"kencha-202610-p12|kencha-202609+kencha-202611": {"short":12,"truth_chars":1274,"held2":false,"misread":[]},
+"kencha-202610-p13|kencha-202609+kencha-202611": {"short":14,"truth_chars":1537,"held2":false,"misread":[]},
+"kencha-202610-p14|kencha-202609+kencha-202611": {"short":4,"truth_chars":2537,"held2":false,"misread":[]},
+"kencha-202610-p16|kencha-202609+kencha-202611": {"short":56,"truth_chars":1005,"held2":false,"misread":[]},
+"jinsui-202208-p2|jinsui-201910+jinsui-202005": {"short":395,"truth_chars":2902,"held2":false,"misread":[]},
+"kencha-202610-p15|kencha-202609+kencha-202611": {"short":18,"truth_chars":3769,"held2":false,"misread":[]},
+"gdp-202603-p4|gdp-202503+gdp-202602": {"short":397,"truth_chars":1547,"held2":false,"misread":[]},
+"gdp-202603-p3|gdp-202503+gdp-202602": {"short":232,"truth_chars":1810,"held2":false,"misread":[]},
+"gdp-202603-p2|gdp-202503+gdp-202602": {"short":314,"truth_chars":1758,"held2":false,"misread":[]},
+"gdp-202603-p7|gdp-202503+gdp-202602": {"short":103,"truth_chars":2086,"held2":false,"misread":[]},
+"gdp-202603-p5|gdp-202503+gdp-202602": {"short":374,"truth_chars":2457,"held2":false,"misread":[]},
+"gdp-202603-p8|gdp-202503+gdp-202602": {"short":194,"truth_chars":1807,"held2":false,"misread":[]},
+"gdp-202603-p10|gdp-202503+gdp-202602": {"short":121,"truth_chars":1728,"held2":false,"misread":[]},
+"gdp-202603-p9|gdp-202503+gdp-202602": {"short":267,"truth_chars":2062,"held2":false,"misread":[]},
+"gdp-202603-p1|gdp-202503+gdp-202602": {"short":708,"truth_chars":2184,"held2":true,"misread":[]},
+"gdp-202603-p6|gdp-202503+gdp-202602": {"short":228,"truth_chars":2148,"held2":false,"misread":[["0","O",[207.57,770.5,211.25,777.06]]]},
+"kanko-202602-p3|kanko-202603+kanko-202601": {"short":24,"truth_chars":1639,"held2":false,"misread":[]},
+"kanko-202602-p5|kanko-202603+kanko-202601": {"short":40,"truth_chars":851,"held2":false,"misread":[]},
+"kanko-202602-p2|kanko-202603+kanko-202601": {"short":33,"truth_chars":1473,"held2":false,"misread":[]},
+"minkan-202602-p1|minkan-202603+minkan-202601": {"short":256,"truth_chars":1195,"held2":false,"misread":[]},
+"kanko-202602-p4|kanko-202603+kanko-202601": {"short":23,"truth_chars":3463,"held2":false,"misread":[]},
+"minkan-202602-p2|minkan-202603+minkan-202601": {"short":0,"truth_chars":1836,"held2":false,"misread":[]},
+"minkan-202602-p3|minkan-202603+minkan-202601": {"short":5,"truth_chars":739,"held2":false,"misread":[]},
+"kanko-202602-p1|kanko-202603+kanko-202601": {"short":184,"truth_chars":1302,"held2":false,"misread":[]},
+"minkan-202602-p4|minkan-202603+minkan-202601": {"short":6,"truth_chars":1011,"held2":false,"misread":[]},
+"kanko-202602-p6|kanko-202603+kanko-202601": {"short":86,"truth_chars":811,"held2":false,"misread":[]},
+"bos-202602-p3|bos-202603+bos-202601": {"short":10,"truth_chars":585,"held2":false,"misread":[]},
+"bos-202602-p1|bos-202603+bos-202601": {"short":30,"truth_chars":751,"held2":false,"misread":[]},
+"minkan-202602-p5|minkan-202603+minkan-202601": {"short":163,"truth_chars":693,"held2":false,"misread":[]},
+"bos-202602-p2|bos-202603+bos-202601": {"short":12,"truth_chars":818,"held2":false,"misread":[]},
+"bos-202602-p4|bos-202603+bos-202601": {"short":17,"truth_chars":732,"held2":false,"misread":[]},
+"bos-202602-p6|bos-202603+bos-202601": {"short":44,"truth_chars":1197,"held2":false,"misread":[]},
+"bos-202602-p7|bos-202603+bos-202601": {"short":483,"truth_chars":2093,"held2":false,"misread":[]},
+"bos-202602-p9|bos-202603+bos-202601": {"short":276,"truth_chars":1716,"held2":false,"misread":[]},
+"bos-202602-p8|bos-202603+bos-202601": {"short":483,"truth_chars":2108,"held2":false,"misread":[]},
+"bos-202602-p5|bos-202603+bos-202601": {"short":329,"truth_chars":857,"held2":true,"misread":[]},
+"maikin-202506-p3|maikin-202505+maikin-202507": {"short":0,"truth_chars":350,"held2":false,"misread":[]},
+"bos-202602-p10|bos-202603+bos-202601": {"short":15,"truth_chars":2163,"held2":false,"misread":[]},
+"maikin-202506-p4|maikin-202505+maikin-202507": {"short":5,"truth_chars":291,"held2":false,"misread":[]},
+"maikin-202506-p5|maikin-202505+maikin-202507": {"short":1,"truth_chars":779,"held2":false,"misread":[]},
+"maikin-202506-p6|maikin-202505+maikin-202507": {"short":6,"truth_chars":487,"held2":false,"misread":[]},
+"maikin-202506-p8|maikin-202505+maikin-202507": {"short":3,"truth_chars":2210,"held2":false,"misread":[]},
+"maikin-202506-p7|maikin-202505+maikin-202507": {"short":4,"truth_chars":3247,"held2":false,"misread":[]},
+"maikin-202506-p9|maikin-202505+maikin-202507": {"short":75,"truth_chars":2106,"held2":false,"misread":[]},
+"maikin-202506-p11|maikin-202505+maikin-202507": {"short":0,"truth_chars":2698,"held2":false,"misread":[]},
+"maikin-202506-p12|maikin-202505+maikin-202507": {"short":29,"truth_chars":1589,"held2":false,"misread":[]},
+"maikin-202506-p13|maikin-202505+maikin-202507": {"short":2,"truth_chars":3202,"held2":false,"misread":[]},
+"maikin-202506-p2|maikin-202505+maikin-202507": {"short":299,"truth_chars":3078,"held2":false,"misread":[]},
+"maikin-202506-p15|maikin-202505+maikin-202507": {"short":0,"truth_chars":1862,"held2":false,"misread":[]},
+"maikin-202506-p14|maikin-202505+maikin-202507": {"short":0,"truth_chars":2174,"held2":false,"misread":[]},
+"maikin-202506-p16|maikin-202505+maikin-202507": {"short":1,"truth_chars":1329,"held2":false,"misread":[]},
+"maikin-202506-p17|maikin-202505+maikin-202507": {"short":75,"truth_chars":2692,"held2":false,"misread":[]},
+"maikin-202506-p1|maikin-202505+maikin-202507": {"short":401,"truth_chars":1268,"held2":true,"misread":[]},
+"maikin-202506-p10|maikin-202505+maikin-202507": {"short":72,"truth_chars":2633,"held2":false,"misread":[]}
 },
 "ghg-202425 with last year's chapter, new": {
-"ghg-202425-p1|k8last": {
-"short": 1,
-"truth_chars": 25,
-"held2": false,
-"misread": []
-},
-"ghg-202425-p4|k8last": {
-"short": 40,
-"truth_chars": 616,
-"held2": false,
-"misread": []
-},
-"ghg-202425-p5|k8last": {
-"short": 45,
-"truth_chars": 662,
-"held2": false,
-"misread": [
-[
-"²",
-"₂",
-[
-446.2,
-118.0,
-449.9,
-123.1
-]
-],
-[
-"²",
-"₂",
-[
-539.8,
-118.0,
-543.5,
-123.1
-]
-]
-]
-},
-"ghg-202425-p6|k8last": {
-"short": 85,
-"truth_chars": 691,
-"held2": true,
-"misread": []
-},
-"ghg-202425-p2|k8last": {
-"short": 231,
-"truth_chars": 1388,
-"held2": false,
-"misread": [
-[
-"²",
-"₂",
-[
-756.3,
-264.7,
-758.7,
-268.2
-]
-],
-[
-"²",
-"₂",
-[
-699.6,
-252.6,
-702.0,
-256.1
-]
-]
-]
-},
-"ghg-202425-p3|k8last": {
-"short": 76,
-"truth_chars": 787,
-"held2": false,
-"misread": []
-},
-"ghg-202425-p8|k8last": {
-"short": 87,
-"truth_chars": 731,
-"held2": false,
-"misread": []
-},
-"ghg-202425-p7|k8last": {
-"short": 102,
-"truth_chars": 558,
-"held2": false,
-"misread": []
-},
-"ghg-202425-p10|k8last": {
-"short": 50,
-"truth_chars": 534,
-"held2": false,
-"misread": []
-},
-"ghg-202425-p11|k8last": {
-"short": 32,
-"truth_chars": 581,
-"held2": false,
-"misread": []
-},
-"ghg-202425-p13|k8last": {
-"short": 64,
-"truth_chars": 627,
-"held2": false,
-"misread": []
-},
-"ghg-202425-p12|k8last": {
-"short": 50,
-"truth_chars": 617,
-"held2": false,
-"misread": []
-},
-"ghg-202425-p15|k8last": {
-"short": 46,
-"truth_chars": 634,
-"held2": false,
-"misread": [
-[
-"²",
-"₂",
-[
-730.6,
-310.7,
-735.1,
-316.8
-]
-],
-[
-"²",
-"₂",
-[
-686.9,
-261.2,
-691.4,
-267.3
-]
-],
-[
-"²",
-"₂",
-[
-689.1,
-213.4,
-693.6,
-219.5
-]
-],
-[
-"²",
-"₂",
-[
-696.6,
-167.0,
-701.1,
-173.1
-]
-],
-[
-"²",
-"₂",
-[
-696.0,
-119.0,
-700.5,
-125.1
-]
-]
-]
-},
-"ghg-202425-p16|k8last": {
-"short": 77,
-"truth_chars": 787,
-"held2": false,
-"misread": []
-},
-"ghg-202425-p17|k8last": {
-"short": 25,
-"truth_chars": 401,
-"held2": false,
-"misread": [
-[
-"²",
-"₂",
-[
-522.9,
-392.1,
-528.0,
-399.1
-]
-],
-[
-"2",
-"₂",
-[
-676.0,
-392.1,
-681.1,
-399.1
-]
-]
-]
-},
-"ghg-202425-p14|k8last": {
-"short": 324,
-"truth_chars": 990,
-"held2": true,
-"misread": []
-},
-"ghg-202425-p18|k8last": {
-"short": 45,
-"truth_chars": 449,
-"held2": false,
-"misread": []
-},
-"ghg-202425-p9|k8last": {
-"short": 119,
-"truth_chars": 837,
-"held2": false,
-"misread": []
-},
-"ghg-202425-p19|k8last": {
-"short": 6,
-"truth_chars": 748,
-"held2": false,
-"misread": []
-},
-"ghg-202425-p21|k8last": {
-"short": 33,
-"truth_chars": 537,
-"held2": false,
-"misread": [
-[
-"²",
-"₂",
-[
-241.5,
-191.6,
-245.8,
-197.4
-]
-]
-]
-},
-"ghg-202425-p22|k8last": {
-"short": 46,
-"truth_chars": 528,
-"held2": false,
-"misread": [
-[
-"²",
-"₂",
-[
-359.3,
-242.7,
-363.2,
-248.1
-]
-]
-]
-},
-"ghg-202425-p20|k8last": {
-"short": 35,
-"truth_chars": 645,
-"held2": false,
-"misread": [
-[
-"²",
-"₂",
-[
-426.6,
-328.5,
-430.4,
-333.7
-]
-],
-[
-"²",
-"₂",
-[
-426.6,
-310.3,
-430.4,
-315.5
-]
-]
-]
-}
+"ghg-202425-p1|k8last": {"short":1,"truth_chars":25,"held2":false,"misread":[]},
+"ghg-202425-p4|k8last": {"short":40,"truth_chars":616,"held2":false,"misread":[]},
+"ghg-202425-p5|k8last": {"short":45,"truth_chars":662,"held2":false,"misread":[["²","₂",[446.2,118.0,449.9,123.1]],["²","₂",[539.8,118.0,543.5,123.1]]]},
+"ghg-202425-p6|k8last": {"short":85,"truth_chars":691,"held2":true,"misread":[]},
+"ghg-202425-p2|k8last": {"short":231,"truth_chars":1388,"held2":false,"misread":[["²","₂",[756.3,264.7,758.7,268.2]],["²","₂",[699.6,252.6,702.0,256.1]]]},
+"ghg-202425-p3|k8last": {"short":76,"truth_chars":787,"held2":false,"misread":[]},
+"ghg-202425-p8|k8last": {"short":87,"truth_chars":731,"held2":false,"misread":[]},
+"ghg-202425-p7|k8last": {"short":102,"truth_chars":558,"held2":false,"misread":[]},
+"ghg-202425-p10|k8last": {"short":50,"truth_chars":534,"held2":false,"misread":[]},
+"ghg-202425-p11|k8last": {"short":32,"truth_chars":581,"held2":false,"misread":[]},
+"ghg-202425-p13|k8last": {"short":64,"truth_chars":627,"held2":false,"misread":[]},
+"ghg-202425-p12|k8last": {"short":50,"truth_chars":617,"held2":false,"misread":[]},
+"ghg-202425-p15|k8last": {"short":46,"truth_chars":634,"held2":false,"misread":[["²","₂",[730.6,310.7,735.1,316.8]],["²","₂",[686.9,261.2,691.4,267.3]],["²","₂",[689.1,213.4,693.6,219.5]],["²","₂",[696.6,167.0,701.1,173.1]],["²","₂",[696.0,119.0,700.5,125.1]]]},
+"ghg-202425-p16|k8last": {"short":77,"truth_chars":787,"held2":false,"misread":[]},
+"ghg-202425-p17|k8last": {"short":25,"truth_chars":401,"held2":false,"misread":[["²","₂",[522.9,392.1,528.0,399.1]],["2","₂",[676.0,392.1,681.1,399.1]]]},
+"ghg-202425-p14|k8last": {"short":324,"truth_chars":990,"held2":true,"misread":[]},
+"ghg-202425-p18|k8last": {"short":45,"truth_chars":449,"held2":false,"misread":[]},
+"ghg-202425-p9|k8last": {"short":119,"truth_chars":837,"held2":false,"misread":[]},
+"ghg-202425-p19|k8last": {"short":6,"truth_chars":748,"held2":false,"misread":[]},
+"ghg-202425-p21|k8last": {"short":33,"truth_chars":537,"held2":false,"misread":[["²","₂",[241.5,191.6,245.8,197.4]]]},
+"ghg-202425-p22|k8last": {"short":46,"truth_chars":528,"held2":false,"misread":[["²","₂",[359.3,242.7,363.2,248.1]]]},
+"ghg-202425-p20|k8last": {"short":35,"truth_chars":645,"held2":false,"misread":[["²","₂",[426.6,328.5,430.4,333.7]],["²","₂",[426.6,310.3,430.4,315.5]]]}
 }
 }
