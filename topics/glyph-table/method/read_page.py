@@ -138,7 +138,7 @@ def solid(b):
     full = (1 << b[4]) - 1
     return any(b[6]) and all(r in (0, full) for r in b[6])
 
-LABELS = int(os.environ.get("LABELS", 2))      # how a table is built (`add`, run_other.extend): 3 = with the changes of results/preregistration-unknown-2026-12.md
+LABELS = int(os.environ.get("LABELS", 3))      # how a table is built (`add`, run_other.extend): 3 = the standard since 2026-12-25 (results/unknown-2026-12.md), 2 = before
 SIMPLE = BARS | set(".．,，、。・･'’`´^/／\\＼＝=~～〜") | set("エ工ェ力カヵロ口二ニ八ハへヘべベぺペ夕タ卜トリりO0oIl１Ｉｌ０Ｏｏ") | set("未末土士己已巳")      # drawn like a piece of a chart, or like another character: here a "?" may be that other one
 
 def add(table, b, c, th, bars=False):
@@ -785,7 +785,7 @@ def drawings(items):
     return out
 
 FIRST = dict(beside=False, zoom_parts=False, point=False, doubt=False)
-STANDARD = dict(beside=2, zoom_parts=True, point=True, doubt=9)     # doubt=7 until 2026-12-24, results/around-2026-12.md
+STANDARD = dict(beside=2, zoom_parts=True, point=True, doubt=10)     # doubt=9 until 2026-12-25, results/unknown-2026-12.md; doubt=7 until 2026-12-24, results/around-2026-12.md
 
 def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallback=None, scales=(1.0,), beside=None, zoom_parts=None, point=None, doubt=None):
     """Without beside, zoom_parts, point and doubt the page is read with STANDARD (since 2026-12-23, results/standard-2026-12.md), a vertical page with FIRST;
@@ -811,8 +811,8 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     doubt=6 (added 2026-12-23): a kana with an unread mark at its upper right is not read as the plain kana (`unvoiced`).
     doubt=7 (added 2026-12-24): the two lines of a slanted ＝ are not two dashes either (`paired`).
     doubt=8 (added 2026-12-24): a bold line printed sideways is cut into characters (`cut`).
-    doubt=9 (added 2026-12-24, the standard since that day): the enlargement is looked for among one of each shape (`kinds`), then area by area (`regions`), and a dash or a marker (▲) touching a stroked line is not a character either (`joined`).
-    doubt=10 (added 2026-12-24, not the standard): so is a bullet of a symbol font (`MARKERS`); `strokes` and `RINGS` (2026-12-25)."""
+    doubt=9 (added 2026-12-24, the standard until the next day): the enlargement is looked for among one of each shape (`kinds`), then area by area (`regions`), and a dash or a marker (▲) touching a stroked line is not a character either (`joined`).
+    doubt=10 (added 2026-12-24, the standard since 2026-12-25, results/unknown-2026-12.md): so is a bullet of a symbol font (`MARKERS`); `strokes` and `RINGS` (2026-12-25)."""
     base = FIRST if vertical else STANDARD; beside, zoom_parts, point, doubt = (base[k] if v is None else v for k, v in (("beside", beside), ("zoom_parts", zoom_parts), ("point", point), ("doubt", doubt)))
     fills, _ = glyphs.page_fills(pdf); rules = [glyphs.Fill([s]) for s in glyphs.page_rules(pdf)] if beside == 2 else []
     for r in rules: r.evenodd = False
