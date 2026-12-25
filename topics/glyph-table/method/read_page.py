@@ -26,7 +26,7 @@ read(pdf, table, th, thin=3, vertical=False, orient=True, info=None) -> (text, f
   (vertical=True: columns right to left, each read top to bottom).
   flags: glyphs to check by eye (see `risky`).
 """
-import json, math, sys, unicodedata
+import json, math, os, sys, unicodedata
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import glyphs
@@ -138,11 +138,16 @@ def solid(b):
     full = (1 << b[4]) - 1
     return any(b[6]) and all(r in (0, full) for r in b[6])
 
+LABELS = int(os.environ.get("LABELS", 2))      # how a table is built (`add`, run_other.extend): 3 = with the changes of results/preregistration-unknown-2026-12.md
+SIMPLE = BARS | set(".．,，、。・･'’`´^/／\\＼＝=~～〜") | set("エ工ェ力カヵロ口二ニ八ハへヘべベぺペ夕タ卜トリりO0oIl１Ｉｌ０Ｏｏ") | set("未末土士己已巳")      # drawn like a piece of a chart, or like another character: here a "?" may be that other one
+
 def add(table, b, c, th, bars=False):
     """bars (added 2026-12-22): a filled rectangle that lay in the box of some other character is a drawing, not that
     character; a person labelling the shape would see that. It enters as "?". bars=2 (added 2026-12-23, results/preregistration-standard2-2026-12.md):
-    an i can be drawn as two rectangles too."""
-    plain = bars and c not in BARS and not (bars == 2 and c == "i") and solid(b)
+    an i can be drawn as two rectangles too.
+    bars=3 (added 2026-12-24, results/preregistration-unknown-2026-12.md): "?" says that nobody knows what the shape is, not that it is another character. It no longer turns a
+    known entry into "?", and a later label names an unknown one, except for SIMPLE characters and filled rectangles."""
+    plain = bars and c not in BARS and not (bars >= 2 and c == "i") and solid(b)
     s, k = nearest(table, b)
     if k >= 0 and s >= th:                                 # building: grouping uses the global threshold
         e = table[k]; e[2] += 1; e[3].add(c); e[4] = min(e[4], s)
@@ -150,6 +155,9 @@ def add(table, b, c, th, bars=False):
         if len({unicodedata.normalize("NFKC", x) for x in e[3]}) > 1:
             e[1] = "?"                                     # look-alikes the table cannot tell apart
         if plain: e[1] = "?"
+        elif bars == 3 and "?" in e[3] and e[1] == "?" and not solid(e[0]):
+            known = {unicodedata.normalize("NFKC", x) for x in e[3] - {"?"}}
+            if len(known) == 1 and not (e[3] - {"?"}) & (SIMPLE | MARKERS): e[1] = min(e[3] - {"?"})
     else:
         table.append([b, "?" if plain else c, 1, {c}, 1.0])
 
@@ -237,6 +245,7 @@ UNDER, UNDER_MIN = 0.35, 3
 
 DASH = set("-－‐―—–ー一")
 MARKER = set("▲△▼▽●○◯〇◎■□◆◇")      # doubt=9: the markers of a chart's line are drawn on it
+MARKERS = MARKER | set("◼◾▪■•●") | {chr(c) for c in range(0xF020, 0xF100)}      # doubt=10: the bullets of a symbol font too, which have a code of their own
 TWINS = set("未末土士己已巳")      # doubt=9: apart by the length of a stroke; under an enlargement one passes for the other
 
 def joined(items, subs, chars=DASH):
@@ -784,7 +793,8 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     doubt=6 (added 2026-12-23): a kana with an unread mark at its upper right is not read as the plain kana (`unvoiced`).
     doubt=7 (added 2026-12-24): the two lines of a slanted ＝ are not two dashes either (`paired`).
     doubt=8 (added 2026-12-24): a bold line printed sideways is cut into characters (`cut`).
-    doubt=9 (added 2026-12-24, the standard since that day): the enlargement is looked for among one of each shape (`kinds`), then area by area (`regions`), and a dash or a marker (▲) touching a stroked line is not a character either (`joined`)."""
+    doubt=9 (added 2026-12-24, the standard since that day): the enlargement is looked for among one of each shape (`kinds`), then area by area (`regions`), and a dash or a marker (▲) touching a stroked line is not a character either (`joined`).
+    doubt=10 (added 2026-12-24, not the standard): so is a bullet of a symbol font (`MARKERS`)."""
     base = FIRST if vertical else STANDARD; beside, zoom_parts, point, doubt = (base[k] if v is None else v for k, v in (("beside", beside), ("zoom_parts", zoom_parts), ("point", point), ("doubt", doubt)))
     fills, _ = glyphs.page_fills(pdf); rules = [glyphs.Fill([s]) for s in glyphs.page_rules(pdf)] if beside == 2 else []
     for r in rules: r.evenodd = False
@@ -843,7 +853,7 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     unknown = sum(k < 0 for _, k, _ in items) / max(1, len(items)); n_drawn = len(drawings(items) | (dashes(items, fills) if doubt >= 3 else set())) if zoom_parts else 0
     unknown2 = (sum(k < 0 for _, k, _ in items) - n_drawn) / max(1, len(items) - n_drawn)
     if beside == 2 and doubt >= 9:
-        for i in joined([(b, None if k < 0 else table[k][1]) for b, k, _ in items], lines, MARKER): items[i] = (items[i][0], -1, False)
+        for i in joined([(b, None if k < 0 else table[k][1]) for b, k, _ in items], lines, MARKERS if doubt >= 10 else MARKER): items[i] = (items[i][0], -1, False)
     if beside:
         for f in (lambda t: joined(t, drawn), lambda t: alone(t, True, point, doubt >= 4)) if beside == 2 else (alone,):
             for i in f([(b, None if k < 0 else table[k][1]) for b, k, _ in items]): items[i] = (items[i][0], -1, False)

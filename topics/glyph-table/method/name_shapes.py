@@ -74,7 +74,7 @@ def shapes(d, old, new, W):
     global T
     glyphs.SIZE_TOL, run_other.TH = TOL, TH
     with Pool(W) as p: L = [x for _, x in p.map(labels, pages(d, old), chunksize=1)]
-    T = run_other.extend(read_page.Table(), L, True, True, 2)
+    T = run_other.extend(read_page.Table(), L, True, True, read_page.LABELS)
     with Pool(W) as p: found = p.map(unread, pages(d, new), chunksize=1)
     knn = ml_knn2.KNN2([(g[0], g[1]) for gl, _ in L for g in gl], [], 2.0)
     G = group(found); sug = [candidates(knn, b, {c for c in cs if c}) for b, _, cs in G]
@@ -104,7 +104,7 @@ def names(D, replies, agree=True):
 def extended(table, named):
     """The table with these shapes added, by the table's own rules (a shape like an entry of another character makes that entry unsure)."""
     t = read_page.copy(table)
-    for s, c in named: read_page.add(t, tuple(s["bitmap"]), c, TH, bars=2)
+    for s, c in named: read_page.add(t, tuple(s["bitmap"]), c, TH, bars=read_page.LABELS)
     return t
 
 def ask(cap, files, workers=24, model=MODEL, price=PRICE, dest_end=".replies.json", want=None, effort="high", turned=False):

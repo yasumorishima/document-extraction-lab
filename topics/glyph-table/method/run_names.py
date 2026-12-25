@@ -30,7 +30,7 @@ if __name__ == "__main__":
         with Pool(W) as p: L = [x for _, x in p.map(labels, pages(d, D["issue"]), chunksize=1)]
         both, ai = ns.names(D, R), ns.names(D, R, False)
         own = [(s, c) for s, c in both if s["enlarged"]]
-        T = {"base": base, "own": ns.extended(base, own), "both": ns.extended(base, both), "ai": ns.extended(base, ai), "truth": run_other.extend(read_page.copy(base), L, True, True, 2)}
+        T = {"base": base, "own": ns.extended(base, own), "both": ns.extended(base, both), "ai": ns.extended(base, ai), "truth": run_other.extend(read_page.copy(base), L, True, True, read_page.LABELS)}
         info[f"{D['table']}+{D['issue']}"] = {"shapes": len(D["shapes"]), "places": sum(len(s["places"]) for s in D["shapes"] if not s["enlarged"]), "named": {"own": len(own), "both": len(both), "ai": len(ai)}, "usd": round(sum(o["usd"] for o in R.values()), 4),
                                               "broken": sum("broken" in o for o in R.values()), "table": {a: [len(t), sum(e[1] == "?" for e in t)] for a, t in T.items()}}
         for a, t in T.items():

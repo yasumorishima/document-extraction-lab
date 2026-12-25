@@ -16,7 +16,7 @@ def pages(d, issue):
 def labels(pdf): return pdf, run_other.labels_scaled((pdf, 1.0))
 
 def table(job):
-    key, ls = job; return key, run_other.extend(read_page.Table(), ls, True, True, 2)
+    key, ls = job; return key, run_other.extend(read_page.Table(), ls, True, True, read_page.LABELS)
 
 if __name__ == "__main__":
     d, out, specs = sys.argv[1], sys.argv[2], [re.match(r"(.+?):(.+?)=(.+)", s).groups() for s in sys.argv[3:]]; W = int(os.environ.get("W", 4)); only = os.environ.get("PAGES")
