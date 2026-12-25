@@ -770,7 +770,7 @@ def on_line(table, items, src, zs, th, heavy=frozenset()):
     """doubt=14 (added 2026-12-25, results/preregistration-line-2026-12.md): characters told apart by their size (s and S, 口 and ロ, the minus sign) stay "?" under an enlargement.
     An issue printed 4% larger than the table's has one in every line. Such a shape is read when at least L_MIN of its L_NEAR nearest glyphs on the same line, and L_SHARE of them,
     were read under one and the same small enlargement (L_ZOOM) and stood in the table in one and the same font size, and under that enlargement the shape is like
-    one character only of the table in that font size. Entries the table cannot tell apart stay "?", and so do 一 and ー. A minus sign must stand right before a digit.
+    one character only of the table in that font size. On a line in the table's own size nothing is done: what is "?" there is in doubt for another reason (an i among I, 2026-12-25). Entries the table cannot tell apart stay "?", and so do 一 and ー. A minus sign must stand right before a digit.
     zs = the enlargement of each item. Changes items in place; returns the positions read."""
     near = lambda a, b: abs(a / b - 1) <= L_SAME
     sizes = getattr(table, "sizes", {}); rows = {}; out = []
@@ -783,7 +783,7 @@ def on_line(table, items, src, zs, th, heavy=frozenset()):
         c = [j for d, j in sorted(c)[:L_NEAR] if d <= L_GAP]
         if len(c) < L_MIN: continue
         z = tuple(sorted(zs[j][a] for j in c)[len(c) // 2] for a in (0, 1)); same = [j for j in c if near(zs[j][0], z[0]) and near(zs[j][1], z[1])]
-        if max(abs(q - 1) for q in z) > L_ZOOM or len(same) < max(L_MIN, L_SHARE * len(c)): continue
+        if not L_SAME < max(abs(q - 1) for q in z) <= L_ZOOM or len(same) < max(L_MIN, L_SHARE * len(c)): continue
         pts = [{q for _, q in sizes[items[j][1]]} for j in same]; votes = {q: sum(any(near(q, r) for r in v) for v in pts) for v in pts for q in v}; pt = max(sorted(votes), key=votes.get)
         if votes[pt] < max(L_MIN, L_SHARE * len(c)) or any(v == votes[pt] and not near(q, pt) for q, v in votes.items()): continue      # no one font size
         hits = {}
@@ -798,6 +798,7 @@ def on_line(table, items, src, zs, th, heavy=frozenset()):
         ch = min(names)
         if ch in "一ー?" or ch in TWINS or not (ch.isalnum() or ch in DASH): continue
         if ch in DASH and not any(q[1] >= 0 and unicodedata.normalize("NFKC", table[q[1]][1]).isdigit() and 0 <= q[0][0] - b[2] <= 0.5 * pt and q[0][1] - 0.1 * pt <= y <= q[0][3] for q in items): continue
+        if len(src[i]) > 1 and ch in "lI|1!": continue      # i, whose dot is near its stem
         out.append((i, max(hits, key=hits.get)))
     for i, e in out: items[i] = (items[i][0], e, False)
     return [i for i, _ in out]

@@ -46,3 +46,21 @@ All pass: `doubt=14` becomes the standard. Otherwise it stays off.
 - Left out: pages 1-5 of jinsui 2025-06 and 2025-10 (a font that is not embedded). No other page is left out; `check_truth.py` has no line for any issue; no character stands outside its page and no page has more than 2% of its characters without a shape. `check_drawn.py` on jinsui 2024-08: nothing marked (on 2025-06 it could not be run, it wants page 1).
 - Characters: 74,186 on 53 pages (jinsui 65,518 on 26, `shukur` 8,668 on 27). jinsui is read with two tables, so 139,704 characters are read in each arm.
 - The code is that of the registration commit (`ef8a636`).
+
+## Round 2 (written 2026-12-25, after round 1, before the issues below are prepared or read)
+
+Round 1 passed its bars on the unread pages, but the check on the self-made samples that has to come before a switch found **one misread added** (points moved by 0.1 pt: an `i` read as `I`, 18 -> 19). The owner had been told that one added misread anywhere keeps the rule out, so round 1 does not make `doubt=14` the standard.
+
+Cause: the line was printed in the table's own size. There the reading had left the `i` "?" because it could not tell it from `I`; the new rule, made for lines in another size, overruled it.
+
+Change, both narrowing: `on_line` does nothing on a line whose enlargement is within 1% of 1, and a shape of more than one outline is never read as `l`, `I`, `|`, `1` or `!`.
+
+**Read** (none read before): jinsui 2024-02, 03, 05, 07, 09, 11, 2025-01, 03, each with the tables of 2020-10 and of 2023-05; `shukur` 2015 and 2025, pages 21-29, table of 2017. Leaving out as in round 1.
+
+**Bars**: L1, L2, L3 as above, with 200 newly read glyphs looked at (seed 20261226), and
+
+- **L4 samples**: on the self-made samples (319 pages, 20 conditions) no condition has more misreads than with the standard.
+
+All four pass, and no misread is added on the pages already read: `doubt=14` becomes the standard. Otherwise it stays off.
+
+Seen before this commit, with the narrowed code: samples 20 conditions, no misread added (jitter 0.1: 18 -> 18). Pages already read, those of round 1 included (544 readings, 674,048 characters): no misread added, missing 38,994 -> 29,236.
