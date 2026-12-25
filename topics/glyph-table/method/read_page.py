@@ -850,7 +850,7 @@ def drawings(items):
     return out
 
 FIRST = dict(beside=False, zoom_parts=False, point=False, doubt=False)
-STANDARD = dict(beside=2, zoom_parts=True, point=True, doubt=11)     # doubt=10 for some hours of 2026-12-25, results/kin-2026-12.md; doubt=9 until 2026-12-25, results/unknown-2026-12.md; doubt=7 until 2026-12-24, results/around-2026-12.md
+STANDARD = dict(beside=2, zoom_parts=True, point=True, doubt=12)     # doubt=11 for some hours of 2026-12-25, results/pieces-2026-12.md; doubt=10 before, results/kin-2026-12.md; doubt=9 until 2026-12-25, results/unknown-2026-12.md; doubt=7 until 2026-12-24, results/around-2026-12.md
 
 def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallback=None, scales=(1.0,), beside=None, zoom_parts=None, point=None, doubt=None):
     """Without beside, zoom_parts, point and doubt the page is read with STANDARD (since 2026-12-23, results/standard-2026-12.md), a vertical page with FIRST;
@@ -878,8 +878,8 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     doubt=8 (added 2026-12-24): a bold line printed sideways is cut into characters (`cut`).
     doubt=9 (added 2026-12-24, the standard until the next day): the enlargement is looked for among one of each shape (`kinds`), then area by area (`regions`), and a dash or a marker (▲) touching a stroked line is not a character either (`joined`).
     doubt=10 (added 2026-12-24, the standard for a part of 2026-12-25, results/unknown-2026-12.md): so is a bullet of a symbol font (`MARKERS`); `strokes` and `RINGS` (2026-12-25).
-    doubt=11 (added 2026-12-25, the standard since that day, results/kin-2026-12.md): another entry of the same character may take a shape, and pieces are counted (`kin`); a ring above a kana (`unvoiced`); a straight page with slanted drawings is not tilted (`skew`).
-    doubt=12 (added 2026-12-25): one piece of an unread shape is not a character (`same_glyph`), nor is a piece of a frame drawn in pieces (`chained`)."""
+    doubt=11 (added 2026-12-25, the standard for a part of that day, results/kin-2026-12.md): another entry of the same character may take a shape, and pieces are counted (`kin`); a ring above a kana (`unvoiced`); a straight page with slanted drawings is not tilted (`skew`).
+    doubt=12 (added 2026-12-25, the standard since that day, results/pieces-2026-12.md): one piece of an unread shape is not a character (`same_glyph`), nor is a piece of a frame drawn in pieces (`chained`)."""
     base = FIRST if vertical else STANDARD; beside, zoom_parts, point, doubt = (base[k] if v is None else v for k, v in (("beside", beside), ("zoom_parts", zoom_parts), ("point", point), ("doubt", doubt)))
     if isinstance(table, Table):
         table.kin = doubt >= 11; table.whole = doubt >= 12
