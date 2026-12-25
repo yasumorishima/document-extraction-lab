@@ -153,7 +153,7 @@ def solid(b):
     full = (1 << b[4]) - 1
     return any(b[6]) and all(r in (0, full) for r in b[6])
 
-LABELS = int(os.environ.get("LABELS", 3))      # how a table is built (`add`, run_other.extend): 4 = 3, and outlines where the boxes of slanted characters overlap are no longer dropped (`labelled_glyphs`, results/preregistration-slant-2026-12.md); 3 = the standard since 2026-12-25 (results/unknown-2026-12.md), 2 = before
+LABELS = int(os.environ.get("LABELS", 4))      # how a table is built (`add`, run_other.extend): 4 = the standard since 2026-12-25 (results/slant-2026-12.md): 3, and outlines where the boxes of slanted characters overlap are no longer dropped (`labelled_glyphs`); 3 = the standard for a part of 2026-12-25 (results/unknown-2026-12.md), 2 = before
 SIMPLE = BARS | set(".．,，、。・･'’`´^/／\\＼＝=~～〜") | set("エ工ェ力カヵロ口二ニ八ハへヘべベぺペ夕タ卜トリりO0oIl１Ｉｌ０Ｏｏ") | set("未末土士己已巳")      # drawn like a piece of a chart, or like another character: here a "?" may be that other one
 
 def add(table, b, c, th, bars=False):
@@ -874,7 +874,7 @@ def drawings(items):
     return out
 
 FIRST = dict(beside=False, zoom_parts=False, point=False, doubt=False)
-STANDARD = dict(beside=2, zoom_parts=True, point=True, doubt=12)     # doubt=11 for some hours of 2026-12-25, results/pieces-2026-12.md; doubt=10 before, results/kin-2026-12.md; doubt=9 until 2026-12-25, results/unknown-2026-12.md; doubt=7 until 2026-12-24, results/around-2026-12.md
+STANDARD = dict(beside=2, zoom_parts=True, point=True, doubt=13)     # doubt=12 for some hours of 2026-12-25, results/slant-2026-12.md; doubt=11 for some hours of 2026-12-25, results/pieces-2026-12.md; doubt=10 before, results/kin-2026-12.md; doubt=9 until 2026-12-25, results/unknown-2026-12.md; doubt=7 until 2026-12-24, results/around-2026-12.md
 
 def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallback=None, scales=(1.0,), beside=None, zoom_parts=None, point=None, doubt=None):
     """Without beside, zoom_parts, point and doubt the page is read with STANDARD (since 2026-12-23, results/standard-2026-12.md), a vertical page with FIRST;
@@ -903,8 +903,8 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     doubt=9 (added 2026-12-24, the standard until the next day): the enlargement is looked for among one of each shape (`kinds`), then area by area (`regions`), and a dash or a marker (▲) touching a stroked line is not a character either (`joined`).
     doubt=10 (added 2026-12-24, the standard for a part of 2026-12-25, results/unknown-2026-12.md): so is a bullet of a symbol font (`MARKERS`); `strokes` and `RINGS` (2026-12-25).
     doubt=11 (added 2026-12-25, the standard for a part of that day, results/kin-2026-12.md): another entry of the same character may take a shape, and pieces are counted (`kin`); a ring above a kana (`unvoiced`); a straight page with slanted drawings is not tilted (`skew`).
-    doubt=12 (added 2026-12-25, the standard since that day, results/pieces-2026-12.md): one piece of an unread shape is not a character (`same_glyph`), nor is a piece of a frame drawn in pieces (`chained`).
-    doubt=13 (added 2026-12-25, results/preregistration-slant-2026-12.md): a shape of imitated bold that is like one character only needs the threshold alone (`only_like`), and parts of a shape
+    doubt=12 (added 2026-12-25, the standard for a part of that day, results/pieces-2026-12.md): one piece of an unread shape is not a character (`same_glyph`), nor is a piece of a frame drawn in pieces (`chained`).
+    doubt=13 (added 2026-12-25, the standard since that day, results/slant-2026-12.md): a shape of imitated bold that is like one character only needs the threshold alone (`only_like`), and parts of a shape
     turned down as a whole are not other characters (both at the printed size only)."""
     base = FIRST if vertical else STANDARD; beside, zoom_parts, point, doubt = (base[k] if v is None else v for k, v in (("beside", beside), ("zoom_parts", zoom_parts), ("point", point), ("doubt", doubt)))
     if isinstance(table, Table):
