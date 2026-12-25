@@ -54,3 +54,8 @@ The 6 misreads are gone; on the pages read before (187, and the 142 of round 1) 
 | B3 | text layer | shuku yearly 2021, 2022 (+ 2023; 24 pages); kanko 2024 Q1 to Q4 (+ 2025 Q1; 24); juchu-202101, 02, 04, 05 (+ 202107, 08; 40) |
 
 Checks before reading, arms and bars U1 to U4 as in round 1. Where the original PDF has no text for a character, the glyph read there is looked at, and it is not counted in the number of characters. If all pass, the new arm becomes the standard.
+
+### Addendum to round 2 (2026-12-25, after preparing, before any reading)
+- Ghostscript damages the text of ghg-202419 (17 pages), kanko 2024 Q3 and shuku yearly 2021 (every page); the shapes are drawn right (`check_drawn.py`: at most 1.7% of the ink differs). Their truth comes from the original PDF.
+- 194 characters stand outside their page (ghg-202419: 193, ghg-202319: 1) and are taken out of the truth. A shape was looked up at the place of every character: no page lacks more than 2%.
+- Characters read: A3 64,283, B3 102,453. The original PDF of ghg-202411 has 1,736 blanks, some of them in place of printed characters.
