@@ -373,7 +373,8 @@ OVER, APART = 0.5, 0.3
 
 def same_glyph(b, u):
     """doubt=12 (added 2026-12-25, results/preregistration-pieces-2026-12.md): two parts of one fill stand over one another, or one in the other: they are
-    pieces of one character (the outer line of ○, which alone is a ●; the lowest stroke of 三). Characters set side by side in one fill do not overlap that much."""
+    pieces of one character (the outer line of ○, which alone is a ●; the lowest stroke of 三). Characters set side by side in one fill do not overlap that much.
+    Asked for accepted parts of a single outline only (round 2): 続 read from seven outlines with one stroke left over is a 続, no chance match."""
     w = min(b[2], u[2]) - max(b[0], u[0]); gap = max(b[1], u[1]) - min(b[3], u[3])
     return w >= OVER * min(b[2] - b[0], u[2] - u[0]) and gap <= APART * max(max(b[2], u[2]) - min(b[0], u[0]), max(b[3], u[3]) - min(b[1], u[1]))
 
@@ -391,13 +392,12 @@ def _split(table, subs, th):
             gain = (b[2] - b[0]) if k >= 0 else 0.0
             if j - i > 1 and k < 0: continue          # unmatched pieces are reported one by one
             if b is None: b = glyphs.bitmap(units[i:j], evenodd=getattr(subs, "evenodd", False))
-            cand = (best[i][0] + gain, best[i][1] + [(b, k)])
+            cand = (best[i][0] + gain, best[i][1] + [(b, k, j - i)])
             if best[j] is None or cand[0] > best[j][0] + 1e-9 or (abs(cand[0] - best[j][0]) <= 1e-9 and len(cand[1]) < len(best[j][1])):
                 best[j] = cand
-    out = []; parts = best[n][1]; lost = [b for b, k in parts if k < 0]
+    out = []; parts = best[n][1]; lost = [b for b, k, _ in parts if k < 0]
     # an accepted part inside an unmatched one is its hole or its dot (the inside of an unknown "8" looks like "・"): not a character (2026-12-22)
-    parts = [(b, -1 if k >= 0 and any(u[0] <= b[0] + 0.1 and b[2] <= u[2] + 0.1 for u in lost) else k) for b, k in parts]
-    if getattr(table, "whole", False): parts = [(b, -1 if k >= 0 and any(same_glyph(b, u) for u in lost) else k) for b, k in parts]
+    parts = [(b, -1 if k >= 0 and any(u[0] <= b[0] + 0.1 and b[2] <= u[2] + 0.1 for u in lost) or k >= 0 and m == 1 and getattr(table, "whole", False) and any(same_glyph(b, u) for u in lost) else k) for b, k, m in parts]
     for b, k in parts:                                # merge neighbouring unmatched pieces that overlap in x
         if k < 0 and out and out[-1][1] < 0 and b[0] < out[-1][0][2]:
             prev = out[-1][0]; out[-1] = ((min(prev[0], b[0]), min(prev[1], b[1]), max(prev[2], b[2]), max(prev[3], b[3]), 0, 0, []), -1)
