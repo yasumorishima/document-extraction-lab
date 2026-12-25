@@ -43,7 +43,7 @@ Pages already read (21-29 of 2015, 2024 and 2025), so no verdict. The reading wa
 
 With more sizes, chance agreements far from 1 (around 0.65) fill the neighbourhoods and push the sharp, right one off the list. The one tried in its place read 4. So a bigger table can hide a print size on a page with little text. Seen on one page by watching the search; pages 21 and 25 also got worse and were not traced.
 
-Not tried: always trying the candidates that are most frequent on their own as well.
+Fixed the same day: `own-2026-12.md`.
 
 ## Left
 
