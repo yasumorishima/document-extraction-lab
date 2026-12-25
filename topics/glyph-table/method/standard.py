@@ -22,7 +22,7 @@ def save(path, table, th, tol):
 
 def load(path):
     """(table, threshold); sets the size tolerance the table was built with."""
-    d = json.load(open(path)); t = read_page.Table([(*b[:6], b[6]), c, n, set(seen), low] for b, c, n, seen, low in d["entries"])
+    d = json.load(open(path)); t = read_page.Table([(*b[:6], glyphs.Rows(b[6])), c, n, set(seen), low] for b, c, n, seen, low in d["entries"])
     for i in d.get("bold_only", []): t[i][0] = glyphs.Bold(t[i][0])
     t.sizes = {i: {tuple(x) for x in v} for i, v in enumerate(d.get("font_sizes", [])) if v}
     t.one_per_fill = d["one_glyph_per_fill"]; glyphs.SIZE_TOL = d["size_tol_px"]; return t, d["threshold"]
