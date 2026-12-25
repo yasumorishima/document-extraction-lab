@@ -106,10 +106,10 @@ def rivals(labelled):
     return out
 
 def extend(table, labelled, plus=False, sized=False, alone=False):
-    out = (strangers(labelled, alone == 3) if sized else set()) | (rivals(labelled) if alone else set())
+    out = (strangers(labelled, alone >= 3) if sized else set()) | (rivals(labelled) if alone else set())
     for i, (gl, per) in enumerate(labelled):
         if per and max(per) > 1: table.one_per_fill = False
-        for j, (b, c, big, *_) in enumerate(gl): read_page.add(table, b, "?" if plus and big or (i, j) in out else c, TH, bars=int(alone) if alone in (2, 3) else True)
+        for j, (b, c, big, *_) in enumerate(gl): read_page.add(table, b, "?" if plus and big or (i, j) in out else c, TH, bars=int(alone) if alone in (2, 3, 4) else True)
     return table
 
 def read_one(job):
