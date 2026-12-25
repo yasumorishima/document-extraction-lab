@@ -1,0 +1,182 @@
+{
+"kanko-202512-p1|kanko-202511": {
+"truth_chars": 1264,
+"short": 563,
+"held2": true,
+"flagged": 0
+},
+"kanko-202512-p3|kanko-202511": {
+"truth_chars": 1413,
+"short": 514,
+"held2": true,
+"flagged": 0
+},
+"kanko-202512-p2|kanko-202511": {
+"truth_chars": 1225,
+"short": 374,
+"held2": true,
+"flagged": 0
+},
+"kanko-202512-p4|kanko-202511": {
+"truth_chars": 2986,
+"short": 655,
+"held2": false,
+"flagged": 0
+},
+"kanko-202512-p6|kanko-202511": {
+"truth_chars": 808,
+"short": 133,
+"held2": false,
+"flagged": 0
+},
+"kanko-202512-p5|kanko-202511": {
+"truth_chars": 683,
+"short": 417,
+"held2": true,
+"flagged": 1
+},
+"kanko-202513-p1|kanko-202511": {
+"truth_chars": 1260,
+"short": 677,
+"held2": true,
+"flagged": 0
+},
+"kanko-202513-p2|kanko-202511": {
+"truth_chars": 1205,
+"short": 452,
+"held2": true,
+"flagged": 0
+},
+"kanko-202513-p3|kanko-202511": {
+"truth_chars": 1397,
+"short": 544,
+"held2": true,
+"flagged": 0
+},
+"kanko-202513-p5|kanko-202511": {
+"truth_chars": 716,
+"short": 442,
+"held2": true,
+"flagged": 0
+},
+"kanko-202513-p4|kanko-202511": {
+"truth_chars": 2976,
+"short": 576,
+"held2": false,
+"flagged": 0
+},
+"kanko-202513-p6|kanko-202511": {
+"truth_chars": 794,
+"short": 114,
+"held2": false,
+"flagged": 0
+},
+"kanko-202411-p2|kanko-202511": {
+"truth_chars": 1469,
+"short": 524,
+"held2": true,
+"flagged": 0
+},
+"kanko-202411-p1|kanko-202511": {
+"truth_chars": 1525,
+"short": 847,
+"held2": true,
+"flagged": 0
+},
+"kanko-202411-p5|kanko-202511": {
+"truth_chars": 822,
+"short": 483,
+"held2": true,
+"flagged": 1
+},
+"kanko-202411-p6|kanko-202511": {
+"truth_chars": 662,
+"short": 128,
+"held2": false,
+"flagged": 0
+},
+"kanko-202412-p1|kanko-202511": {
+"truth_chars": 1591,
+"short": 993,
+"held2": true,
+"flagged": 0
+},
+"kanko-202411-p3|kanko-202511": {
+"truth_chars": 1911,
+"short": 831,
+"held2": true,
+"flagged": 0
+},
+"kanko-202412-p3|kanko-202511": {
+"truth_chars": 1958,
+"short": 785,
+"held2": true,
+"flagged": 0
+},
+"kanko-202412-p4|kanko-202511": {
+"truth_chars": 3575,
+"short": 1008,
+"held2": false,
+"flagged": 0
+},
+"kanko-202412-p5|kanko-202511": {
+"truth_chars": 951,
+"short": 644,
+"held2": true,
+"flagged": 0
+},
+"kanko-202411-p4|kanko-202511": {
+"truth_chars": 3452,
+"short": 745,
+"held2": false,
+"flagged": 0
+},
+"kanko-202412-p2|kanko-202511": {
+"truth_chars": 1510,
+"short": 502,
+"held2": true,
+"flagged": 0
+},
+"kanko-202412-p6|kanko-202511": {
+"truth_chars": 667,
+"short": 75,
+"held2": false,
+"flagged": 0
+},
+"kanko-202414-p1|kanko-202511": {
+"truth_chars": 1617,
+"short": 1016,
+"held2": true,
+"flagged": 0
+},
+"kanko-202414-p5|kanko-202511": {
+"truth_chars": 983,
+"short": 579,
+"held2": true,
+"flagged": 1
+},
+"kanko-202414-p3|kanko-202511": {
+"truth_chars": 1869,
+"short": 692,
+"held2": true,
+"flagged": 0
+},
+"kanko-202414-p4|kanko-202511": {
+"truth_chars": 3467,
+"short": 654,
+"held2": false,
+"flagged": 0
+},
+"kanko-202414-p6|kanko-202511": {
+"truth_chars": 664,
+"short": 152,
+"held2": false,
+"flagged": 0
+},
+"kanko-202414-p2|kanko-202511": {
+"truth_chars": 1415,
+"short": 423,
+"held2": true,
+"flagged": 0
+}
+}

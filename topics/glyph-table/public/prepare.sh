@@ -8,6 +8,8 @@
 #   <out>/YYYYMM-pK-text.pdf        page K, text kept     -> truth (truth_from_text.py)
 #   <out>/YYYYMM-pK-outline.pdf     page K, Ghostscript -dNoOutputFonts (no text, glyphs as shapes)
 #   <out>/YYYYMM-pK-truth.json
+# DPI: resolution Ghostscript works at. At 720, its default, the outlines come out shifted by 0.02-0.05 pt on average and up to 0.2 pt against 7200, enough to
+# spoil a comparison across print sizes (results/rounding-2026-12.md). Every result before 2026-12-25 was made with 720. Do not mix the two in one table.
 # Needs: curl, Ghostscript, a Python with pdfminer.six (PY, default python3).
 set -e
 OUT=${1:-/tmp/jinsui}; PY=${PY:-python3}; HERE=$(dirname "$0")
@@ -19,7 +21,7 @@ for ym in $MONTHS; do
   k=1
   while [ $k -le $n ]; do
     gs -q -dBATCH -dNOPAUSE -dSAFER -sDEVICE=pdfwrite -dFirstPage=$k -dLastPage=$k -sOutputFile="$OUT/$ym-p$k-text.pdf" "$OUT/$ym.pdf"
-    gs -q -dBATCH -dNOPAUSE -dSAFER -sDEVICE=pdfwrite -dNoOutputFonts -dFirstPage=$k -dLastPage=$k -sOutputFile="$OUT/$ym-p$k-outline.pdf" "$OUT/$ym.pdf"
+    gs -q -dBATCH -dNOPAUSE -dSAFER -sDEVICE=pdfwrite -r${DPI:-720} -dNoOutputFonts -dFirstPage=$k -dLastPage=$k -sOutputFile="$OUT/$ym-p$k-outline.pdf" "$OUT/$ym.pdf"
     $PY "$HERE/truth_from_text.py" "$OUT/$ym-p$k-text.pdf" "$OUT/$ym-p$k-truth.json" $TRUTH_OPTS > /dev/null
     k=$((k + 1))
   done
