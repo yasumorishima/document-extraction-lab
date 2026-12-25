@@ -1,0 +1,41 @@
+# Pre-registration: a shape none of whose pieces is known stays one shape (`doubt=16`)
+
+Written 2026-12-25, before the pages below are read. No API.
+
+## Why
+
+`split-2026-12.md`: when a table has seen one drawn shape hold two characters (`one_per_fill` off), every shape of several outlines that does not fit as a whole is split, to find the characters in it. If the page is printed 0.6% larger than the table, 泊, 別 and 運 do not fit, their pieces fit nothing, and the enlargement is never tried on the whole character.
+
+## Change
+
+- After splitting, when no piece is read, the shape is kept as one item, if it may be one character (`one_character`: thicker than a point, some outline of 2 points or more, no wider than 1.6 times its height and no higher than 5 times its width; so not a dotted rule and not a run of characters). Runs of imitated bold are left out.
+- These shapes take no part until the search for enlargements has come to its end for all the others, so nothing found before changes. Then they are tried, first under the enlargements the page is known to have.
+
+The trial in `split-2026-12.md` had neither condition, and two pages lost 3 and 13 characters. Looked into: on one, the additional shapes made another enlargement win first; on the other, a dotted underline drawn as one shape had become a neighbour that agreed with nothing. The two conditions remove both.
+
+## Seen on pages already read (so no verdict)
+
+(Still running; filled in before the registration commit. This file is a draft until then.)
+
+## Read (none read before)
+
+| read | table |
+|---|---|
+| yearly shuku report (`shukur`) 2012, 2013, 2014, pages 5-7, 9-27, 29 (69 pages) | 2017; 2017 and 2024 together |
+| the same report 2021, 2022, 2023, pages 31, 40, 46, 52, 58, 65, 70 (21 pages, tables of figures) | the same two |
+| maikin 2026-10, first report, 17 pages | maikin 2023-10 |
+
+The rule does nothing with a table that has `one_per_fill` on, so only reports whose table has it off are read.
+
+Left out before any reading: 2011 (the text layer of the original is damaged, `check_truth.py`), 2010 and earlier (fonts not embedded); a report on the economic effects of tourism (`keizai`, damaged text layer, and its own table has `one_per_fill` on); pages 8 and 28 of `shukur` (blank). `check_truth.py` on the rest: only "-" and page numbers differ, and on page 29 of 2012-2014 about 60 characters stand in the prepared text layer that `pdftotext` does not show for the original. No page is marked as damaged. Every font is embedded.
+
+**Arms**: `doubt=15` (the standard) and `doubt=16`, same tables, 7200 dpi, threshold 0.936.
+
+## Bars
+
+- **W1 safety**: no real misread that the standard does not make, not one. All flagged glyphs of both arms are looked at in the image, and 200 of the newly read glyphs (seed 20261228; all if fewer).
+- **W2 useful**: fewer characters missing in all, by at least 5%.
+- **W3 no harm**: no issue with any table misses more characters than with the standard by over 0.2 points; at most 1 more page held in all.
+- **W4 samples** (319 pages, 20 conditions): no condition with more misreads. Checked before this registration.
+
+All pass, and no misread is added on the pages already read: `doubt=16` becomes the standard. Otherwise it stays off.
