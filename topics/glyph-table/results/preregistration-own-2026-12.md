@@ -35,3 +35,11 @@ Pages with a font that is not embedded, blank pages and pages `check_truth.py` m
 - **O4 samples** (319 pages, 20 conditions): no condition with more misreads. Checked before this registration.
 
 All pass, and no misread is added on the pages already read: `doubt=15` becomes the standard. Otherwise it stays off.
+
+## Addendum (2026-12-25, after preparing, before any reading)
+
+- Left out: page 8 of the three yearly issues (blank).
+- `check_truth.py`: page 16 of each yearly issue has 31 "-" in the prepared text layer that the original's does not show; pages 28 and 29 of 2021 lack 3 digits each that the original's has. Nothing is marked as damaged; no character stands outside its page.
+- Characters: 95,377 on 70 pages (`shukur` 84,987 on 66, jinsui 10,390 on 4), 190,754 read in each arm.
+- The tables: 2017 from 25 pages, 2024 from 26.
+- The code is that of the registration commit (`c20c0bc`).
