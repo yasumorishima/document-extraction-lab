@@ -56,3 +56,8 @@ Cause: in lines of imitated bold 続 is read from its outlines with one stroke l
 The second table is a deliberately poor one: it comes from another document, so many characters are in no size of the table and their fills are taken apart. That is where the misreads of the first kind arise. Its missing characters say nothing about normal use.
 
 **Arms, bars and checks before reading** as in round 1 (P1, P2, P3), P1 and P3 with the same numbers. All real misreads of `doubt=11` on these pages are listed by kind.
+
+## Addendum to round 2 (after preparing, before any reading)
+- `check_truth.py`: no line for geppo; the yearly reports as in round 1. Page 1 of 2018 is left out as page 1 of 2017 was (spine text outside the visible page), and so are the blank pages 2, 4 and 8.
+- No other page has more than 2% of its characters without a shape at their place; none stands outside its page. `check_drawn.py` marks pages 19 and 20 of the yearly report, as in round 1 (bolder lines).
+- Characters: 125,083 on 110 pages (geppo 51,698 on 60, yearly reports 73,385 on 50).
