@@ -40,8 +40,9 @@ class Table(list):
     """The glyph table, with an index by bitmap width and height: glyphs.dice() scores 0
     whenever the sizes differ by more than glyphs.SIZE_TOL, so only nearby sizes are compared."""
     one_per_fill = True
+    kin = False          # set by read(doubt=11)
     def __init__(self, *a):
-        super().__init__(*a); self.index = {}
+        super().__init__(*a); self.index = {}; self.pieces = {}
         for i, e in enumerate(self): self.index.setdefault((e[0][4], e[0][5]), []).append(i)
     def append(self, e):
         if type(e[0][6]) is list: e[0] = type(e[0])((*e[0][:6], glyphs.Rows(e[0][6])))      # shapes from a json file: the fast way in dice(), the same result
@@ -299,7 +300,43 @@ def risky(table, b, k, s, thin):
     other = max((glyphs.dice(table[i][0], b) for i in idx if not same_char(table[i][1], table[k][1])), default=0.0)
     return s - other < NEAR
 
+def parts(b):
+    """How many separate pieces a bitmap has (touching corners count as touching): シ has 3, ジ has 5."""
+    above, root, n = [], [], 0
+    def find(i):
+        while root[i] != i: i = root[i]
+        return i
+    for r in b[6]:
+        now, x = [], 0
+        while r >> x:
+            x += ((r >> x) & -(r >> x)).bit_length() - 1; q = r >> x; w = ((q + 1) & ~q).bit_length() - 1
+            root.append(len(root)); me = len(root) - 1; n += 1
+            for a, z, j in above:
+                if a <= x + w and z >= x and find(j) != find(me): root[find(j)] = find(me); n -= 1
+            now.append((x, x + w, me)); x += w
+        above = now
+    return n
+
+def kin(table, b, th):
+    """doubt=11 (added 2026-12-25, results/preregistration-kin-2026-12.md): (k, s) like `_match`, but
+    1. when the nearest entry turns the shape down because its own members were closer together, a less near entry of the same character may take it, if no other
+       character lies in between (a "1" between two printed sizes of the table);
+    2. a kana that has a voiced form, or is one, must have as many separate pieces as its entry (a bold シ is 0.93 like a bold ジ)."""
+    near = sorted(((s, i) for i in table.candidates(b) if (s := glyphs.dice(table[i][0], b)) >= th), key=lambda t: (-t[0], t[1]))
+    if not near: return -1, 0.0
+    first = table[near[0][1]][1]
+    for s, i in near:
+        c = table[i][1]
+        if c == "?" or c != first: break
+        if not accepts(table[i], s, th): continue
+        if unicodedata.normalize("NFD", c)[0] in VOICED and len(c) == 1:
+            if i not in table.pieces: table.pieces[i] = parts(table[i][0])
+            if table.pieces[i] != parts(b): break
+        return i, s
+    return -1, near[0][0]
+
 def _match(table, b, th):
+    if getattr(table, "kin", False): return kin(table, b, th)
     s, k = nearest(table, b)
     return (k, s) if k >= 0 and accepts(table[k], s, th) and table[k][1] != "?" else (-1, s)
 
@@ -388,10 +425,11 @@ SKEW_HOLD_DEG = 10.0   # a page tilted more than this is held for a person (the 
 SKEW_SAMPLE = 3000
 SKEW_CELL = 20.0   # pt: neighbours are looked for in the 3x3 grid cells around a contour
 
-def skew(fills):
+def skew(fills, level=False):
     """The page's tilt in degrees, in (-45, 45]: the median angle between each contour's centre and
     the centre of the nearest contour of about the same size, folded by 90 degrees (text lines and
-    columns both give 0 on an upright page). None if fewer than SKEW_MIN_PAIRS pairs."""
+    columns both give 0 on an upright page). None if fewer than SKEW_MIN_PAIRS pairs.
+    level (added 2026-12-25, doubt=11): 0 if more pairs lie within SKEW_MIN_DEG of 0 than of the median. On a page of slanted chart shapes the median is an angle hardly any pair has."""
     subs = [s for fl in fills for s in fl]
     step = max(1, len(subs) // SKEW_SAMPLE); boxes = []
     for s in subs[::step]:
@@ -418,7 +456,9 @@ def skew(fills):
             angles.append(-((-a + 45) % 90 - 45))        # fold into (-45, 45]
     if len(angles) < SKEW_MIN_PAIRS: return None
     angles.sort(); n = len(angles)
-    return angles[n // 2] if n % 2 else (angles[n // 2 - 1] + angles[n // 2]) / 2
+    mid = angles[n // 2] if n % 2 else (angles[n // 2 - 1] + angles[n // 2]) / 2
+    if level and sum(abs(a) <= SKEW_MIN_DEG for a in angles) > sum(abs(a - mid) <= SKEW_MIN_DEG for a in angles): return 0.0
+    return mid
 
 def rotate(fills, deg):
     """The fills turned counter-clockwise by `deg` (any angle) about the origin."""
@@ -572,12 +612,15 @@ BAR_MIN, LINES_GAP = 3, 1.0
 
 VOICED = {chr(c) for c in range(0x3041, 0x30FB) if any(len(unicodedata.normalize("NFC", chr(c) + m)) == 1 for m in "\u3099\u309a")}
 
-def unvoiced(items, table):
+UPPER = RINGS | set("。.．・･゛ﾞ")
+
+def unvoiced(items, table, marks=False):
     """Added 2026-12-23 (results/preregistration-donors-2026-12.md): a kana that has a voiced form, with a small unread shape at its upper right, is probably
-    the body of the voiced one (the table has the plain kana in this size but not the voiced one). Returns the positions of such kana."""
+    the body of the voiced one (the table has the plain kana in this size but not the voiced one). Returns the positions of such kana.
+    marks (added 2026-12-25, doubt=11): the mark may have been read as a small ring or dot (the ring of プ as 。); at the upper right of a kana it is neither."""
     cells, out = {}, []
     for b, k, _ in items:
-        if k < 0: cells.setdefault((int(b[0] // 20), int(b[1] // 20)), []).append(b)
+        if k < 0 or marks and table[k][1] in UPPER: cells.setdefault((int(b[0] // 20), int(b[1] // 20)), []).append(b)
     for i, (b, k, _) in enumerate(items):
         if k < 0 or table[k][1] not in VOICED: continue
         w, h = b[2] - b[0], b[3] - b[1]; size = max(w, h)
@@ -785,7 +828,7 @@ def drawings(items):
     return out
 
 FIRST = dict(beside=False, zoom_parts=False, point=False, doubt=False)
-STANDARD = dict(beside=2, zoom_parts=True, point=True, doubt=10)     # doubt=9 until 2026-12-25, results/unknown-2026-12.md; doubt=7 until 2026-12-24, results/around-2026-12.md
+STANDARD = dict(beside=2, zoom_parts=True, point=True, doubt=11)     # doubt=10 for some hours of 2026-12-25, results/kin-2026-12.md; doubt=9 until 2026-12-25, results/unknown-2026-12.md; doubt=7 until 2026-12-24, results/around-2026-12.md
 
 def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallback=None, scales=(1.0,), beside=None, zoom_parts=None, point=None, doubt=None):
     """Without beside, zoom_parts, point and doubt the page is read with STANDARD (since 2026-12-23, results/standard-2026-12.md), a vertical page with FIRST;
@@ -812,11 +855,15 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     doubt=7 (added 2026-12-24): the two lines of a slanted ＝ are not two dashes either (`paired`).
     doubt=8 (added 2026-12-24): a bold line printed sideways is cut into characters (`cut`).
     doubt=9 (added 2026-12-24, the standard until the next day): the enlargement is looked for among one of each shape (`kinds`), then area by area (`regions`), and a dash or a marker (▲) touching a stroked line is not a character either (`joined`).
-    doubt=10 (added 2026-12-24, the standard since 2026-12-25, results/unknown-2026-12.md): so is a bullet of a symbol font (`MARKERS`); `strokes` and `RINGS` (2026-12-25)."""
+    doubt=10 (added 2026-12-24, the standard for a part of 2026-12-25, results/unknown-2026-12.md): so is a bullet of a symbol font (`MARKERS`); `strokes` and `RINGS` (2026-12-25).
+    doubt=11 (added 2026-12-25, the standard since that day, results/kin-2026-12.md): another entry of the same character may take a shape, and pieces are counted (`kin`); a ring above a kana (`unvoiced`); a straight page with slanted drawings is not tilted (`skew`)."""
     base = FIRST if vertical else STANDARD; beside, zoom_parts, point, doubt = (base[k] if v is None else v for k, v in (("beside", beside), ("zoom_parts", zoom_parts), ("point", point), ("doubt", doubt)))
+    if isinstance(table, Table):
+        table.kin = doubt >= 11
+        if not hasattr(table, "pieces"): table.pieces = {}      # a table stored before 2026-12-25
     fills, _ = glyphs.page_fills(pdf); rules = [glyphs.Fill([s]) for s in glyphs.page_rules(pdf)] if beside == 2 else []
     for r in rules: r.evenodd = False
-    tilt = skew(fills) if orient else None
+    tilt = skew(fills, doubt >= 11) if orient else None
     if tilt is not None and abs(tilt) > SKEW_MIN_DEG: fills = rotate(fills, -tilt); rules = rotate(rules, -tilt)
     zoom = scales[0]
     if len(scales) > 1: zoom = max(scales, key=lambda z: accepted(table, enlarge(fills, z), th))    # a tie keeps the first
@@ -869,7 +916,7 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     if doubt >= 10:
         for i in strokes(items, table): items[i] = (items[i][0], -1, False)
     if doubt >= 6:
-        for i in unvoiced(items, table): items[i] = (items[i][0], -1, False)
+        for i in unvoiced(items, table, doubt >= 11): items[i] = (items[i][0], -1, False)
     unknown = sum(k < 0 for _, k, _ in items) / max(1, len(items)); n_drawn = len(drawings(items) | (dashes(items, fills) if doubt >= 3 else set())) if zoom_parts else 0
     unknown2 = (sum(k < 0 for _, k, _ in items) - n_drawn) / max(1, len(items) - n_drawn)
     if beside == 2 and doubt >= 9:
