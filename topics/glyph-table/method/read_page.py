@@ -333,9 +333,10 @@ def parts(b):
 
 def only_like(table, i, b, th):
     """doubt=13 (added 2026-12-25, results/preregistration-slant-2026-12.md): the slant of imitated italics differs a little from issue to issue (0.33, 0.34), so a shape of imitated
-    bold is less like its entry than the entry's own members are to each other. It is accepted by the threshold alone if no other character comes within 0.1 of it."""
+    bold is less like its entry than the entry's own members are to each other. It is accepted by the threshold alone if no other character comes within 0.1 of it.
+    Letters, digits, kana and kanji only: the markers of a chart are filled and stroked too, and a round one was read as ●."""
     c = table[i][1]
-    return isinstance(table[i][0], glyphs.Bold) and c not in SIMPLE and not any(table[j][1] != c and glyphs.dice(table[j][0], b) >= th - 0.1 for j in table.candidates(b))
+    return isinstance(table[i][0], glyphs.Bold) and c.isalnum() and c not in SIMPLE | MARKERS and not any(table[j][1] != c and glyphs.dice(table[j][0], b) >= th - 0.1 for j in table.candidates(b))
 
 def kin(table, b, th):
     """doubt=11 (added 2026-12-25, results/preregistration-kin-2026-12.md): (k, s) like `_match`, but
@@ -904,10 +905,10 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     doubt=11 (added 2026-12-25, the standard for a part of that day, results/kin-2026-12.md): another entry of the same character may take a shape, and pieces are counted (`kin`); a ring above a kana (`unvoiced`); a straight page with slanted drawings is not tilted (`skew`).
     doubt=12 (added 2026-12-25, the standard since that day, results/pieces-2026-12.md): one piece of an unread shape is not a character (`same_glyph`), nor is a piece of a frame drawn in pieces (`chained`).
     doubt=13 (added 2026-12-25, results/preregistration-slant-2026-12.md): a shape of imitated bold that is like one character only needs the threshold alone (`only_like`), and parts of a shape
-    turned down as a whole are not other characters."""
+    turned down as a whole are not other characters (both at the printed size only)."""
     base = FIRST if vertical else STANDARD; beside, zoom_parts, point, doubt = (base[k] if v is None else v for k, v in (("beside", beside), ("zoom_parts", zoom_parts), ("point", point), ("doubt", doubt)))
     if isinstance(table, Table):
-        table.kin = doubt >= 11; table.whole = doubt >= 12; table.shear = doubt >= 13
+        table.kin = doubt >= 11; table.whole = doubt >= 12; table.shear = False
         if not hasattr(table, "pieces"): table.pieces = {}      # a table stored before 2026-12-25
     fills, _ = glyphs.page_fills(pdf); rules = [glyphs.Fill([s]) for s in glyphs.page_rules(pdf)] if beside == 2 else []
     for r in rules: r.evenodd = False
@@ -935,7 +936,7 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
             g = glyphs.Fill(sub for sub in fl if not glyphs.is_rule(sub)).like(fl)
             if g: kept.append(g)
         fills = kept
-    items, src, runs, heavy = [], [], [], set()
+    items, src, runs, heavy = [], [], [], set(); table.shear = doubt >= 13      # at the printed size only: under an enlargement it would let other enlargements win (chart markers were read as ●)
     for subs in fills:
         whole, k = _draw(table, subs, th)
         if k >= 0 or (table.one_per_fill and not subs.line) or len(subs) == 1:
@@ -954,6 +955,7 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
                 s = glyphs.dice(table[k][0], b); flag = risky(table, b, k, s, thin)
             items.append((b, k, flag)); src.append(subs if len(parts) == 1 else None)
     if doubt >= 2 and zoom != 1.0: items = [(b, -1, False) if k >= 0 and table[k][1] in SIZE_PAIRS else (b, k, f) for b, k, f in items]
+    table.shear = False
     zooms = regions(table, items, src, th, doubt, heavy) if zoom_parts else []
     if zoom_parts and runs: zooms += bold_runs(table, items, runs, th)
     n_points = len(points(table, items)) if point else 0
