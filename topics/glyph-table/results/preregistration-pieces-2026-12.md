@@ -27,3 +27,10 @@ Before reading: all lines of `check_truth.py`; a document whose text Ghostscript
 - **P3 no harm**: in no document are more than 0.2 points more characters missing, and at most 1 page more is held in all.
 
 If all pass, `doubt=12` becomes the standard. No code is changed between this commit and the result.
+
+## Addendum (2026-12-25, after preparing, before any reading)
+- `check_truth.py`: no line for geppo. For the yearly reports a few characters a page are counted apart (six on page 3 that the PDF stores in another way, up to 31 "-" on pages 16 and 19); no page of an issue to be read is damaged.
+- Pages 2, 4 and 8 of every year are blank and left out. Page 1 of 2017 (table) is left out too: its spine text lies outside the visible page and has no shape.
+- No other page has more than 2% of its characters without a shape at their place, and no character stands outside its page.
+- `check_drawn.py` (three documents tried) marks pages 3, 19 and 20 of the yearly report: looked at, the same print with bolder lines.
+- Characters: 172,306 on 148 pages (geppo 75,337 on 80, yearly reports 96,969 on 68).
