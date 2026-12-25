@@ -15,7 +15,9 @@ The trial in `split-2026-12.md` made one item of them from the start. Pages lost
 
 ## Seen on pages already read (so no verdict)
 
-(Still running; filled in before the registration commit. This file is a draft until then.)
+384 readings, 418,994 characters: no misread added (12 flagged in both), missing 32,481 -> 23,173 (-28.7%), no issue worse, held pages 93 -> 47. Of these, 342 readings use a table with several characters in one shape somewhere (30,590 -> 21,282 of 359,700; four issues of `shukur` with a table made from pages that have none are the same to the character), and 42 pages of 7 reports use a table the rule cannot touch: identical counts.
+
+Samples, 20 conditions, 319 pages: the counts of both arms are the same in every condition, so they show no harm and no benefit.
 
 ## Read (none read before)
 
