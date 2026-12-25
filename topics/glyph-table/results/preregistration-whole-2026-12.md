@@ -9,9 +9,9 @@ Written 2026-12-25, before the pages below are read. No API.
 ## Change
 
 - After splitting, when no piece is read, the shape is kept as one item, if it may be one character (`one_character`: thicker than a point, some outline of 2 points or more, no wider than 1.6 times its height and no higher than 5 times its width; so not a dotted rule and not a run of characters). Runs of imitated bold are left out.
-- These shapes take no part until the search for enlargements has come to its end for all the others, so nothing found before changes. Then they are tried, first under the enlargements the page is known to have.
+- The pieces stay as they are until the search for enlargements has come to its end, exactly as in `doubt=15`. Only then does each such shape become one item, and the search goes on, first under the enlargements the page is known to have. Nothing read before that is changed by it, but for the last step, which was there before: a glyph read at its printed size among enlarged ones is "?" when that size contradicts it.
 
-The trial in `split-2026-12.md` had neither condition, and two pages lost 3 and 13 characters. Looked into: on one, the additional shapes made another enlargement win first; on the other, a dotted underline drawn as one shape had become a neighbour that agreed with nothing. The two conditions remove both.
+The trial in `split-2026-12.md` made one item of them from the start. Pages lost characters, for three reasons, each looked at on the glyphs themselves: the additional shapes made another enlargement win first; a dotted underline drawn as one shape had become a neighbour that agreed with nothing; and fewer "?" around a glyph changed which enlargement its neighbours confirmed (227 commas on one page). A version that only kept them out of the search still had the third fault.
 
 ## Seen on pages already read (so no verdict)
 

@@ -691,7 +691,7 @@ def unvoiced(items, table, marks=False):
             if max(n[2] - n[0], n[3] - n[1]) <= 0.5 * size and 0.4 <= x <= 1.3 and 0.5 <= y <= 1.4: out.append(i); break
     return out
 
-def regions(table, items, src, th, doubt=False, heavy=frozenset(), where=None, late=()):
+def regions(table, items, src, th, doubt=False, heavy=frozenset(), where=None, late=(), gone=None):
     """Added 2026-12-23 (results/preregistration-scale-2026-12.md). A report can paste each table or chart at its own scale, another one every month.
     items = [(bitmap, k, flag)], src = the fill of each item, None if it is a part of one. Repeatedly: the enlargement under which most of the unread
     fills are accepted; a fill is read under it only if at least Z_SHARE of its Z_NEAR nearest glyphs are accepted under it too, those already read as
@@ -704,20 +704,25 @@ def regions(table, items, src, th, doubt=False, heavy=frozenset(), where=None, l
     doubt=4 (results/preregistration-standard2-2026-12.md): nor as any other character: the table knows the shape at its printed size, so it is not enlarged (a 6 the table
     could not tell from 0 and 9 was read as an enlarged 5). Many sizes are tried, so a chance match is likelier than at the printed size: at least Z_TH alike.
     heavy (added 2026-12-24, results/preregistration-bold-2026-12.md, addendum): items from imitated bold. They are nobody's neighbours (but for the characters that depend on their size), and they are only tried once the rest is done.
-    late (doubt=16, results/preregistration-whole-2026-12.md): items that would have been split into unread pieces. They take no part until the search for the others has come to its end."""
+    late (doubt=16, results/preregistration-whole-2026-12.md): (position, number of pieces, box, fill) of the shapes split into pieces none of which is read. When the search has come to its end as without them, each becomes
+    one item at the place of its first piece (the other places go into `gone`) and the search goes on."""
     if doubt >= 4: th = max(th, Z_TH)
-    own = 0; late = set(late)
-    zs = [ONE if k >= 0 else None for _, k, _ in items]; mid = [((b[0] + b[2]) / 2, (b[1] + b[3]) / 2) for b, _, _ in items]
-    big = [i for i, (b, _, _) in enumerate(items) if max(b[2] - b[0], b[3] - b[1]) >= 2.0 and max(b[2] - b[0], b[3] - b[1]) < 40]; cell = 25.0; grid, full = {}, {}
-    for i in big:
-        for g in (full,) if i in heavy else (full, grid): g.setdefault((int(mid[i][0] // cell), int(mid[i][1] // cell)), []).append(i)
+    own = 0; gone = set() if gone is None else gone
+    zs = [ONE if k >= 0 else None for _, k, _ in items]; cell = 25.0; mid, big, grid, full, wh, cells, hood = [], [], {}, {}, [], {}, {}
+    def place():
+        for v in (mid, big, grid, full, wh, cells, hood): v.clear()
+        mid.extend(((b[0] + b[2]) / 2, (b[1] + b[3]) / 2) for b, _, _ in items); wh.extend((b[2] - b[0], b[3] - b[1]) for b, _, _ in items)
+        big.extend(i for i, (w, h) in enumerate(wh) if 2.0 <= max(w, h) < 40 and i not in gone)
+        for i in big:
+            for g in (full,) if i in heavy else (full, grid): g.setdefault((int(mid[i][0] // cell), int(mid[i][1] // cell)), []).append(i)
+        for i, (x, y) in enumerate(mid):
+            if i not in gone: cells.setdefault((int(x // 10), int(y // 10)), []).append(i)
+    place()
     def near(i, grid=grid):
         x, y = mid[i]; gx, gy = int(x // cell), int(y // cell)
         c = [j for a in (-1, 0, 1) for b in (-1, 0, 1) for j in grid.get((gx + a, gy + b), ()) if j != i]
         return sorted(c, key=lambda j: (mid[j][0] - x) ** 2 + (mid[j][1] - y) ** 2)[:Z_NEAR]
-    used, hood, dead = [], {}, set()
-    wh = [(b[2] - b[0], b[3] - b[1]) for b, _, _ in items]; cells = {}
-    for i, (x, y) in enumerate(mid): cells.setdefault((int(x // 10), int(y // 10)), []).append(i)
+    used, dead = [], set()
     def dotted(i):
         """A dot among its like: a dotted rule or a chart's markers, which would vouch for each other."""
         w, h = wh[i]
@@ -732,7 +737,6 @@ def regions(table, items, src, th, doubt=False, heavy=frozenset(), where=None, l
         around: enlargements under which the shape must not be one the table cannot tell apart (an O that just fits a 0 two percent off)."""
         seen = {}
         def at(i):                                     # what glyph i is under z
-            if i in late: return -1
             if i not in seen: seen[i] = plain(table, _draw(table, zoomed(src[i], z), th)[1], bold) if src[i] is not None else -1
             return seen[i]
         def agrees(j): return at(j) >= 0 and (items[j][1] < 0 or same_char(table[at(j)][1], table[items[j][1]][1]))
@@ -752,7 +756,7 @@ def regions(table, items, src, th, doubt=False, heavy=frozenset(), where=None, l
         for _ in range(AREA_TRIES):
             areas = {}
             for i in big:
-                if zs[i] is None and src[i] is not None and i not in heavy and i not in late: areas.setdefault((int(mid[i][0] // AREA), int(mid[i][1] // AREA)), []).append(src[i])
+                if zs[i] is None and src[i] is not None and i not in heavy: areas.setdefault((int(mid[i][0] // AREA), int(mid[i][1] // AREA)), []).append(src[i])
             areas = {g: kinds(v) for g, v in areas.items() if g not in done}; areas = {g: v for g, v in areas.items() if len(v) >= AREA_VOTES}
             if not areas: break
             g = max(sorted(areas), key=lambda g: len(areas[g])); votes, z = best_zoom(table, areas[g], th, own=own)
@@ -760,7 +764,7 @@ def regions(table, items, src, th, doubt=False, heavy=frozenset(), where=None, l
     def search():
         nonlocal rounds, bold, searched, own, dead
         while rounds < Z_ROUNDS:
-            rounds += 1; todo = [i for i in big if zs[i] is None and src[i] is not None and i not in dead and i not in late and (bold or i not in heavy)]
+            rounds += 1; todo = [i for i in big if zs[i] is None and src[i] is not None and i not in dead and (bold or i not in heavy)]
             votes, z = best_zoom(table, (kinds if doubt >= 9 and not searched else list)([src[i] for i in todo]), th, bold, own) if len(todo) >= Z_VOTES else (0, None)
             if votes < Z_VOTES:
                 if doubt >= 9 and not searched: by_area(); searched, rounds, dead = True, 0, set(); continue      # then every fill, as before: an axis of three different figures, each many times
@@ -768,15 +772,17 @@ def regions(table, items, src, th, doubt=False, heavy=frozenset(), where=None, l
                 if bold: break
                 bold, rounds, dead = True, 0, set(); continue
             dead |= reads(z, bold)[1]
-    search()
-    if late:                                            # what was found so far stays; now the shapes kept whole, first under the enlargements the page is known to have
-        late.clear(); rounds, searched, dead = 0, False, set()
-        for z in list(dict.fromkeys(map(tuple, used))): reads(z, bold)
-        search()
-    if doubt >= 9:                                      # a narrow shape ("1", ",") fits its entry only within a percent or so: try around what was found
+    def widen():                                        # doubt=9: a narrow shape ("1", ",") fits its entry only within a percent or so: try around what was found
         found = [tuple(z) for z in used]
         for z in found:
             for f in Z_AROUND: reads((z[0] * f, z[1] * f), bold, found)
+    search()
+    if doubt >= 9: widen()
+    if late:                                            # what was found so far stays; now the split shapes as wholes, first under the enlargements the page is known to have
+        for i, n, box, fl in late: items[i] = (box, -1, False); src[i] = fl; gone.update(range(i + 1, i + n))
+        place(); rounds, searched, dead = 0, False, set()
+        for z in list(dict.fromkeys(map(tuple, used))): reads(z, bold)
+        search(); widen()
     for i, (b, k, _) in enumerate(items):              # read at the printed size, but standing among enlarged or unread ones
         if zs[i] != ONE: continue
         if table[k][1] in SIZE_PAIRS | set("_￣"):
@@ -1013,7 +1019,7 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
         else:
             parts = _split(table, subs, th)
             if subs.line: parts = whole_marks(table, parts); runs.append((len(items), len(parts), subs))
-            elif doubt >= 16 and len(parts) > 1 and all(j < 0 for _, j in parts) and one_character(subs): late.append(len(items)); parts = [(whole or (outline(subs) if zoom_parts else glyphs.bitmap(subs)), -1)]      # nothing in it is known: one shape, so that its enlargement can be tried
+            elif doubt >= 16 and zoom_parts and len(parts) > 1 and all(j < 0 for _, j in parts) and one_character(subs): late.append((len(items), len(parts), whole or outline(subs), subs))      # nothing in it is known: later one shape, so that its enlargement can be tried
         if subs.bold and not subs.line and table.one_per_fill and len(subs) > 1 and k < 0:      # ".0" or "60" in imitated bold: one path, too narrow to be a line
             figs = _split(table, subs, th)
             if all(j >= 0 and unicodedata.normalize("NFKC", table[j][1]) in FIGURES for _, j in figs): parts = figs
@@ -1026,9 +1032,10 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
             items.append((b, k, flag)); src.append(subs if len(parts) == 1 else None)
     if doubt >= 2 and zoom != 1.0: items = [(b, -1, False) if k >= 0 and table[k][1] in SIZE_PAIRS else (b, k, f) for b, k, f in items]
     table.shear = False
-    where = []; zooms = regions(table, items, src, th, doubt, heavy, where, late) if zoom_parts else []
+    where, gone = [], set(); zooms = regions(table, items, src, th, doubt, heavy, where, late, gone) if zoom_parts else []
     if zoom_parts and doubt >= 14: on_line(table, items, src, where, th, heavy)
     if zoom_parts and runs: zooms += bold_runs(table, items, runs, th)
+    if gone: items = [t for i, t in enumerate(items) if i not in gone]
     n_points = len(points(table, items)) if point else 0
     if doubt >= 2:
         for i in stacked(items, table if doubt >= 3 else None): items[i] = (items[i][0], -1, False)
