@@ -20,8 +20,8 @@ def spy():
     if hasattr(rp,"_real"): return
     rp._real={n:getattr(rp,n) for n in("regions","stacked","paired","unvoiced","joined","alone","bold_runs")}
     rp._bz=rp.best_zoom
-    def bz(table,fills,th,bold=False):
-        v,z=rp._bz(table,fills,th,bold); q=[((min(x for t in f for x,_ in t)+max(x for t in f for x,_ in t))/2,(min(y for t in f for _,y in t)+max(y for t in f for _,y in t))/2) for f in fills[:200]]
+    def bz(table,fills,th,bold=False,own=0):
+        v,z=rp._bz(table,fills,th,bold,own); q=[((min(x for t in f for x,_ in t)+max(x for t in f for x,_ in t))/2,(min(y for t in f for _,y in t)+max(y for t in f for _,y in t))/2) for f in fills[:200]]
         g={(int(x//rp.AREA),int(y//rp.AREA)) for x,y in q}
         if len(g)==1: LOG["area"].setdefault(next(iter(g)),[]).append((v,len(fills),z))
         return v,z
