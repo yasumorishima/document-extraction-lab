@@ -40,3 +40,9 @@ Pages with a font that is not embedded, blank pages and pages `check_truth.py` m
 - **L3 no harm**: no issue with any table misses more characters than with the standard by over 0.2 points; at most 1 more page held in all.
 
 All pass: `doubt=14` becomes the standard. Otherwise it stays off.
+
+## Addendum (2026-12-25, after preparing, before any reading)
+
+- Left out: pages 1-5 of jinsui 2025-06 and 2025-10 (a font that is not embedded). No other page is left out; `check_truth.py` has no line for any issue; no character stands outside its page and no page has more than 2% of its characters without a shape. `check_drawn.py` on jinsui 2024-08: nothing marked (on 2025-06 it could not be run, it wants page 1).
+- Characters: 74,186 on 53 pages (jinsui 65,518 on 26, `shukur` 8,668 on 27). jinsui is read with two tables, so 139,704 characters are read in each arm.
+- The code is that of the registration commit (`ef8a636`).
