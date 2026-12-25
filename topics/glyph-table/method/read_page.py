@@ -41,6 +41,7 @@ class Table(list):
     whenever the sizes differ by more than glyphs.SIZE_TOL, so only nearby sizes are compared."""
     one_per_fill = True
     kin = False          # set by read(doubt=11)
+    whole = False        # set by read(doubt=12)
     def __init__(self, *a):
         super().__init__(*a); self.index = {}; self.pieces = {}
         for i, e in enumerate(self): self.index.setdefault((e[0][4], e[0][5]), []).append(i)
@@ -368,6 +369,15 @@ def cut(fl):
         else: out.append([g, b])
     return [glyphs.Fill(g).like(fl) for g, _ in out]
 
+OVER, APART = 0.5, 0.3
+
+def same_glyph(b, u):
+    """doubt=12 (added 2026-12-25, results/preregistration-pieces-2026-12.md): two parts of one fill stand over one another, or one in the other: they are
+    pieces of one character (the outer line of ○, which alone is a ●; the lowest stroke of 三). Characters set side by side in one fill do not overlap that much.
+    Asked for accepted parts of a single outline only (round 2): 続 read from seven outlines with one stroke left over is a 続, no chance match."""
+    w = min(b[2], u[2]) - max(b[0], u[0]); gap = max(b[1], u[1]) - min(b[3], u[3])
+    return w >= OVER * min(b[2] - b[0], u[2] - u[0]) and gap <= APART * max(max(b[2], u[2]) - min(b[0], u[0]), max(b[3], u[3]) - min(b[1], u[1]))
+
 def _split(table, subs, th):
     """Best split of a fill's pieces into glyphs: maximise the width covered by
     accepted matches. Returns [(bitmap, k)] with k = -1 for unmatched pieces."""
@@ -382,12 +392,12 @@ def _split(table, subs, th):
             gain = (b[2] - b[0]) if k >= 0 else 0.0
             if j - i > 1 and k < 0: continue          # unmatched pieces are reported one by one
             if b is None: b = glyphs.bitmap(units[i:j], evenodd=getattr(subs, "evenodd", False))
-            cand = (best[i][0] + gain, best[i][1] + [(b, k)])
+            cand = (best[i][0] + gain, best[i][1] + [(b, k, j - i)])
             if best[j] is None or cand[0] > best[j][0] + 1e-9 or (abs(cand[0] - best[j][0]) <= 1e-9 and len(cand[1]) < len(best[j][1])):
                 best[j] = cand
-    out = []; parts = best[n][1]; lost = [b for b, k in parts if k < 0]
+    out = []; parts = best[n][1]; lost = [b for b, k, _ in parts if k < 0]
     # an accepted part inside an unmatched one is its hole or its dot (the inside of an unknown "8" looks like "・"): not a character (2026-12-22)
-    parts = [(b, -1 if k >= 0 and any(u[0] <= b[0] + 0.1 and b[2] <= u[2] + 0.1 for u in lost) else k) for b, k in parts]
+    parts = [(b, -1 if k >= 0 and any(u[0] <= b[0] + 0.1 and b[2] <= u[2] + 0.1 for u in lost) or k >= 0 and m == 1 and getattr(table, "whole", False) and any(same_glyph(b, u) for u in lost) else k) for b, k, m in parts]
     for b, k in parts:                                # merge neighbouring unmatched pieces that overlap in x
         if k < 0 and out and out[-1][1] < 0 and b[0] < out[-1][0][2]:
             prev = out[-1][0]; out[-1] = ((min(prev[0], b[0]), min(prev[1], b[1]), max(prev[2], b[2]), max(prev[3], b[3]), 0, 0, []), -1)
@@ -610,6 +620,18 @@ def strokes(items, table):
     return out
 BAR_MIN, LINES_GAP = 3, 1.0
 
+def chained(items, table):
+    """doubt=12 (added 2026-12-25): a small mark that stands end to end with a shape of its own width (or height) is a piece of a frame drawn in pieces, not a dot. Returns their positions."""
+    cells, out = {}, []
+    for j, (q, _, _) in enumerate(items):
+        for g in {(int(x // 10), int(y // 10)) for x in (q[0], q[2]) for y in (q[1], q[3])}: cells.setdefault(g, []).append(j)
+    for i, (b, k, _) in enumerate(items):
+        if k < 0 or table[k][1] not in LOW | MID: continue
+        near = {j for x in (b[0] - 0.1, b[2] + 0.1) for y in (b[1] - 0.1, b[3] + 0.1) for j in cells.get((int(x // 10), int(y // 10)), ())}
+        for q in (items[j][0] for j in near if j != i):
+            if any(abs(q[a] - b[a]) <= 0.03 and abs(q[a + 2] - b[a + 2]) <= 0.03 and min(abs(q[c] - b[c + 2]), abs(q[c + 2] - b[c])) <= 0.03 for a, c in ((0, 1), (1, 0))): out.append(i); break
+    return out
+
 VOICED = {chr(c) for c in range(0x3041, 0x30FB) if any(len(unicodedata.normalize("NFC", chr(c) + m)) == 1 for m in "\u3099\u309a")}
 
 UPPER = RINGS | set("。.．・･゛ﾞ")
@@ -828,7 +850,7 @@ def drawings(items):
     return out
 
 FIRST = dict(beside=False, zoom_parts=False, point=False, doubt=False)
-STANDARD = dict(beside=2, zoom_parts=True, point=True, doubt=11)     # doubt=10 for some hours of 2026-12-25, results/kin-2026-12.md; doubt=9 until 2026-12-25, results/unknown-2026-12.md; doubt=7 until 2026-12-24, results/around-2026-12.md
+STANDARD = dict(beside=2, zoom_parts=True, point=True, doubt=12)     # doubt=11 for some hours of 2026-12-25, results/pieces-2026-12.md; doubt=10 before, results/kin-2026-12.md; doubt=9 until 2026-12-25, results/unknown-2026-12.md; doubt=7 until 2026-12-24, results/around-2026-12.md
 
 def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallback=None, scales=(1.0,), beside=None, zoom_parts=None, point=None, doubt=None):
     """Without beside, zoom_parts, point and doubt the page is read with STANDARD (since 2026-12-23, results/standard-2026-12.md), a vertical page with FIRST;
@@ -856,10 +878,11 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     doubt=8 (added 2026-12-24): a bold line printed sideways is cut into characters (`cut`).
     doubt=9 (added 2026-12-24, the standard until the next day): the enlargement is looked for among one of each shape (`kinds`), then area by area (`regions`), and a dash or a marker (▲) touching a stroked line is not a character either (`joined`).
     doubt=10 (added 2026-12-24, the standard for a part of 2026-12-25, results/unknown-2026-12.md): so is a bullet of a symbol font (`MARKERS`); `strokes` and `RINGS` (2026-12-25).
-    doubt=11 (added 2026-12-25, the standard since that day, results/kin-2026-12.md): another entry of the same character may take a shape, and pieces are counted (`kin`); a ring above a kana (`unvoiced`); a straight page with slanted drawings is not tilted (`skew`)."""
+    doubt=11 (added 2026-12-25, the standard for a part of that day, results/kin-2026-12.md): another entry of the same character may take a shape, and pieces are counted (`kin`); a ring above a kana (`unvoiced`); a straight page with slanted drawings is not tilted (`skew`).
+    doubt=12 (added 2026-12-25, the standard since that day, results/pieces-2026-12.md): one piece of an unread shape is not a character (`same_glyph`), nor is a piece of a frame drawn in pieces (`chained`)."""
     base = FIRST if vertical else STANDARD; beside, zoom_parts, point, doubt = (base[k] if v is None else v for k, v in (("beside", beside), ("zoom_parts", zoom_parts), ("point", point), ("doubt", doubt)))
     if isinstance(table, Table):
-        table.kin = doubt >= 11
+        table.kin = doubt >= 11; table.whole = doubt >= 12
         if not hasattr(table, "pieces"): table.pieces = {}      # a table stored before 2026-12-25
     fills, _ = glyphs.page_fills(pdf); rules = [glyphs.Fill([s]) for s in glyphs.page_rules(pdf)] if beside == 2 else []
     for r in rules: r.evenodd = False
@@ -915,6 +938,8 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
         for i in paired(items, table, SLANT if doubt >= 7 else 0.0): items[i] = (items[i][0], -1, False)
     if doubt >= 10:
         for i in strokes(items, table): items[i] = (items[i][0], -1, False)
+    if doubt >= 12:
+        for i in chained(items, table): items[i] = (items[i][0], -1, False)
     if doubt >= 6:
         for i in unvoiced(items, table, doubt >= 11): items[i] = (items[i][0], -1, False)
     unknown = sum(k < 0 for _, k, _ in items) / max(1, len(items)); n_drawn = len(drawings(items) | (dashes(items, fills) if doubt >= 3 else set())) if zoom_parts else 0
