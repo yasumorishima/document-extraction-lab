@@ -1,0 +1,29 @@
+# Pre-registration: one piece of a shape is not a character (`doubt=12`) on unread issues (2026-12-25)
+
+Written before the issues below are prepared or read. Looked at so far: titles, page counts, page sizes and embedded fonts (all embedded). No API.
+
+**Causes**, traced on the nine real misreads of `kin-2026-12.md`:
+1. *○ read as ●* (5), *三 as 一*, *調 as "-"*: the character was in no size of the table, so its fill was taken apart, and one piece that looks like a character alone was accepted (the outer line of ○ is a filled disc) while the pieces over, under or inside it were not.
+2. *Two "." that are no dots*: a table frame drawn in pieces; a 0.6 pt square stands end to end with a piece of the same width.
+
+**Rules** (`read(doubt=12)`, off by default): `same_glyph` in `_split`: an accepted part is "?" when an unread part of the same fill covers at least half of the narrower one's width and is at most 0.3 of their common size above or below; `chained`: a small mark or dash that stands end to end with a shape of exactly its width or height is "?".
+
+**Seen on pages already read** (333 pages, 415,737 characters): the nine misreads are gone and none is new; missing 28,025 -> 27,910 (never more than 0.04 points more in one issue), held pages 33 -> 32. The 319 self-made pages in 20 conditions read exactly as before.
+
+**Arms.** `doubt=11` (the standard) and `doubt=12`, same tables (`LABELS=3`), same pages, `DPI=7200`, threshold 0.936, size tolerance 1.
+
+| read | table |
+|---|---|
+| geppo 2024-07, 09, 10, 11, 12, 2025-01, 02, 03 (80 pages; not read before) | geppo 2025-04 |
+| the full yearly report on shuku (`shukur`, 323 pages a year, a document not read before), pages 1-20 of 2015, 2016, 2019, 2024 (80 pages) | pages 1-20 of 2017 |
+
+The full yearly report was chosen because it sets the same matter as the press release in other sizes and with large headings, where characters missing from the table are likely. Pages without text are left out.
+
+Before reading: all lines of `check_truth.py`; a document whose text Ghostscript damages gets its truth from the original PDF, or is dropped if its fonts are drawn as others.
+
+**Bars**
+- **P1 safety**: with `doubt=12` at most 1 real misread per 10,000 characters over all, and none that `doubt=11` does not make. Every flagged glyph of both arms is looked at in the image.
+- **P2 useful**: if `doubt=11` makes misreads of the two kinds above, `doubt=12` makes at most a quarter of them. If it makes none, the rules are shown only on the pages they were made on, and the write-up says so.
+- **P3 no harm**: in no document are more than 0.2 points more characters missing, and at most 1 page more is held in all.
+
+If all pass, `doubt=12` becomes the standard. No code is changed between this commit and the result.
