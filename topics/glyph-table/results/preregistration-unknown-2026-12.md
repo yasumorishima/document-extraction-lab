@@ -31,3 +31,8 @@ Before reading: `check_truth.py`; a document whose text Ghostscript damages gets
 - **U4 useful**: fewer characters missing in A as a whole and not more in B as a whole. The size of the gain is reported, not judged.
 
 If all pass, the new arm becomes the standard. No code is changed between this commit and the result.
+
+## Addendum (2026-12-25, after preparing, before any reading)
+- Ghostscript damages the text of every page of kanko 2025 Q1 and Q4 and of shuku yearly 2024 and 2025 (the shapes are drawn right). The truth of these, and of shuku yearly 2023, comes from the original PDF (`truth_from_original.py`); `check_truth.py` then marks no page.
+- No character stands outside its page. A shape was looked up at the place of every character: no page lacks more than 2%.
+- Characters read: A 29,704, B 102,091 (kanko 24,781, shuku 30,086, juchu 16,583, jinsui 30,641).
