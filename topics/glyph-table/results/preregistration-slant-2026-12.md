@@ -39,3 +39,15 @@ Pages with a font that is not embedded, pages without text and pages `check_trut
 All pass: `LABELS=4` with `doubt=13` becomes the standard. Otherwise nothing changes and the result is reported as it is.
 
 If the pages already read or the self-made samples that are still being checked while this is written get worse, that is added here before any new issue is read.
+
+## Addendum (2026-12-25, after preparing, before any reading of the new issues)
+
+**Rule changed.** The other pages already read showed five new misreads (the round markers of a chart read as ●, shuku yearly 2016): `only_like` also worked while enlargements were being compared, and let another one win. Both parts of `doubt=13` now work at the printed size only, and `only_like` is for letters, digits, kana and kanji. The bars are unchanged.
+
+**Seen with the final rule**: all 330 pages already read (383,017 characters; geppo, jinsui, juchu, kanko, shuku yearly, `shukur`): real misreads 7 -> 0, missing 21,173 -> 18,684, no document worse, pages held 25 -> 24. The 319 self-made pages, checked with the version before this change, read exactly as before.
+
+**Prepared**
+- No page has a font that is not embedded. `check_truth.py` has no line for geppo and jinsui; no page to be read is damaged.
+- `shukur`, pages 30-40 are left out: 30 is blank, the others are printed lying down and the text layer comes out in another frame than the shapes, so places cannot be compared. Left: pages 21-29 of 2018 and 2020 (table: the same of 2017).
+- No other page has more than 2% of its characters without a shape, none stands outside its page. `check_drawn.py` marks page 2 of jinsui 2023-05: looked at, the same print with bolder lines. It was tried on geppo 2022-08 too (nothing) and could not be run on `shukur` (it wants page 1).
+- Characters: 84,189 on 74 pages (geppo 37,412 on 40, jinsui 42,143 on 16, `shukur` 4,634 on 18); geppo is read with two tables, so 121,601 characters are read in each arm.
