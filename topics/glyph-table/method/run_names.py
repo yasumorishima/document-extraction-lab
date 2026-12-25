@@ -11,7 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import glyphs, needs_table, read_page, run_other, name_shapes as ns
 from run_donors import pages, labels
-READ = "grow+++.s" + "!" * read_page.STANDARD["doubt"]; assert {**read_page.STANDARD, "doubt": 12} == dict(beside=2, zoom_parts=True, point=True, doubt=12)     # results/names used doubt=6 and FILL_AND_STROKE=0, results/first doubt=7
+READ = "grow+++.s" + "!" * read_page.STANDARD["doubt"]; assert {**read_page.STANDARD, "doubt": 14} == dict(beside=2, zoom_parts=True, point=True, doubt=14)     # results/names used doubt=6 and FILL_AND_STROKE=0, results/first doubt=7
 
 def read(job):
     f, key = job; items = []; real = read_page.read                # needs_table's share is measured on the same reading

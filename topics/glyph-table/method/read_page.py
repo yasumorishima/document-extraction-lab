@@ -26,7 +26,7 @@ read(pdf, table, th, thin=3, vertical=False, orient=True, info=None) -> (text, f
   (vertical=True: columns right to left, each read top to bottom).
   flags: glyphs to check by eye (see `risky`).
 """
-import json, math, os, sys, unicodedata
+import json, math, os, re, sys, unicodedata
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import glyphs
@@ -42,8 +42,9 @@ class Table(list):
     one_per_fill = True
     kin = False          # set by read(doubt=11)
     whole = False        # set by read(doubt=12)
+    shear = False        # set by read(doubt=13)
     def __init__(self, *a):
-        super().__init__(*a); self.index = {}; self.pieces = {}
+        super().__init__(*a); self.index = {}; self.pieces = {}; self.sizes = {}      # sizes: entry -> {(character, font size)}, set by run_other.extend (2026-12-25), used by `on_line`
         for i, e in enumerate(self): self.index.setdefault((e[0][4], e[0][5]), []).append(i)
     def append(self, e):
         if type(e[0][6]) is list: e[0] = type(e[0])((*e[0][:6], glyphs.Rows(e[0][6])))      # shapes from a json file: the fast way in dice(), the same result
@@ -59,7 +60,7 @@ class Table(list):
                 yield from self.index.get((w + dw, h + dh), ())
 
 def copy(table):
-    t = Table([[e[0], e[1], e[2], set(e[3]), e[4]] for e in table]); t.one_per_fill = table.one_per_fill
+    t = Table([[e[0], e[1], e[2], set(e[3]), e[4]] for e in table]); t.one_per_fill = table.one_per_fill; t.sizes = {k: set(v) for k, v in getattr(table, "sizes", {}).items()}
     return t
 
 def nearest(table, b):
@@ -76,6 +77,11 @@ def _center(sub):
     xs = [x for x, _ in sub]; ys = [y for _, y in sub]
     return (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
 
+def slanted(c):
+    """The slant of an upright character in imitated italics, from the font name the truth records (0 = none; a character printed sideways is not slanted)."""
+    m = re.search(r"/slant(-?[\d.]+)$", c[5]) if len(c) > 5 else None
+    return float(m[1]) if m and abs(float(m[1])) < 2 else 0.0
+
 def labelled_glyphs(pdf, truth_path, with_size=False):
     """Glyphs of a page with the confirmed character of each (from the truth by position).
     Returns (list of (bitmap, char or (char, size[, font])), stray subpaths, glyphs per fill).
@@ -88,9 +94,14 @@ def labelled_glyphs(pdf, truth_path, with_size=False):
     reach = [(0.12, 0.88) if l.get("vertical") else (0.35, 1.0) for l in lines for _ in l["chars"]]
     fills, _ = glyphs.page_fills(pdf)
     out, stray, per_fill = [], 0, []
+    lean = [slanted(c) for c in boxes]; torn = set()
     def box_of(cx, cy, w, h):
         hit = [i for i, (ch, x, adv, y, size, *_) in enumerate(boxes)
                if x <= cx <= x + adv and y - reach[i][0] * size <= cy <= y + reach[i][1] * size and w <= 1.5 * max(adv, size) and h <= 1.5 * size]
+        if len(hit) > 1 and LABELS >= 4 and all(lean[i] for i in hit):      # LABELS=4: the boxes of slanted characters overlap; the last character whose slanted starting line lies left of the outline
+            start = {i: boxes[i][1] + lean[i] * (cy - boxes[i][3] + (0.14 if lean[i] > 0 else -0.86) * boxes[i][4]) for i in hit}
+            return max((i for i in hit if start[i] <= cx), key=start.get, default=min(hit, key=start.get))
+        if len(hit) > 1: torn.update(hit)
         return hit[0] if len(hit) == 1 else None
     for subs in fills:
         groups = {}; mark = glyphs.Bold if subs.bold else tuple
@@ -102,6 +113,7 @@ def labelled_glyphs(pdf, truth_path, with_size=False):
         if whole is not None and any(j != whole and x0 < bx + badv / 2 < x1 and y0 < by + 0.3 * bsize < y1
                                      for j, (_, bx, badv, by, bsize, *_) in enumerate(boxes)):
             whole = None                       # the fill also covers another character: not one glyph
+        torn.clear()
         if whole is not None:
             per_fill.append(1)
             ch, x, adv, y, size, *font = boxes[whole]
@@ -120,6 +132,7 @@ def labelled_glyphs(pdf, truth_path, with_size=False):
             if any(min(x for s in ss for x, _ in s) < boxes[i][1] - 0.05 * boxes[i][4] or max(x for s in ss for x, _ in s) > boxes[i][1] + boxes[i][2] + 0.05 * boxes[i][4] for i, ss in groups.items()): continue
         else: per_fill.append(len(groups))
         for i, ss in groups.items():
+            if LABELS >= 4 and i in torn: continue     # an outline that may be a part of this character was dropped: the rest is not the character
             ch, x, adv, y, size, *font = boxes[i]
             out.append((mark(glyphs.bitmap(ss, evenodd=subs.evenodd)), (ch, size, *font) if with_size else ch))
     return out, stray, per_fill
@@ -140,7 +153,7 @@ def solid(b):
     full = (1 << b[4]) - 1
     return any(b[6]) and all(r in (0, full) for r in b[6])
 
-LABELS = int(os.environ.get("LABELS", 3))      # how a table is built (`add`, run_other.extend): 3 = the standard since 2026-12-25 (results/unknown-2026-12.md), 2 = before
+LABELS = int(os.environ.get("LABELS", 4))      # how a table is built (`add`, run_other.extend): 4 = the standard since 2026-12-25 (results/slant-2026-12.md): 3, and outlines where the boxes of slanted characters overlap are no longer dropped (`labelled_glyphs`); 3 = the standard for a part of 2026-12-25 (results/unknown-2026-12.md), 2 = before
 SIMPLE = BARS | set(".．,，、。・･'’`´^/／\\＼＝=~～〜") | set("エ工ェ力カヵロ口二ニ八ハへヘべベぺペ夕タ卜トリりO0oIl１Ｉｌ０Ｏｏ") | set("未末土士己已巳")      # drawn like a piece of a chart, or like another character: here a "?" may be that other one
 
 def add(table, b, c, th, bars=False):
@@ -157,11 +170,11 @@ def add(table, b, c, th, bars=False):
         if len({unicodedata.normalize("NFKC", x) for x in e[3]}) > 1:
             e[1] = "?"                                     # look-alikes the table cannot tell apart
         if plain: e[1] = "?"
-        elif bars == 3 and "?" in e[3] and e[1] == "?" and not solid(e[0]):
+        elif bars >= 3 and "?" in e[3] and e[1] == "?" and not solid(e[0]):
             known = {unicodedata.normalize("NFKC", x) for x in e[3] - {"?"}}
             if len(known) == 1 and not (e[3] - {"?"}) & (SIMPLE | MARKERS): e[1] = min(e[3] - {"?"})
-    else:
-        table.append([b, "?" if plain else c, 1, {c}, 1.0])
+        return k
+    table.append([b, "?" if plain else c, 1, {c}, 1.0]); return len(table) - 1
 
 LOW, MID = set(".．,，、。"), set("・･-－‐―—–")          # small marks a drawing can look like: on the baseline / at mid height
 
@@ -318,6 +331,13 @@ def parts(b):
         above = now
     return n
 
+def only_like(table, i, b, th):
+    """doubt=13 (added 2026-12-25, results/preregistration-slant-2026-12.md): the slant of imitated italics differs a little from issue to issue (0.33, 0.34), so a shape of imitated
+    bold is less like its entry than the entry's own members are to each other. It is accepted by the threshold alone if no other character comes within 0.1 of it.
+    Letters, digits, kana and kanji only: the markers of a chart are filled and stroked too, and a round one was read as ●."""
+    c = table[i][1]
+    return isinstance(table[i][0], glyphs.Bold) and c.isalnum() and c not in SIMPLE | MARKERS and not any(table[j][1] != c and glyphs.dice(table[j][0], b) >= th - 0.1 for j in table.candidates(b))
+
 def kin(table, b, th):
     """doubt=11 (added 2026-12-25, results/preregistration-kin-2026-12.md): (k, s) like `_match`, but
     1. when the nearest entry turns the shape down because its own members were closer together, a less near entry of the same character may take it, if no other
@@ -329,7 +349,7 @@ def kin(table, b, th):
     for s, i in near:
         c = table[i][1]
         if c == "?" or c != first: break
-        if not accepts(table[i], s, th): continue
+        if not accepts(table[i], s, th) and not (getattr(table, "shear", False) and only_like(table, i, b, th)): continue
         if unicodedata.normalize("NFD", c)[0] in VOICED and len(c) == 1:
             if i not in table.pieces: table.pieces[i] = parts(table[i][0])
             if table.pieces[i] != parts(b): break
@@ -384,12 +404,15 @@ def _split(table, subs, th):
     units = sorted(subs, key=lambda s: _center(s)[0]); n = len(units)
     span = [(min(x for x, _ in u), max(x for x, _ in u)) for u in units]
     tallest = max(max(y for _, y in u) - min(y for _, y in u) for u in units)
-    best = [(0.0, [])] + [None] * n
+    best = [(0.0, [])] + [None] * n; refused = []
     for j in range(1, n + 1):
         for i in range(j - 1, max(0, j - MAXPIECES) - 1, -1):
             if j - i > 1 and max(r for _, r in span[i:j]) - min(l for l, _ in span[i:j]) > MAXWIDTH * tallest: break
             b, k = _draw(table, units[i:j], th, getattr(subs, "evenodd", False))
             gain = (b[2] - b[0]) if k >= 0 else 0.0
+            if j - i > 1 and k < 0 and b is not None and getattr(table, "shear", False):      # doubt=13: turned down as a whole, though it looks like a character: its parts are not other characters
+                s, near = nearest(table, b)
+                if s >= th and table[near][1] != "?": refused.append((b, table[near][1]))
             if j - i > 1 and k < 0: continue          # unmatched pieces are reported one by one
             if b is None: b = glyphs.bitmap(units[i:j], evenodd=getattr(subs, "evenodd", False))
             cand = (best[i][0] + gain, best[i][1] + [(b, k, j - i)])
@@ -398,6 +421,7 @@ def _split(table, subs, th):
     out = []; parts = best[n][1]; lost = [b for b, k, _ in parts if k < 0]
     # an accepted part inside an unmatched one is its hole or its dot (the inside of an unknown "8" looks like "・"): not a character (2026-12-22)
     parts = [(b, -1 if k >= 0 and any(u[0] <= b[0] + 0.1 and b[2] <= u[2] + 0.1 for u in lost) or k >= 0 and m == 1 and getattr(table, "whole", False) and any(same_glyph(b, u) for u in lost) else k) for b, k, m in parts]
+    if refused: parts = [(b, -1 if k >= 0 and any(c != table[k][1] and u[0] <= b[0] + 0.1 and b[2] <= u[2] + 0.1 and u[1] <= b[1] + 0.1 and b[3] <= u[3] + 0.1 for u, c in refused) else k) for b, k in parts]
     for b, k in parts:                                # merge neighbouring unmatched pieces that overlap in x
         if k < 0 and out and out[-1][1] < 0 and b[0] < out[-1][0][2]:
             prev = out[-1][0]; out[-1] = ((min(prev[0], b[0]), min(prev[1], b[1]), max(prev[2], b[2]), max(prev[3], b[3]), 0, 0, []), -1)
@@ -651,7 +675,7 @@ def unvoiced(items, table, marks=False):
             if max(n[2] - n[0], n[3] - n[1]) <= 0.5 * size and 0.4 <= x <= 1.3 and 0.5 <= y <= 1.4: out.append(i); break
     return out
 
-def regions(table, items, src, th, doubt=False, heavy=frozenset()):
+def regions(table, items, src, th, doubt=False, heavy=frozenset(), where=None):
     """Added 2026-12-23 (results/preregistration-scale-2026-12.md). A report can paste each table or chart at its own scale, another one every month.
     items = [(bitmap, k, flag)], src = the fill of each item, None if it is a part of one. Repeatedly: the enlargement under which most of the unread
     fills are accepted; a fill is read under it only if at least Z_SHARE of its Z_NEAR nearest glyphs are accepted under it too, those already read as
@@ -737,7 +761,47 @@ def regions(table, items, src, th, doubt=False, heavy=frozenset()):
         z = sorted(around)[len(around) // 2]; kz = _draw(table, zoomed(src[i], z), th)[1] if src[i] is not None else -1
         if doubt >= 9 and kz < 0 and src[i] is not None and table[k][1] not in ROUND and (max(abs(q - 1) for q in z) < 0.05 or any(j >= 0 and same_char(table[j][1], table[k][1]) for f in Z_AROUND for j in [_draw(table, zoomed(src[i], (z[0] * f, z[1] * f)), th)[1]])): continue     # the region has this size but for the tolerance: no contradiction
         if kz < 0 or not same_char(table[kz][1], table[k][1]): items[i] = (b, -1, False)
+    if where is not None: where[:] = zs
     return used
+
+L_NEAR, L_MIN, L_SHARE, L_ZOOM, L_SAME, L_GAP = 6, 3, 0.75, 0.06, 0.01, 8.0
+
+def on_line(table, items, src, zs, th, heavy=frozenset()):
+    """doubt=14 (added 2026-12-25, results/preregistration-line-2026-12.md): characters told apart by their size (s and S, 口 and ロ, the minus sign) stay "?" under an enlargement.
+    An issue printed 4% larger than the table's has one in every line. Such a shape is read when at least L_MIN of its L_NEAR nearest glyphs on the same line, and L_SHARE of them,
+    were read under one and the same small enlargement (L_ZOOM) and stood in the table in one and the same font size, and under that enlargement the shape is like
+    one character only of the table in that font size. On a line in the table's own size nothing is done: what is "?" there is in doubt for another reason (an i among I, 2026-12-25). Entries the table cannot tell apart stay "?", and so do 一 and ー. A minus sign must stand right before a digit.
+    zs = the enlargement of each item. Changes items in place; returns the positions read."""
+    near = lambda a, b: abs(a / b - 1) <= L_SAME
+    sizes = getattr(table, "sizes", {}); rows = {}; out = []
+    for j, (b, k, _) in enumerate(items):
+        if k >= 0 and zs[j] is not None and j not in heavy and k in sizes and table[k][1].isalnum() and table[k][1] not in SIZE_PAIRS | SIMPLE: rows.setdefault(int((b[1] + b[3]) / 2 // 10), []).append(j)
+    for i, (b, k, _) in enumerate(items):
+        if k >= 0 or src[i] is None or i in heavy or max(b[2] - b[0], b[3] - b[1]) >= 40: continue
+        x, y = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
+        c = [(max(items[j][0][0] - x, x - items[j][0][2], 0) / (items[j][0][3] - items[j][0][1]), j) for r in (-1, 0, 1) for j in rows.get(int(y // 10) + r, ()) if items[j][0][1] - 0.3 * (items[j][0][3] - items[j][0][1]) <= y <= items[j][0][3]]
+        c = [j for d, j in sorted(c)[:L_NEAR] if d <= L_GAP]
+        if len(c) < L_MIN: continue
+        z = tuple(sorted(zs[j][a] for j in c)[len(c) // 2] for a in (0, 1)); same = [j for j in c if near(zs[j][0], z[0]) and near(zs[j][1], z[1])]
+        if not L_SAME < max(abs(q - 1) for q in z) <= L_ZOOM or len(same) < max(L_MIN, L_SHARE * len(c)): continue
+        pts = [{q for _, q in sizes[items[j][1]]} for j in same]; votes = {q: sum(any(near(q, r) for r in v) for v in pts) for v in pts for q in v}; pt = max(sorted(votes), key=votes.get)
+        if votes[pt] < max(L_MIN, L_SHARE * len(c)) or any(v == votes[pt] and not near(q, pt) for q, v in votes.items()): continue      # no one font size
+        hits = {}
+        for f in (1.0, 0.995, 1.005, 0.99, 1.01):
+            g = glyphs.bitmap(zoomed(src[i], (z[0] * f, z[1] * f)), evenodd=src[i].evenodd)
+            for e in table.candidates(g):
+                if isinstance(table[e][0], glyphs.Bold) or not any(near(q, pt) for _, q in sizes.get(e, ())): continue
+                s = glyphs.dice(table[e][0], g)
+                if s >= max(th, Z_TH): hits[e] = max(hits.get(e, 0), s)
+        names = {unicodedata.normalize("NFKC", table[e][1]) for e in hits}
+        if len(names) != 1: continue
+        ch = min(names)
+        if ch in "一ー?" or ch in TWINS or not (ch.isalnum() or ch in DASH): continue
+        if ch in DASH and not any(q[1] >= 0 and unicodedata.normalize("NFKC", table[q[1]][1]).isdigit() and 0 <= q[0][0] - b[2] <= 0.5 * pt and q[0][1] - 0.1 * pt <= y <= q[0][3] for q in items): continue
+        if len(src[i]) > 1 and ch in "lI|1!": continue      # i, whose dot is near its stem
+        out.append((i, max(hits, key=hits.get)))
+    for i, e in out: items[i] = (items[i][0], e, False)
+    return [i for i, _ in out]
 
 RUN_SHARE, RUN_MIN, RUN_ROUNDS = 0.8, 4, 6
 
@@ -850,7 +914,7 @@ def drawings(items):
     return out
 
 FIRST = dict(beside=False, zoom_parts=False, point=False, doubt=False)
-STANDARD = dict(beside=2, zoom_parts=True, point=True, doubt=12)     # doubt=11 for some hours of 2026-12-25, results/pieces-2026-12.md; doubt=10 before, results/kin-2026-12.md; doubt=9 until 2026-12-25, results/unknown-2026-12.md; doubt=7 until 2026-12-24, results/around-2026-12.md
+STANDARD = dict(beside=2, zoom_parts=True, point=True, doubt=14)     # doubt=13 for some hours of 2026-12-25, results/line-2026-12.md; doubt=12 for some hours of 2026-12-25, results/slant-2026-12.md; doubt=11 for some hours of 2026-12-25, results/pieces-2026-12.md; doubt=10 before, results/kin-2026-12.md; doubt=9 until 2026-12-25, results/unknown-2026-12.md; doubt=7 until 2026-12-24, results/around-2026-12.md
 
 def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallback=None, scales=(1.0,), beside=None, zoom_parts=None, point=None, doubt=None):
     """Without beside, zoom_parts, point and doubt the page is read with STANDARD (since 2026-12-23, results/standard-2026-12.md), a vertical page with FIRST;
@@ -879,10 +943,13 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     doubt=9 (added 2026-12-24, the standard until the next day): the enlargement is looked for among one of each shape (`kinds`), then area by area (`regions`), and a dash or a marker (▲) touching a stroked line is not a character either (`joined`).
     doubt=10 (added 2026-12-24, the standard for a part of 2026-12-25, results/unknown-2026-12.md): so is a bullet of a symbol font (`MARKERS`); `strokes` and `RINGS` (2026-12-25).
     doubt=11 (added 2026-12-25, the standard for a part of that day, results/kin-2026-12.md): another entry of the same character may take a shape, and pieces are counted (`kin`); a ring above a kana (`unvoiced`); a straight page with slanted drawings is not tilted (`skew`).
-    doubt=12 (added 2026-12-25, the standard since that day, results/pieces-2026-12.md): one piece of an unread shape is not a character (`same_glyph`), nor is a piece of a frame drawn in pieces (`chained`)."""
+    doubt=12 (added 2026-12-25, the standard for a part of that day, results/pieces-2026-12.md): one piece of an unread shape is not a character (`same_glyph`), nor is a piece of a frame drawn in pieces (`chained`).
+    doubt=13 (added 2026-12-25, the standard for a part of that day, results/slant-2026-12.md): a shape of imitated bold that is like one character only needs the threshold alone (`only_like`), and parts of a shape
+    turned down as a whole are not other characters (both at the printed size only).
+    doubt=14 (added 2026-12-25, the standard since that day, results/line-2026-12.md): characters told apart by their size are read under the enlargement of their line (`on_line`); needs a table with font sizes."""
     base = FIRST if vertical else STANDARD; beside, zoom_parts, point, doubt = (base[k] if v is None else v for k, v in (("beside", beside), ("zoom_parts", zoom_parts), ("point", point), ("doubt", doubt)))
     if isinstance(table, Table):
-        table.kin = doubt >= 11; table.whole = doubt >= 12
+        table.kin = doubt >= 11; table.whole = doubt >= 12; table.shear = False
         if not hasattr(table, "pieces"): table.pieces = {}      # a table stored before 2026-12-25
     fills, _ = glyphs.page_fills(pdf); rules = [glyphs.Fill([s]) for s in glyphs.page_rules(pdf)] if beside == 2 else []
     for r in rules: r.evenodd = False
@@ -910,7 +977,7 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
             g = glyphs.Fill(sub for sub in fl if not glyphs.is_rule(sub)).like(fl)
             if g: kept.append(g)
         fills = kept
-    items, src, runs, heavy = [], [], [], set()
+    items, src, runs, heavy = [], [], [], set(); table.shear = doubt >= 13      # at the printed size only: under an enlargement it would let other enlargements win (chart markers were read as ●)
     for subs in fills:
         whole, k = _draw(table, subs, th)
         if k >= 0 or (table.one_per_fill and not subs.line) or len(subs) == 1:
@@ -929,7 +996,9 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
                 s = glyphs.dice(table[k][0], b); flag = risky(table, b, k, s, thin)
             items.append((b, k, flag)); src.append(subs if len(parts) == 1 else None)
     if doubt >= 2 and zoom != 1.0: items = [(b, -1, False) if k >= 0 and table[k][1] in SIZE_PAIRS else (b, k, f) for b, k, f in items]
-    zooms = regions(table, items, src, th, doubt, heavy) if zoom_parts else []
+    table.shear = False
+    where = []; zooms = regions(table, items, src, th, doubt, heavy, where) if zoom_parts else []
+    if zoom_parts and doubt >= 14: on_line(table, items, src, where, th, heavy)
     if zoom_parts and runs: zooms += bold_runs(table, items, runs, th)
     n_points = len(points(table, items)) if point else 0
     if doubt >= 2:
