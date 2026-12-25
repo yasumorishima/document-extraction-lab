@@ -64,3 +64,9 @@ Change, both narrowing: `on_line` does nothing on a line whose enlargement is wi
 All four pass, and no misread is added on the pages already read: `doubt=14` becomes the standard. Otherwise it stays off.
 
 Seen before this commit, with the narrowed code: samples 20 conditions, no misread added (jitter 0.1: 18 -> 18). Pages already read, those of round 1 included (544 readings, 674,048 characters): no misread added, missing 38,994 -> 29,236.
+
+### Addendum to round 2 (after preparing, before any reading)
+
+- No page is left out; `check_truth.py` has no line for any issue; no character stands outside its page. The first preparation run wrote nothing (a typing error in the scratch script) and was done again.
+- Characters: 91,449 on 50 pages (jinsui 84,875 on 32, `shukur` 6,574 on 18), 176,324 read in each arm.
+- The code is that of `2f43e08`.
