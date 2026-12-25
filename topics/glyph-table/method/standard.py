@@ -15,7 +15,7 @@ import glyphs, read_page, run_other
 def build(pdfs, th=run_other.TH, tol=run_other.TOL):
     """The table with every check of its labels: drawings in a character's box, labels of an impossible size, two shapes in one box."""
     run_other.TH, glyphs.SIZE_TOL = th, tol
-    return run_other.extend(read_page.Table(), [run_other.labels_scaled((str(p), 1.0)) for p in pdfs], True, True, 2)
+    return run_other.extend(read_page.Table(), [run_other.labels_scaled((str(p), 1.0)) for p in pdfs], True, True, read_page.LABELS)
 
 def save(path, table, th, tol):
     json.dump({"threshold": th, "size_tol_px": tol, "one_glyph_per_fill": table.one_per_fill, "bold_only": [i for i, e in enumerate(table) if isinstance(e[0], glyphs.Bold)], "entries": [[e[0], e[1], e[2], sorted(e[3]), e[4]] for e in table]}, open(path, "w"), ensure_ascii=False)

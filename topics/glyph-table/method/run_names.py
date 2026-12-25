@@ -11,7 +11,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import glyphs, needs_table, read_page, run_other, name_shapes as ns
 from run_donors import pages, labels
-READ = "grow+++.s" + "!" * read_page.STANDARD["doubt"]; assert {**read_page.STANDARD, "doubt": 9} == dict(beside=2, zoom_parts=True, point=True, doubt=9)     # results/names used doubt=6 and FILL_AND_STROKE=0, results/first doubt=7
+READ = "grow+++.s" + "!" * read_page.STANDARD["doubt"]; assert {**read_page.STANDARD, "doubt": 10} == dict(beside=2, zoom_parts=True, point=True, doubt=10)     # results/names used doubt=6 and FILL_AND_STROKE=0, results/first doubt=7
 
 def read(job):
     f, key = job; items = []; real = read_page.read                # needs_table's share is measured on the same reading
@@ -30,7 +30,7 @@ if __name__ == "__main__":
         with Pool(W) as p: L = [x for _, x in p.map(labels, pages(d, D["issue"]), chunksize=1)]
         both, ai = ns.names(D, R), ns.names(D, R, False)
         own = [(s, c) for s, c in both if s["enlarged"]]
-        T = {"base": base, "own": ns.extended(base, own), "both": ns.extended(base, both), "ai": ns.extended(base, ai), "truth": run_other.extend(read_page.copy(base), L, True, True, 2)}
+        T = {"base": base, "own": ns.extended(base, own), "both": ns.extended(base, both), "ai": ns.extended(base, ai), "truth": run_other.extend(read_page.copy(base), L, True, True, read_page.LABELS)}
         info[f"{D['table']}+{D['issue']}"] = {"shapes": len(D["shapes"]), "places": sum(len(s["places"]) for s in D["shapes"] if not s["enlarged"]), "named": {"own": len(own), "both": len(both), "ai": len(ai)}, "usd": round(sum(o["usd"] for o in R.values()), 4),
                                               "broken": sum("broken" in o for o in R.values()), "table": {a: [len(t), sum(e[1] == "?" for e in t)] for a, t in T.items()}}
         for a, t in T.items():

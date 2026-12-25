@@ -52,10 +52,13 @@ def labels_scaled(job):
     finally: glyphs.page_fills = old
     boxes = [c for l in t["lines"] for c in l["chars"]]; cells = {}
     for i, (ch, x, adv, y, size, *_) in enumerate(boxes): cells.setdefault(int(y // 20), []).append(i)
+    def italic(c):                                     # a slanted upright character is wide too, but it does not lie down
+        m = re.search(r"/slant(-?[\d.]+)$", c[5]) if len(c) > 5 else None
+        return bool(m) and abs(float(m[1])) < 2
     def home(b, ch):                                   # the character box this glyph got its label from
         cx, cy = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
         return next((i for r in range(-2, 3) for i in cells.get(int(cy // 20) + r, ()) if boxes[i][0] == ch and boxes[i][1] <= cx <= boxes[i][1] + boxes[i][2] and boxes[i][3] - 0.35 * boxes[i][4] <= cy <= boxes[i][3] + boxes[i][4]), None)
-    return [(b, c[0], c[0] in read_page.LOW | read_page.MID and b[3] - b[1] > 0.4 * c[1], ((b[2] - b[0]) / c[1], (b[3] - b[1]) / c[1]), home(b, c[0])) for b, c in gl], per
+    return [(b, c[0], c[0] in read_page.LOW | read_page.MID and b[3] - b[1] > 0.4 * c[1], ((b[2] - b[0]) / c[1], (b[3] - b[1]) / c[1]), h, h is not None and boxes[h][2] > 1.2 * boxes[h][4] and not italic(boxes[h])) for b, c in gl for h in [home(b, c[0])]], per
 
 def printed(boxes, b, ch):
     """Is this character in the text layer at this place? The main measure since 2026-12-23: every accepted glyph is looked up by position, so a real
@@ -71,18 +74,21 @@ def broken(r, n):
     if p["held"] or bad <= 0.05 * n_read: return False
     r.setdefault("text_layer_not_used", []).append(n); return True
 
-def strangers(labelled):
+def strangers(labelled, lying=False):
     """Labels that cannot be right, by size alone (added 2026-12-23, results/preregistration-scale2-2026-12.md): a chart's marker or tick inside a
     character's box got that character's label. In one issue the width and the height (in font sizes) of each character are compared with the
     character's median (its largest when seen twice): below half or above 1.8 times, where the median is at least a quarter of the font size.
-    A letter, digit, kana or kanji under 0.35 of its font size in both directions is a stranger too. Returns their (page, position)."""
+    A letter, digit, kana or kanji under 0.35 of its font size in both directions is a stranger too. lying (added 2026-12-24,
+    results/preregistration-unknown-2026-12.md): characters printed sideways have medians of their own (a digit's box is then wider than its size). Returns their (page, position)."""
     from statistics import median
     size = {}
     for gl, _ in labelled:
-        for _, c, _, wh, _ in gl: size.setdefault(c, []).append(wh)
+        for _, c, _, wh, _, wide in gl: size.setdefault((c, lying and wide), []).append(wh)
     ref = {c: [(median if len(v) > 2 else max)(x[i] for x in v) for i in (0, 1)] for c, v in size.items()}
-    odd = lambda c, wh: any(m >= 0.25 and not 0.5 * m <= x <= 1.8 * m for x, m in zip(wh, ref[c])) or (max(wh) < 0.35 and c.isalnum() and unicodedata.category(c[0]) != "Lm")
-    return {(i, j) for i, (gl, _) in enumerate(labelled) for j, (_, c, _, wh, _) in enumerate(gl) if odd(c, wh)}
+    for c, k in list(ref):                                 # seen once or twice sideways: the upright character lying down says how large it should be
+        if k and len(size[c, k]) < 3 and (c, False) in ref: ref[c, k] = ref[c, False][::-1]
+    odd = lambda c, wh, k: any(m >= 0.25 and not 0.5 * m <= x <= 1.8 * m for x, m in zip(wh, ref[c, k])) or (max(wh) < 0.35 and c.isalnum() and unicodedata.category(c[0]) != "Lm")
+    return {(i, j) for i, (gl, _) in enumerate(labelled) for j, (_, c, _, wh, _, wide) in enumerate(gl) if odd(c, wh, lying and wide)}
 
 def rivals(labelled):
     """Two different shapes in one character's box: only one of them is the character (added 2026-12-23, results/preregistration-three-2026-12.md; the
@@ -100,10 +106,10 @@ def rivals(labelled):
     return out
 
 def extend(table, labelled, plus=False, sized=False, alone=False):
-    out = (strangers(labelled) if sized else set()) | (rivals(labelled) if alone else set())
+    out = (strangers(labelled, alone == 3) if sized else set()) | (rivals(labelled) if alone else set())
     for i, (gl, per) in enumerate(labelled):
         if per and max(per) > 1: table.one_per_fill = False
-        for j, (b, c, big, *_) in enumerate(gl): read_page.add(table, b, "?" if plus and big or (i, j) in out else c, TH, bars=2 if alone == 2 else True)
+        for j, (b, c, big, *_) in enumerate(gl): read_page.add(table, b, "?" if plus and big or (i, j) in out else c, TH, bars=int(alone) if alone in (2, 3) else True)
     return table
 
 def read_one(job):

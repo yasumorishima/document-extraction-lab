@@ -29,6 +29,7 @@ for p in extract_pages(pdf, laparams=None, page_numbers=page):
         size = round(c.size, 2); base = round(c.matrix[5] * 2) / 2
         font = c.fontname.split("+")[-1]
         a, b, cc, d, e, f = c.matrix
+        if b < 0 and abs(a) < 0.01 * abs(b): base = round(c.y0 * 2) / 2      # a line that runs down starts at its upper end: without this every box was one character too high (2026-12-24)
         if d and abs(cc / d) > 0.01: font += f"/slant{cc / d:.2f}"     # synthetic italic: a different shape
         cs.append((base, c.x0, t, round(c.x1 - c.x0, 3), size, font))
 rows = {}

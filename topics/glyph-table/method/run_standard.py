@@ -28,7 +28,7 @@ def condition(job):
     ps = [path(n) for n in first.split(",")]; th, tol = (float(os.environ["TH"]), 1) if "TH" in os.environ else pick(ps); run_other.TH, glyphs.SIZE_TOL = th, tol
     old = None
     for p in ps: old = read_page.build(p, p.replace("-outline.pdf", "-truth.json"), th, old)
-    new = run_other.extend(read_page.Table(), [run_other.labels_scaled((p, 1.0)) for p in ps], True, True, 2 if ARMS["new"].count("!") > 3 else True); old = old if ARMS["old"] == "once" else new; run_other.TABLE = {ARMS["old"]: old, ARMS["new"]: new}
+    new = run_other.extend(read_page.Table(), [run_other.labels_scaled((p, 1.0)) for p in ps], True, True, read_page.LABELS if ARMS["new"].count("!") > 3 else True); old = old if ARMS["old"] == "once" else new; run_other.TABLE = {ARMS["old"]: old, ARMS["new"]: new}
     out = {"threshold": round(th, 4), "size_tol_px": tol, "table": [len(old), len(new)], "table_unsure": [sum(e[1] == "?" for e in t) for t in (old, new)], "pages": {}}
     for n in pages.split(","):
         out["pages"][n] = r = {}

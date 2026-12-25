@@ -115,7 +115,8 @@ def names(D, places, single=None, second=None, ask=None, turned=None, third=None
             c = o if is_char(o) and (n >= 2 or (alone and (not c or n)) or (n and mark(o))) else None
             if c and ns.same(c) in LINES and (n < 2 or (ns.same(c) != "-" and read_page.solid(tuple(s["bitmap"])) and len({ns.same(x) for x in said[i]}) > 1)): c = None      # one line, three characters
         if c and ns.same(c) in DOTS and len(DOTS & {ns.same(x) for x in said[i] + [get(second or {}, f"{i}/{len(a) // 2}")]}) > 1: c = None      # the same dot: a point or a bullet (after round 5)
-        if not up and f"{i}/{len(a) // 2}" not in (second or {}): lie = None      # another answer as it stands, and the larger model was not asked: a ど became に (after round 6)
+        o2 = get(second or {}, f"{i}/{len(a) // 2}")
+        if not up and (f"{i}/{len(a) // 2}" not in (second or {}) or (is_char(o2) and ns.same(o2) != ns.same(lie or ""))): lie = None      # another answer as it stands, and the larger model was not asked, or gave another too: a ど became に (after round 6)
         out.append((s, c or (s.get("packed") and lie) or "?"))
     raw = lambda i: {(d or {}).get(k, {}).get("typed") for d in (places, single, second, turned, third) for k in [str(i)] + [f"{i}/{j}" for j in range(len(said[i]))]}
     return [(s, "?" if c in {standard(o) for o in OLD} and c not in (r := raw(i)) and r & OLD else c) for i, (s, c) in enumerate(out)]      # only ever called by its old form: it may be printed so
@@ -142,7 +143,7 @@ def spun(D, f):
 
 def table(named):
     t = read_page.Table()
-    for s, c in named: read_page.add(t, (glyphs.Bold if s.get("bold") else tuple)(s["bitmap"]), c, ns.TH, bars=2)
+    for s, c in named: read_page.add(t, (glyphs.Bold if s.get("bold") else tuple)(s["bitmap"]), c, ns.TH, bars=read_page.LABELS)
     return t
 
 def single(cap, files, workers=24):
