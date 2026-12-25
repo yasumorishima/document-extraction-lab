@@ -527,6 +527,7 @@ def orientation(table, fills, th):
     return best[0]
 
 Z_MIN, Z_MAX, Z_STEP = 0.6, 1.7, 1.01
+Z_OWN = 10      # doubt=15
 Z_SAMPLE, Z_ROUNDS, Z_VOTES, Z_TOP, Z_STRETCH = 100, 12, 8, 40 if glyphs.FILL_AND_STROKE else 12, 1.2     # Z_TOP was 12 until 2026-12-24: the right enlargement could miss the list by a hair
 ONE = (1.0, 1.0)
 Z_NEAR, Z_SHARE, Z_TH = 8, 0.375, 0.85
@@ -559,10 +560,12 @@ def kinds(fills):
     for fl in fills: w, h = extent(fl); out.setdefault((round(w, 1), round(h, 1), sum(map(len, fl))), fl)
     return list(out.values())
 
-def best_zoom(table, fills, th, bold=False):
+def best_zoom(table, fills, th, bold=False, own=0):
     """(votes, (zx, zy)): the enlargement under which the table accepts the most of these fills (a sample of them). Width and height have their own
     factor: a pasted table can be stretched. Candidates come from the measures alone: the glyphs of one pasted table agree on the ratio to their
-    own table entries, every other entry points somewhere else. Sizes seen only in imitated bold (glyphs.Bold, 2026-12-24) give no candidates."""
+    own table entries, every other entry points somewhere else. Sizes seen only in imitated bold (glyphs.Bold, 2026-12-24) give no candidates.
+    own (doubt=15, added 2026-12-25): the candidates most frequent by themselves are tried too, not only those with frequent neighbours: with a large table chance fills
+    the neighbourhoods, and the right one, sharp and alone, falls off the list. They are tried at the median of what was measured, not at the step (0.995 lies between two steps of 1%)."""
     fills = fills[::max(1, len(fills) // Z_SAMPLE)]; bins = {}
     known = getattr(table, "_wh", None)
     if known is None or known[0] != len(table):
@@ -579,9 +582,18 @@ def best_zoom(table, fills, th, bold=False):
         for m in mine: bins[m] = bins.get(m, 0) + 1
     if not bins: return 0, (1.0, 1.0)
     first = sorted(bins, key=lambda m: -bins[m])[:200]
-    top = sorted(first, key=lambda m: -sum(bins.get((m[0] + i, m[1] + j), 0) for i in (-1, 0, 1) for j in (-1, 0, 1)) - bins[m])[:Z_TOP]
+    top = sorted(first, key=lambda m: -sum(bins.get((m[0] + i, m[1] + j), 0) for i in (-1, 0, 1) for j in (-1, 0, 1)) - bins[m])[:Z_TOP]; tries = [(Z_STEP ** a, Z_STEP ** b) for a, b in top]
+    if own:
+        inside = {m: ([], []) for m in first[:own]}
+        for fl in fills:
+            w, h = extent(fl)
+            if min(w, h) <= 1.0: continue
+            for W, H in known[1]:
+                a, b = W / w, H / h
+                if Z_MIN < a < Z_MAX and Z_MIN < b < Z_MAX and 1 / Z_STRETCH < a / b < Z_STRETCH and (m := (round(math.log(a) / step), round(math.log(b) / step))) in inside: inside[m][0].append(a); inside[m][1].append(b)
+        tries += [tuple(sorted(q)[len(q) // 2] for q in v) for v in inside.values()]
     votes = lambda z: sum(1 for fl in fills if (k := plain(table, _draw(table, zoomed(fl, z), th)[1], bold)) >= 0 and table[k][1] not in SIZE_PAIRS | BARS)
-    v, z = max((votes(z), z) for z in ((Z_STEP ** a, Z_STEP ** b) for a, b in top))
+    v, z = max((votes(z), z) for z in tries)
     for _ in range(2):                                 # climb to the middle of the peak
         v, z = max([(v, z)] + [(votes(y), y) for y in ((z[0] * f, z[1] * g) for f, g in ((0.995, 1), (1.005, 1), (1, 0.995), (1, 1.005)))])
     return v, z
@@ -689,6 +701,7 @@ def regions(table, items, src, th, doubt=False, heavy=frozenset(), where=None):
     could not tell from 0 and 9 was read as an enlarged 5). Many sizes are tried, so a chance match is likelier than at the printed size: at least Z_TH alike.
     heavy (added 2026-12-24, results/preregistration-bold-2026-12.md, addendum): items from imitated bold. They are nobody's neighbours (but for the characters that depend on their size), and they are only tried once the rest is done."""
     if doubt >= 4: th = max(th, Z_TH)
+    own = 0
     zs = [ONE if k >= 0 else None for _, k, _ in items]; mid = [((b[0] + b[2]) / 2, (b[1] + b[3]) / 2) for b, _, _ in items]
     big = [i for i, (b, _, _) in enumerate(items) if max(b[2] - b[0], b[3] - b[1]) >= 2.0 and max(b[2] - b[0], b[3] - b[1]) < 40]; cell = 25.0; grid, full = {}, {}
     for i in big:
@@ -736,13 +749,14 @@ def regions(table, items, src, th, doubt=False, heavy=frozenset(), where=None):
                 if zs[i] is None and src[i] is not None and i not in heavy: areas.setdefault((int(mid[i][0] // AREA), int(mid[i][1] // AREA)), []).append(src[i])
             areas = {g: kinds(v) for g, v in areas.items() if g not in done}; areas = {g: v for g, v in areas.items() if len(v) >= AREA_VOTES}
             if not areas: break
-            g = max(sorted(areas), key=lambda g: len(areas[g])); votes, z = best_zoom(table, areas[g], th)
+            g = max(sorted(areas), key=lambda g: len(areas[g])); votes, z = best_zoom(table, areas[g], th, own=own)
             if votes < max(AREA_VOTES, AREA_SHARE * len(areas[g])) or not reads(z, False)[0]: done.add(g)
     while rounds < Z_ROUNDS:
         rounds += 1; todo = [i for i in big if zs[i] is None and src[i] is not None and i not in dead and (bold or i not in heavy)]
-        votes, z = best_zoom(table, (kinds if doubt >= 9 and not searched else list)([src[i] for i in todo]), th, bold) if len(todo) >= Z_VOTES else (0, None)
+        votes, z = best_zoom(table, (kinds if doubt >= 9 and not searched else list)([src[i] for i in todo]), th, bold, own) if len(todo) >= Z_VOTES else (0, None)
         if votes < Z_VOTES:
             if doubt >= 9 and not searched: by_area(); searched, rounds, dead = True, 0, set(); continue      # then every fill, as before: an axis of three different figures, each many times
+            if bold and doubt >= 15 and not own: own, searched, rounds, dead = Z_OWN, False, 0, set(); continue      # what is still unread, with the candidates that are frequent by themselves
             if bold: break
             bold, rounds, dead = True, 0, set(); continue
         dead |= reads(z, bold)[1]
@@ -914,7 +928,7 @@ def drawings(items):
     return out
 
 FIRST = dict(beside=False, zoom_parts=False, point=False, doubt=False)
-STANDARD = dict(beside=2, zoom_parts=True, point=True, doubt=14)     # doubt=13 for some hours of 2026-12-25, results/line-2026-12.md; doubt=12 for some hours of 2026-12-25, results/slant-2026-12.md; doubt=11 for some hours of 2026-12-25, results/pieces-2026-12.md; doubt=10 before, results/kin-2026-12.md; doubt=9 until 2026-12-25, results/unknown-2026-12.md; doubt=7 until 2026-12-24, results/around-2026-12.md
+STANDARD = dict(beside=2, zoom_parts=True, point=True, doubt=15)     # doubt=14 for some hours of 2026-12-25, results/own-2026-12.md; doubt=13 for some hours of 2026-12-25, results/line-2026-12.md; doubt=12 for some hours of 2026-12-25, results/slant-2026-12.md; doubt=11 for some hours of 2026-12-25, results/pieces-2026-12.md; doubt=10 before, results/kin-2026-12.md; doubt=9 until 2026-12-25, results/unknown-2026-12.md; doubt=7 until 2026-12-24, results/around-2026-12.md
 
 def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallback=None, scales=(1.0,), beside=None, zoom_parts=None, point=None, doubt=None):
     """Without beside, zoom_parts, point and doubt the page is read with STANDARD (since 2026-12-23, results/standard-2026-12.md), a vertical page with FIRST;
@@ -946,7 +960,8 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     doubt=12 (added 2026-12-25, the standard for a part of that day, results/pieces-2026-12.md): one piece of an unread shape is not a character (`same_glyph`), nor is a piece of a frame drawn in pieces (`chained`).
     doubt=13 (added 2026-12-25, the standard for a part of that day, results/slant-2026-12.md): a shape of imitated bold that is like one character only needs the threshold alone (`only_like`), and parts of a shape
     turned down as a whole are not other characters (both at the printed size only).
-    doubt=14 (added 2026-12-25, the standard since that day, results/line-2026-12.md): characters told apart by their size are read under the enlargement of their line (`on_line`); needs a table with font sizes."""
+    doubt=14 (added 2026-12-25, the standard for a part of that day, results/line-2026-12.md): characters told apart by their size are read under the enlargement of their line (`on_line`); needs a table with font sizes.
+    doubt=15 (added 2026-12-25, the standard since that day, results/own-2026-12.md): when the search for enlargements has come to its end, it is done once more for what is still unread, now also with those most frequent by themselves (`best_zoom`, own)."""
     base = FIRST if vertical else STANDARD; beside, zoom_parts, point, doubt = (base[k] if v is None else v for k, v in (("beside", beside), ("zoom_parts", zoom_parts), ("point", point), ("doubt", doubt)))
     if isinstance(table, Table):
         table.kin = doubt >= 11; table.whole = doubt >= 12; table.shear = False
