@@ -712,7 +712,7 @@ def points(table, items):
     for i, (b, k, _) in enumerate(items):
         w, h = b[2] - b[0], b[3] - b[1]; x, y = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
         c = unicodedata.normalize("NFKC", table[k][1]) if k >= 0 else ""
-        if c in set("0123456789") or (not c and P_WIDE[0] * h <= w <= P_WIDE[1] * h): tall.setdefault((int(x // cell), int(y // cell)), []).append((b, c))
+        if h > 0 and (c in set("0123456789") or (not c and P_WIDE[0] * h <= w <= P_WIDE[1] * h)): tall.setdefault((int(x // cell), int(y // cell)), []).append((b, c))
         if max(w, h) <= 4.0 and min(w, h) >= 0.8 * max(w, h): dots.setdefault((int(x // cell), int(y // cell)), []).append(i)
     around = lambda g, x, y: [v for a in (-1, 0, 1) for c in (-1, 0, 1) for v in g.get((int(x // cell) + a, int(y // cell) + c), ())]
     out = []

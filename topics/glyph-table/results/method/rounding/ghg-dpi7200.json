@@ -1,0 +1,134 @@
+{
+"ghg-202411-p1|ghg-202311": {
+"truth_chars": 10,
+"short": 0,
+"held2": false,
+"flagged": 0
+},
+"ghg-202411-p4|ghg-202311": {
+"truth_chars": 327,
+"short": 1,
+"held2": false,
+"flagged": 70
+},
+"ghg-202411-p5|ghg-202311": {
+"truth_chars": 509,
+"short": 3,
+"held2": false,
+"flagged": 87
+},
+"ghg-202411-p7|ghg-202311": {
+"truth_chars": 368,
+"short": 2,
+"held2": false,
+"flagged": 56
+},
+"ghg-202411-p6|ghg-202311": {
+"truth_chars": 488,
+"short": 1,
+"held2": false,
+"flagged": 73
+},
+"ghg-202411-p2|ghg-202311": {
+"truth_chars": 261,
+"short": 7,
+"held2": false,
+"flagged": 222
+},
+"ghg-202411-p9|ghg-202311": {
+"truth_chars": 470,
+"short": 21,
+"held2": false,
+"flagged": 75
+},
+"ghg-202411-p8|ghg-202311": {
+"truth_chars": 503,
+"short": 16,
+"held2": false,
+"flagged": 96
+},
+"ghg-202411-p11|ghg-202311": {
+"truth_chars": 271,
+"short": 2,
+"held2": false,
+"flagged": 54
+},
+"ghg-202411-p12|ghg-202311": {
+"truth_chars": 271,
+"short": 2,
+"held2": false,
+"flagged": 46
+},
+"ghg-202411-p10|ghg-202311": {
+"truth_chars": 369,
+"short": 2,
+"held2": false,
+"flagged": 63
+},
+"ghg-202411-p13|ghg-202311": {
+"truth_chars": 296,
+"short": 3,
+"held2": false,
+"flagged": 48
+},
+"ghg-202411-p15|ghg-202311": {
+"truth_chars": 227,
+"short": 2,
+"held2": false,
+"flagged": 35
+},
+"ghg-202411-p14|ghg-202311": {
+"truth_chars": 230,
+"short": 8,
+"held2": false,
+"flagged": 35
+},
+"ghg-202411-p16|ghg-202311": {
+"truth_chars": 184,
+"short": 2,
+"held2": false,
+"flagged": 26
+},
+"ghg-202411-p3|ghg-202311": {
+"truth_chars": 806,
+"short": 263,
+"held2": true,
+"flagged": 83
+},
+"ghg-202411-p20|ghg-202311": {
+"truth_chars": 223,
+"short": 9,
+"held2": false,
+"flagged": 30
+},
+"ghg-202411-p19|ghg-202311": {
+"truth_chars": 788,
+"short": 11,
+"held2": false,
+"flagged": 44
+},
+"ghg-202411-p18|ghg-202311": {
+"truth_chars": 800,
+"short": 20,
+"held2": false,
+"flagged": 61
+},
+"ghg-202411-p17|ghg-202311": {
+"truth_chars": 428,
+"short": 98,
+"held2": false,
+"flagged": 59
+},
+"ghg-202411-p22|ghg-202311": {
+"truth_chars": 1297,
+"short": 58,
+"held2": false,
+"flagged": 89
+},
+"ghg-202411-p21|ghg-202311": {
+"truth_chars": 1056,
+"short": 51,
+"held2": false,
+"flagged": 60
+}
+}

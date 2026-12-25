@@ -1,0 +1,524 @@
+{
+"kanko-202512-p3|kanko-202511+kanko-202411": {
+"truth_chars": 1413,
+"short": 178,
+"held2": false,
+"flagged": 4
+},
+"kanko-202512-p2|kanko-202511+kanko-202411": {
+"truth_chars": 1225,
+"short": 95,
+"held2": false,
+"flagged": 3
+},
+"kanko-202512-p5|kanko-202511+kanko-202411": {
+"truth_chars": 683,
+"short": 103,
+"held2": false,
+"flagged": 0
+},
+"kanko-202512-p6|kanko-202511+kanko-202411": {
+"truth_chars": 808,
+"short": 70,
+"held2": false,
+"flagged": 0
+},
+"kanko-202512-p1|kanko-202511+kanko-202411": {
+"truth_chars": 1264,
+"short": 155,
+"held2": false,
+"flagged": 2
+},
+"kanko-202512-p4|kanko-202511+kanko-202411": {
+"truth_chars": 2986,
+"short": 230,
+"held2": false,
+"flagged": 1
+},
+"kanko-202513-p3|kanko-202511+kanko-202512": {
+"truth_chars": 1397,
+"short": 12,
+"held2": false,
+"flagged": 0
+},
+"kanko-202513-p5|kanko-202511+kanko-202512": {
+"truth_chars": 716,
+"short": 37,
+"held2": false,
+"flagged": 0
+},
+"kanko-202513-p6|kanko-202511+kanko-202512": {
+"truth_chars": 794,
+"short": 11,
+"held2": false,
+"flagged": 0
+},
+"kanko-202513-p4|kanko-202511+kanko-202512": {
+"truth_chars": 2976,
+"short": 11,
+"held2": false,
+"flagged": 0
+},
+"kanko-202513-p2|kanko-202511+kanko-202512": {
+"truth_chars": 1205,
+"short": 142,
+"held2": false,
+"flagged": 0
+},
+"kanko-202414-p1|kanko-202411+kanko-202412": {
+"truth_chars": 1617,
+"short": 34,
+"held2": false,
+"flagged": 0
+},
+"kanko-202414-p3|kanko-202411+kanko-202412": {
+"truth_chars": 1869,
+"short": 8,
+"held2": false,
+"flagged": 0
+},
+"kanko-202414-p5|kanko-202411+kanko-202412": {
+"truth_chars": 983,
+"short": 75,
+"held2": false,
+"flagged": 0
+},
+"kanko-202414-p6|kanko-202411+kanko-202412": {
+"truth_chars": 664,
+"short": 6,
+"held2": false,
+"flagged": 0
+},
+"kanko-202414-p2|kanko-202411+kanko-202412": {
+"truth_chars": 1415,
+"short": 216,
+"held2": false,
+"flagged": 0
+},
+"kanko-202412-p2|kanko-202411+kanko-202511": {
+"truth_chars": 1510,
+"short": 14,
+"held2": false,
+"flagged": 0
+},
+"kanko-202414-p4|kanko-202411+kanko-202412": {
+"truth_chars": 3467,
+"short": 1050,
+"held2": true,
+"flagged": 0
+},
+"kanko-202412-p1|kanko-202411+kanko-202511": {
+"truth_chars": 1591,
+"short": 522,
+"held2": true,
+"flagged": 0
+},
+"kanko-202412-p3|kanko-202411+kanko-202511": {
+"truth_chars": 1958,
+"short": 18,
+"held2": false,
+"flagged": 0
+},
+"kanko-202513-p1|kanko-202511+kanko-202512": {
+"truth_chars": 1260,
+"short": 253,
+"held2": false,
+"flagged": 0
+},
+"kanko-202412-p5|kanko-202411+kanko-202511": {
+"truth_chars": 951,
+"short": 70,
+"held2": false,
+"flagged": 0
+},
+"kanko-202412-p4|kanko-202411+kanko-202511": {
+"truth_chars": 3575,
+"short": 24,
+"held2": false,
+"flagged": 0
+},
+"kanko-202412-p6|kanko-202411+kanko-202511": {
+"truth_chars": 667,
+"short": 35,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202400-p4|shukuy-202300+shukuy-202200": {
+"truth_chars": 2398,
+"short": 299,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202400-p2|shukuy-202300+shukuy-202200": {
+"truth_chars": 487,
+"short": 263,
+"held2": true,
+"flagged": 0
+},
+"shukuy-202400-p1|shukuy-202300+shukuy-202200": {
+"truth_chars": 648,
+"short": 357,
+"held2": true,
+"flagged": 0
+},
+"shukuy-202400-p3|shukuy-202300+shukuy-202200": {
+"truth_chars": 574,
+"short": 294,
+"held2": true,
+"flagged": 0
+},
+"shukuy-202400-p8|shukuy-202300+shukuy-202200": {
+"truth_chars": 74,
+"short": 65,
+"held2": true,
+"flagged": 0
+},
+"shukuy-202400-p9|shukuy-202300+shukuy-202200": {
+"truth_chars": 1430,
+"short": 354,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202400-p6|shukuy-202300+shukuy-202200": {
+"truth_chars": 1271,
+"short": 315,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202400-p5|shukuy-202300+shukuy-202200": {
+"truth_chars": 1343,
+"short": 351,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202400-p10|shukuy-202300+shukuy-202200": {
+"truth_chars": 2777,
+"short": 434,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202400-p12|shukuy-202300+shukuy-202200": {
+"truth_chars": 699,
+"short": 42,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202400-p11|shukuy-202300+shukuy-202200": {
+"truth_chars": 1272,
+"short": 54,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202500-p1|shukuy-202300+shukuy-202400": {
+"truth_chars": 510,
+"short": 9,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202400-p7|shukuy-202300+shukuy-202200": {
+"truth_chars": 1398,
+"short": 297,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202500-p2|shukuy-202300+shukuy-202400": {
+"truth_chars": 684,
+"short": 90,
+"held2": true,
+"flagged": 0
+},
+"shukuy-202500-p3|shukuy-202300+shukuy-202400": {
+"truth_chars": 583,
+"short": 11,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202500-p5|shukuy-202300+shukuy-202400": {
+"truth_chars": 1335,
+"short": 5,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202500-p4|shukuy-202300+shukuy-202400": {
+"truth_chars": 2423,
+"short": 13,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202500-p6|shukuy-202300+shukuy-202400": {
+"truth_chars": 1268,
+"short": 1,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202500-p9|shukuy-202300+shukuy-202400": {
+"truth_chars": 1064,
+"short": 32,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202500-p10|shukuy-202300+shukuy-202400": {
+"truth_chars": 2795,
+"short": 3,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202500-p7|shukuy-202300+shukuy-202400": {
+"truth_chars": 1385,
+"short": 105,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202400-p13|shukuy-202300+shukuy-202200": {
+"truth_chars": 671,
+"short": 321,
+"held2": true,
+"flagged": 0
+},
+"shukuy-202500-p8|shukuy-202300+shukuy-202400": {
+"truth_chars": 326,
+"short": 47,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202500-p13|shukuy-202300+shukuy-202400": {
+"truth_chars": 671,
+"short": 8,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202500-p1|shukuy-202200+shukuy-202300+shukuy-202400": {
+"truth_chars": 510,
+"short": 9,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202500-p11|shukuy-202300+shukuy-202400": {
+"truth_chars": 1301,
+"short": 80,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202500-p4|shukuy-202200+shukuy-202300+shukuy-202400": {
+"truth_chars": 2423,
+"short": 14,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202500-p12|shukuy-202300+shukuy-202400": {
+"truth_chars": 699,
+"short": 5,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202500-p6|shukuy-202200+shukuy-202300+shukuy-202400": {
+"truth_chars": 1268,
+"short": 1,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202500-p5|shukuy-202200+shukuy-202300+shukuy-202400": {
+"truth_chars": 1335,
+"short": 8,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202500-p3|shukuy-202200+shukuy-202300+shukuy-202400": {
+"truth_chars": 583,
+"short": 12,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202500-p2|shukuy-202200+shukuy-202300+shukuy-202400": {
+"truth_chars": 684,
+"short": 92,
+"held2": true,
+"flagged": 0
+},
+"shukuy-202500-p9|shukuy-202200+shukuy-202300+shukuy-202400": {
+"truth_chars": 1064,
+"short": 33,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202500-p10|shukuy-202200+shukuy-202300+shukuy-202400": {
+"truth_chars": 2795,
+"short": 3,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202500-p8|shukuy-202200+shukuy-202300+shukuy-202400": {
+"truth_chars": 326,
+"short": 45,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202500-p11|shukuy-202200+shukuy-202300+shukuy-202400": {
+"truth_chars": 1301,
+"short": 23,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202500-p13|shukuy-202200+shukuy-202300+shukuy-202400": {
+"truth_chars": 671,
+"short": 9,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202500-p12|shukuy-202200+shukuy-202300+shukuy-202400": {
+"truth_chars": 699,
+"short": 7,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202500-p7|shukuy-202200+shukuy-202300+shukuy-202400": {
+"truth_chars": 1385,
+"short": 22,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202100-p3|shukuy-202500": {
+"truth_chars": 437,
+"short": 158,
+"held2": true,
+"flagged": 1
+},
+"shukuy-202100-p1|shukuy-202500": {
+"truth_chars": 666,
+"short": 322,
+"held2": true,
+"flagged": 0
+},
+"shukuy-202100-p6|shukuy-202500": {
+"truth_chars": 1253,
+"short": 115,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202100-p7|shukuy-202500": {
+"truth_chars": 1138,
+"short": 62,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202100-p2|shukuy-202500": {
+"truth_chars": 620,
+"short": 381,
+"held2": true,
+"flagged": 3
+},
+"shukuy-202100-p5|shukuy-202500": {
+"truth_chars": 1306,
+"short": 234,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202100-p10|shukuy-202500": {
+"truth_chars": 1111,
+"short": 97,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202100-p4|shukuy-202500": {
+"truth_chars": 2520,
+"short": 390,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202100-p11|shukuy-202500": {
+"truth_chars": 674,
+"short": 137,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202100-p9|shukuy-202500": {
+"truth_chars": 2392,
+"short": 294,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202200-p1|shukuy-202100": {
+"truth_chars": 658,
+"short": 103,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202100-p8|shukuy-202500": {
+"truth_chars": 1340,
+"short": 703,
+"held2": true,
+"flagged": 0
+},
+"shukuy-202100-p12|shukuy-202500": {
+"truth_chars": 675,
+"short": 372,
+"held2": true,
+"flagged": 0
+},
+"shukuy-202200-p3|shukuy-202100": {
+"truth_chars": 536,
+"short": 53,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202200-p2|shukuy-202100": {
+"truth_chars": 641,
+"short": 161,
+"held2": true,
+"flagged": 0
+},
+"shukuy-202200-p5|shukuy-202100": {
+"truth_chars": 1393,
+"short": 192,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202200-p4|shukuy-202100": {
+"truth_chars": 2569,
+"short": 184,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202200-p6|shukuy-202100": {
+"truth_chars": 1319,
+"short": 302,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202200-p10|shukuy-202100": {
+"truth_chars": 1147,
+"short": 35,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202200-p8|shukuy-202100": {
+"truth_chars": 1395,
+"short": 371,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202200-p11|shukuy-202100": {
+"truth_chars": 674,
+"short": 61,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202200-p12|shukuy-202100": {
+"truth_chars": 675,
+"short": 9,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202200-p9|shukuy-202100": {
+"truth_chars": 2635,
+"short": 583,
+"held2": false,
+"flagged": 0
+},
+"shukuy-202200-p7|shukuy-202100": {
+"truth_chars": 1194,
+"short": 283,
+"held2": false,
+"flagged": 0
+}
+}
