@@ -30,3 +30,9 @@ Before reading: all lines of `check_truth.py`; a document whose text Ghostscript
 - **K4 tilt**: every page read here, turned by 0.3, -0.8, 1.5, -4 and 9 degrees, is measured within 0.05 degrees of that by the new `skew` wherever the old one does; every page as it is gives 0 within 0.05.
 
 If all pass, `doubt=11` becomes the standard. How often each of the four rules changed something is reported; a rule that changed nothing here is shown only on the pages it was made on. No code is changed between this commit and the result.
+
+## Addendum (2026-12-25, after preparing, before any reading)
+- Ghostscript damages the text of every page of shuku yearly 2014, 2015 and 2016. Their truth comes from the original PDF; `check_truth.py` then marks no page (page 4 of 2015 and 2016: six voicing marks counted apart). The other issues have no line at all.
+- No character stands outside its page, and on no page do more than 2% of the characters lack a shape at their place.
+- `check_drawn.py` (five issues tried) marks page 10 of juchu 2020-04 (7.8%), as it did before for these thin-lined tables.
+- Characters in the truth: 159,009 on 122 pages (shukuy 34,143, juchu 33,155, jinsui 84,903, kanko 6,808).
