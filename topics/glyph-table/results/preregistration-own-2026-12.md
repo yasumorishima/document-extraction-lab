@@ -1,7 +1,5 @@
 # Pre-registration: enlargements that are frequent by themselves (`doubt=15`)
 
-**DRAFT: not registered yet. The check on pages already read is still running; nothing below has been prepared or read.**
-
 Written 2026-12-25, before the issues below are prepared or read. No API.
 
 ## Why
@@ -16,7 +14,7 @@ A first version tried them from the start. It added no misread, but three issues
 
 ## Seen on pages already read (so no verdict)
 
-(to be filled in before the registration)
+653 readings, 862,594 characters: no misread added (12 flagged in both), missing 37,462 -> 35,175 (-6.1%), no issue over 0.2 points worse, held pages 74 -> 68. The page this was made on (2025, table of 2017 and 2024): 237 -> 99 of 859. Samples, 20 conditions: no misread added.
 
 ## Read (none read before)
 
