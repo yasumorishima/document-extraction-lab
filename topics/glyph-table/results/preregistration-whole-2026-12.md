@@ -15,7 +15,7 @@ The trial in `split-2026-12.md` made one item of them from the start. Pages lost
 
 ## Seen on pages already read (so no verdict)
 
-384 readings, 418,994 characters: no misread added (12 flagged in both), missing 32,481 -> 23,173 (-28.7%), no issue worse, held pages 93 -> 47. Of these, 342 readings use a table with several characters in one shape somewhere (30,590 -> 21,282 of 359,700; four issues of `shukur` with a table made from pages that have none are the same to the character), and 42 pages of 7 reports use a table the rule cannot touch: identical counts.
+384 readings, 418,994 characters: no misread added (12 flagged in both), missing 32,481 -> 23,173 (-28.7%), no page worse, held pages 93 -> 47. Of these, 342 readings use a table with several characters in one shape somewhere (30,590 -> 21,282 of 359,700; four issues of `shukur` with a table made from pages that have none are the same to the character), and 42 pages of 6 reports use a table the rule cannot touch: identical counts.
 
 Samples, 20 conditions, 319 pages: the counts of both arms are the same in every condition, so they show no harm and no benefit.
 
@@ -41,3 +41,9 @@ Left out before any reading: 2011 (the text layer of the original is damaged, `c
 - **W4 samples** (319 pages, 20 conditions): no condition with more misreads. Checked before this registration.
 
 All pass, and no misread is added on the pages already read: `doubt=16` becomes the standard. Otherwise it stays off.
+
+## Addendum (2026-12-25, before any reading)
+
+- 107 pages, prepared and checked before the registration; 90 of them are read with two tables, so 197 readings in each arm.
+- The tables are the stored ones of `own-2026-12.md` (2017 and 2024) and of the earlier maikin runs (2023-10).
+- The code is that of the registration commit (`aea34e4`).
