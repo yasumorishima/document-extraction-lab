@@ -24,3 +24,10 @@ Before reading: all lines of `check_truth.py`; a document whose text Ghostscript
 - **V4 useful**: fewer characters missing in P as a whole, and in Q as a whole at most 0.2 points more. The size of the gain is reported, not judged.
 
 If all pass, 7200 becomes the default of `public/prepare.sh`. If one fails, 720 stays. No code is changed between this commit and the result.
+
+## Addendum (2026-12-25, after preparing, before any reading)
+- Ghostscript damages the text of all or many pages of kanko 2023 Q1-Q4 and of shuku yearly 2017, 2018 and 2020. Their truth comes from the original PDF; `check_truth.py` then marks no page. Two 最 written as 昀 in jinsui-202112 are put right. The remaining differences are a few characters a page (voicing marks written apart, bookmark lines).
+- No character stands outside its page. A shape was looked up at the place of every character in both conversions: no page lacks more than 2%.
+- The two conversions hold the same number of shapes on 189 of 191 pages; page 2 of shuku monthly 2026-09 and 2026-10 has two more at 7200.
+- `check_drawn.py` at 7200 marks single pages of jinsui, juchu and roudou (4.7-7.8% of the ink), as it did before for these thin-lined tables; kanko and shuku stay at 2.1% or less.
+- Characters read: P 69,662 (kanko 27,000, shuku yearly 42,662), Q 110,247 (jinsui 45,972, juchu 24,900, roudou 23,595, shuku monthly 15,780).
