@@ -248,6 +248,8 @@ MARKER = set("▲△▼▽●○◯〇◎■□◆◇")      # doubt=9: the mark
 MARKERS = MARKER | set("◼◾▪■•●") | {chr(c) for c in range(0xF020, 0xF100)}      # doubt=10: the bullets of a symbol font too, which have a code of their own
 TWINS = set("未末土士己已巳")      # doubt=9: apart by the length of a stroke; under an enlargement one passes for the other
 
+RINGS = set("゜ﾟ°")      # doubt=10: the same ring as 。, apart by its size only
+
 def joined(items, subs, chars=DASH):
     """Added 2026-12-23: indexes of dash-like characters whose ink touches another drawn line or shape (the elbow of a chart's arrow, a frame's
     corner): a printed dash stands free. subs = every subpath of the page, table rules included."""
@@ -552,6 +554,22 @@ def paired(items, table, slant=0.0):
                 if j != i and all(-PAIR_X <= (n[e] - b[e]) * (1 if n[1] > b[1] else -1) <= PAIR_X + slant * abs(n[1] - b[1]) for e in (0, 2)) and 0 < abs(n[1] - b[1]) <= PAIR_GAP * (b[2] - b[0]): out.add(i)
     return out
 
+def strokes(items, table):
+    """Added 2026-12-25 (results/preregistration-unknown-2026-12.md, round 2), doubt=10: dashes that are a piece of something else. Two dashes of different
+    lengths, one centred above the other, are the lines of a ニ, 二 or 三 the table does not have; a dash among BAR_MIN or more shapes of its width that stand
+    on (or hang from) the same line at other heights, or of its height that start (or end) at the same place at other lengths, is a low bar of a chart. Returns their positions."""
+    marks = [i for i, (_, k, _) in enumerate(items) if k >= 0 and table[k][1] in DASH]; out = set()
+    for i in marks:
+        b = items[i][0]; w, h = b[2] - b[0], b[3] - b[1]
+        for j in marks:
+            n = items[j][0]; m = n[2] - n[0]
+            if j != i and 0 < abs(n[1] - b[1]) <= LINES_GAP * max(w, m) and min(w, m) >= 0.5 * max(w, m) and abs(n[0] + n[2] - b[0] - b[2]) <= 0.2 * max(w, m): out |= {i, j}
+        for lo, hi, size, other in ((1, 3, w, h), (0, 2, h, w)):
+            for e in (lo, hi):
+                if sum(abs(q[e] - b[e]) <= 0.1 and abs((q[2 + 1 - lo] - q[1 - lo]) - size) <= max(0.05, 0.02 * size) and abs((q[hi] - q[lo]) - other) > 0.1 * other for q, _, _ in items) >= BAR_MIN: out.add(i)
+    return out
+BAR_MIN, LINES_GAP = 3, 1.0
+
 VOICED = {chr(c) for c in range(0x3041, 0x30FB) if any(len(unicodedata.normalize("NFC", chr(c) + m)) == 1 for m in "\u3099\u309a")}
 
 def unvoiced(items, table):
@@ -618,7 +636,7 @@ def regions(table, items, src, th, doubt=False, heavy=frozenset()):
         if new: used.append([round(q, 4) for q in z])
         for i in new:
             zs[i] = z
-            if table[at(i)][1] not in SIZE_PAIRS and not (doubt >= 9 and table[at(i)][1] in TWINS) and not (doubt and (u := unsure(table, items[i][0], th)) and (doubt >= 4 or unicodedata.normalize("NFKC", table[at(i)][1]) in u)): items[i] = (items[i][0], at(i), False)
+            if table[at(i)][1] not in SIZE_PAIRS and not (doubt >= 9 and table[at(i)][1] in TWINS) and not (doubt >= 10 and table[at(i)][1] in RINGS) and not (doubt and (u := unsure(table, items[i][0], th)) and (doubt >= 4 or unicodedata.normalize("NFKC", table[at(i)][1]) in u)): items[i] = (items[i][0], at(i), False)
         return len(new), set(hit) - set(new)
     def by_area():
         """doubt=9: one area of AREA points after another, the fullest first. On a page with many charts the enlargement most shapes agree on can be a chance, and hide those of the charts."""
@@ -794,7 +812,7 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     doubt=7 (added 2026-12-24): the two lines of a slanted ＝ are not two dashes either (`paired`).
     doubt=8 (added 2026-12-24): a bold line printed sideways is cut into characters (`cut`).
     doubt=9 (added 2026-12-24, the standard since that day): the enlargement is looked for among one of each shape (`kinds`), then area by area (`regions`), and a dash or a marker (▲) touching a stroked line is not a character either (`joined`).
-    doubt=10 (added 2026-12-24, not the standard): so is a bullet of a symbol font (`MARKERS`)."""
+    doubt=10 (added 2026-12-24, not the standard): so is a bullet of a symbol font (`MARKERS`); `strokes` and `RINGS` (2026-12-25)."""
     base = FIRST if vertical else STANDARD; beside, zoom_parts, point, doubt = (base[k] if v is None else v for k, v in (("beside", beside), ("zoom_parts", zoom_parts), ("point", point), ("doubt", doubt)))
     fills, _ = glyphs.page_fills(pdf); rules = [glyphs.Fill([s]) for s in glyphs.page_rules(pdf)] if beside == 2 else []
     for r in rules: r.evenodd = False
@@ -848,6 +866,8 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
         for i in stacked(items, table if doubt >= 3 else None): items[i] = (items[i][0], -1, False)
     if doubt >= 5:
         for i in paired(items, table, SLANT if doubt >= 7 else 0.0): items[i] = (items[i][0], -1, False)
+    if doubt >= 10:
+        for i in strokes(items, table): items[i] = (items[i][0], -1, False)
     if doubt >= 6:
         for i in unvoiced(items, table): items[i] = (items[i][0], -1, False)
     unknown = sum(k < 0 for _, k, _ in items) / max(1, len(items)); n_drawn = len(drawings(items) | (dashes(items, fills) if doubt >= 3 else set())) if zoom_parts else 0

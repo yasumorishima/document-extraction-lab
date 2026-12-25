@@ -36,3 +36,21 @@ If all pass, the new arm becomes the standard. No code is changed between this c
 - Ghostscript damages the text of every page of kanko 2025 Q1 and Q4 and of shuku yearly 2024 and 2025 (the shapes are drawn right). The truth of these, and of shuku yearly 2023, comes from the original PDF (`truth_from_original.py`); `check_truth.py` then marks no page.
 - No character stands outside its page. A shape was looked up at the place of every character: no page lacks more than 2%.
 - Characters read: A 29,704, B 102,091 (kanko 24,781, shuku 30,086, juchu 16,583, jinsui 30,641).
+
+## Round 2 (2026-12-25, written after round 1 and before the documents below are prepared or read)
+**Round 1 fails on U1 in A and on U2**: 6 real misreads with the new arm (2.0 per 10,000 characters of A), 2 with the standard; B none. U3 and U4 pass (missing in A 24.0 → 11.6%, pages held in all 42 → 29). The misreads: the two lines of a ニ as two ー (both arms), 。 as ﾟ under an enlargement (2), low bars of a bar chart as ー (2). In ghg-202428 the original PDF has blanks in place of 5,890 characters, so 5,107 glyphs read there had no truth; all were looked at, none is wrong.
+
+**Changes, made on those pages** (`doubt=10` only)
+- `strokes`: two dashes of different lengths, one centred above the other, are lines of ニ, 二 or 三; a dash among three or more shapes of its width standing on the same line at other heights is a bar of a chart. Both become "?".
+- `RINGS`: ﾟ, ゜ and ° are not read under an enlargement.
+
+The 6 misreads are gone; on the pages read before (187, and the 142 of round 1) no misread is added and missing characters rise by 4 in 391,942.
+
+**Documents** (looked at so far: titles, page counts, embedded fonts (all embedded), numbers of characters and blanks)
+
+| set | table | read with it |
+|---|---|---|
+| A3 | the same AI table + last year's chapter | ghg-202411 (+ ghg-202311; chapter 1 of fiscal 2024, 22 pages), ghg-202419 (+ ghg-202319; the reference part, 79 pages) |
+| B3 | text layer | shuku yearly 2021, 2022 (+ 2023; 24 pages); kanko 2024 Q1 to Q4 (+ 2025 Q1; 24); juchu-202101, 02, 04, 05 (+ 202107, 08; 40) |
+
+Checks before reading, arms and bars U1 to U4 as in round 1. Where the original PDF has no text for a character, the glyph read there is looked at, and it is not counted in the number of characters. If all pass, the new arm becomes the standard.
