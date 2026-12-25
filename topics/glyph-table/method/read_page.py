@@ -947,7 +947,7 @@ def drawings(items):
     return out
 
 FIRST = dict(beside=False, zoom_parts=False, point=False, doubt=False)
-STANDARD = dict(beside=2, zoom_parts=True, point=True, doubt=15)     # doubt=14 for some hours of 2026-12-25, results/own-2026-12.md; doubt=13 for some hours of 2026-12-25, results/line-2026-12.md; doubt=12 for some hours of 2026-12-25, results/slant-2026-12.md; doubt=11 for some hours of 2026-12-25, results/pieces-2026-12.md; doubt=10 before, results/kin-2026-12.md; doubt=9 until 2026-12-25, results/unknown-2026-12.md; doubt=7 until 2026-12-24, results/around-2026-12.md
+STANDARD = dict(beside=2, zoom_parts=True, point=True, doubt=16)     # doubt=15 for some hours of 2026-12-25, results/whole-2026-12.md; doubt=14 for some hours of 2026-12-25, results/own-2026-12.md; doubt=13 for some hours of 2026-12-25, results/line-2026-12.md; doubt=12 for some hours of 2026-12-25, results/slant-2026-12.md; doubt=11 for some hours of 2026-12-25, results/pieces-2026-12.md; doubt=10 before, results/kin-2026-12.md; doubt=9 until 2026-12-25, results/unknown-2026-12.md; doubt=7 until 2026-12-24, results/around-2026-12.md
 
 def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallback=None, scales=(1.0,), beside=None, zoom_parts=None, point=None, doubt=None):
     """Without beside, zoom_parts, point and doubt the page is read with STANDARD (since 2026-12-23, results/standard-2026-12.md), a vertical page with FIRST;
@@ -980,7 +980,8 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     doubt=13 (added 2026-12-25, the standard for a part of that day, results/slant-2026-12.md): a shape of imitated bold that is like one character only needs the threshold alone (`only_like`), and parts of a shape
     turned down as a whole are not other characters (both at the printed size only).
     doubt=14 (added 2026-12-25, the standard for a part of that day, results/line-2026-12.md): characters told apart by their size are read under the enlargement of their line (`on_line`); needs a table with font sizes.
-    doubt=15 (added 2026-12-25, the standard since that day, results/own-2026-12.md): when the search for enlargements has come to its end, it is done once more for what is still unread, now also with those most frequent by themselves (`best_zoom`, own)."""
+    doubt=15 (added 2026-12-25, the standard since that day, results/own-2026-12.md): when the search for enlargements has come to its end, it is done once more for what is still unread, now also with those most frequent by themselves (`best_zoom`, own).
+    doubt=16 (added 2026-12-25, the standard since that day, results/whole-2026-12.md): a shape split into pieces none of which is read becomes one shape again when that search has ended (`one_character`), and is looked up under the enlargements."""
     base = FIRST if vertical else STANDARD; beside, zoom_parts, point, doubt = (base[k] if v is None else v for k, v in (("beside", beside), ("zoom_parts", zoom_parts), ("point", point), ("doubt", doubt)))
     if isinstance(table, Table):
         table.kin = doubt >= 11; table.whole = doubt >= 12; table.shear = False
