@@ -793,7 +793,15 @@ def regions(table, items, src, th, doubt=False, heavy=frozenset(), where=None, l
         if len(around) < max(2, Z_SHARE * len(n)): continue
         z = sorted(around)[len(around) // 2]; kz = _draw(table, zoomed(src[i], z), th)[1] if src[i] is not None else -1
         if doubt >= 9 and kz < 0 and src[i] is not None and table[k][1] not in ROUND and (max(abs(q - 1) for q in z) < 0.05 or any(j >= 0 and same_char(table[j][1], table[k][1]) for f in Z_AROUND for j in [_draw(table, zoomed(src[i], (z[0] * f, z[1] * f)), th)[1]])): continue     # the region has this size but for the tolerance: no contradiction
+        if doubt >= 17 and kz < 0: continue             # the table has nothing like it at that size: no contradiction
         if kz < 0 or not same_char(table[kz][1], table[k][1]): items[i] = (b, -1, False)
+    if doubt >= 17:                                     # two outlines around one centre, one hardly larger: 。 in two pieces, neither of them a point
+        ring = set()
+        for i in range(len(items)):
+            if i in gone or items[i][1] < 0 or max(wh[i]) > Z_DOT: continue
+            for j in (j for a in (-1, 0, 1) for c in (-1, 0, 1) for j in cells.get((int(mid[i][0] // 10) + a, int(mid[i][1] // 10) + c), ())):
+                if max(wh[i]) < max(wh[j]) <= 2 * max(wh[i]) and all(abs(mid[j][q] - mid[i][q]) + wh[i][q] / 2 <= wh[j][q] / 2 + 0.05 for q in (0, 1)): ring |= {i, j}
+        for i in ring: items[i] = (items[i][0], -1, False)
     if where is not None: where[:] = zs
     return used
 
@@ -981,7 +989,8 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     turned down as a whole are not other characters (both at the printed size only).
     doubt=14 (added 2026-12-25, the standard for a part of that day, results/line-2026-12.md): characters told apart by their size are read under the enlargement of their line (`on_line`); needs a table with font sizes.
     doubt=15 (added 2026-12-25, the standard since that day, results/own-2026-12.md): when the search for enlargements has come to its end, it is done once more for what is still unread, now also with those most frequent by themselves (`best_zoom`, own).
-    doubt=16 (added 2026-12-25, the standard since that day, results/whole-2026-12.md): a shape split into pieces none of which is read becomes one shape again when that search has ended (`one_character`), and is looked up under the enlargements."""
+    doubt=16 (added 2026-12-25, the standard since that day, results/whole-2026-12.md): a shape split into pieces none of which is read becomes one shape again when that search has ended (`one_character`), and is looked up under the enlargements.
+    doubt=17 (added 2026-12-26, off by default, results/absent-2026-12.md): a glyph read at its printed size among enlarged ones is "?" only if the table has another character of the enlarged size, not when it has nothing like it; and the two outlines of 。, read apart, are "?"."""
     base = FIRST if vertical else STANDARD; beside, zoom_parts, point, doubt = (base[k] if v is None else v for k, v in (("beside", beside), ("zoom_parts", zoom_parts), ("point", point), ("doubt", doubt)))
     if isinstance(table, Table):
         table.kin = doubt >= 11; table.whole = doubt >= 12; table.shear = False
