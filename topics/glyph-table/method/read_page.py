@@ -871,13 +871,14 @@ def bold_runs(table, items, runs, th):
 
 P_SIZE, P_GAP, P_GAP1, P_WIDE, P_FOOT, P_FREE = (0.06, 0.25), 0.6, 0.8, (0.2, 1.0), (-0.08, 0.22), 0.7
 
-def points(table, items):
+def points(table, items, gap=None):
     """Added 2026-12-23 (results/preregistration-point-2026-12.md). At many sizes "." and "・" are the same round dot, so the table says "?". An unread dot
     is a decimal point when it stands between a digit read by the table and another digit, or an unread shape that could be one (P_WIDE), both of about
     the same height and on the same line, at most P_GAP of their height away (P_GAP1 from a "1", which is narrow, or an unread shape), and the dot is round or square, P_SIZE of their height, at their foot (P_FOOT). A dot with another one of its size
     within P_FREE of that height (dotted rules, leaders) stays "?". Changes items in place; returns the positions."""
     dot = next((i for c in ".．" for i, e in enumerate(table) if e[1] == c), None)
     if dot is None: return []
+    wide = gap or P_GAP
     cell = 10.0; tall, dots = {}, {}
     for i, (b, k, _) in enumerate(items):
         w, h = b[2] - b[0], b[3] - b[1]; x, y = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2
@@ -890,7 +891,7 @@ def points(table, items):
         b = items[i][0]; w, h = b[2] - b[0], b[3] - b[1]; x, y = (b[0] + b[2]) / 2, (b[1] + b[3]) / 2; sides = []
         for left in (True, False):
             gap = lambda n: b[0] - n[2] if left else n[0] - b[2]
-            near = [(n, c) for n, c in around(tall, x, y) if -0.1 * (n[3] - n[1]) <= gap(n) <= (P_GAP if c not in ("", "1") else P_GAP1) * (n[3] - n[1]) and P_FOOT[0] <= (y - n[1]) / (n[3] - n[1]) <= P_FOOT[1]
+            near = [(n, c) for n, c in around(tall, x, y) if -0.1 * (n[3] - n[1]) <= gap(n) <= (wide if c not in ("", "1") else max(wide, P_GAP1)) * (n[3] - n[1]) and P_FOOT[0] <= (y - n[1]) / (n[3] - n[1]) <= P_FOOT[1]
                     and P_SIZE[0] <= max(w, h) / (n[3] - n[1]) <= P_SIZE[1]]
             if near: sides.append(min(near, key=lambda v: gap(v[0])))
         if len(sides) < 2 or not (sides[0][1] or sides[1][1]): continue
@@ -904,6 +905,41 @@ def points(table, items):
     return out
 
 D_LINE, D_BIG, D_SAME, D_NEAR = (12.0, 12.0), 40.0, 20, 4
+
+P_GAP18 = 0.75
+M_WIDE, M_THICK, M_GAP, M_MID, M_FREE = (0.28, 0.75), (0.02, 0.16), (-0.02, 0.35), (0.25, 0.55), 0.4
+
+def signs(table, items):
+    """doubt=18 (added 2026-12-26, results/preregistration-signs-2026-12.md). A dash is told from a hyphen, a long vowel mark or a line by its size only, so the table
+    or `regions` leaves it "?". An unread flat bar is a minus sign when a digit read by the table (height H) follows it on its line at most M_GAP of H away, it is
+    M_WIDE of H long and M_THICK of H thick, lies at the middle of the digit (M_MID), and stands free: no character or shape within M_FREE of H to its left but an
+    opening bracket, nothing right above or below it, no other bar like it on its line within three lengths (a dashed line). Changes items in place; returns the positions."""
+    dash = next((i for c in "-－" for i, e in enumerate(table) if e[1] == c), None)
+    if dash is None: return []
+    cell = 10.0; grid, out = {}, []
+    for i, (b, k, _) in enumerate(items):
+        for gx in range(int(b[0] // cell), int(b[2] // cell) + 1):
+            for gy in range(int(b[1] // cell), int(b[3] // cell) + 1): grid.setdefault((gx, gy), []).append(i)
+    char = lambda i: unicodedata.normalize("NFKC", table[items[i][1]][1]) if items[i][1] >= 0 else ""
+    for i, (b, k, _) in enumerate(items):
+        w, h = b[2] - b[0], b[3] - b[1]; y = (b[1] + b[3]) / 2
+        if k >= 0 or w > 12 or h <= 0 or w < 2 * h: continue
+        near = {j for gx in range(int((b[0] - 3 * w) // cell), int((b[2] + 3 * w) // cell) + 1) for gy in range(int((b[1] - 2 * w) // cell), int((b[3] + 2 * w) // cell) + 1) for j in grid.get((gx, gy), ())} - {i}
+        H = 0
+        for j in near:
+            n = items[j][0]; t = n[3] - n[1]
+            if t > 0 and char(j) in set("0123456789") and M_GAP[0] <= (n[0] - b[2]) / t <= M_GAP[1] and M_MID[0] <= (y - n[1]) / t <= M_MID[1] and M_WIDE[0] <= w / t <= M_WIDE[1] and M_THICK[0] <= h / t <= M_THICK[1]: H = t
+        if not H: continue
+        def disturbs(j):
+            n = items[j][0]
+            if max(n[2] - n[0], n[3] - n[1]) > 4 * H: return False      # the frame of a table
+            if n[1] < y < n[3] and b[0] - M_FREE * H < n[2] <= b[0] + 0.1 * w: return char(j) not in set("([{【「<")
+            if min(n[2], b[2]) - max(n[0], b[0]) > 0.2 * w and n[1] < y + 0.7 * H and n[3] > y - 0.7 * H: return True
+            return abs((n[1] + n[3]) / 2 - y) < 0.1 * H and abs(n[2] - n[0] - w) < 0.25 * w and n[3] - n[1] < 2 * h
+        if any(disturbs(j) for j in near): continue
+        out.append(i)
+    for i in out: items[i] = (items[i][0], dash, False)
+    return out
 
 DASH_LONG, DASH_RATIO, DASH_FULL, DASH_SAME = 12.0, (1.4, 6.0), 0.85, 5
 
@@ -991,6 +1027,7 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     doubt=15 (added 2026-12-25, the standard since that day, results/own-2026-12.md): when the search for enlargements has come to its end, it is done once more for what is still unread, now also with those most frequent by themselves (`best_zoom`, own).
     doubt=16 (added 2026-12-25, the standard for a day, results/whole-2026-12.md): a shape split into pieces none of which is read becomes one shape again when that search has ended (`one_character`), and is looked up under the enlargements.
     doubt=17 (added 2026-12-26, the standard since that day, results/absent-2026-12.md): a glyph read at its printed size among enlarged ones is "?" only if the table has another character of the enlarged size, not when it has nothing like it; and the two outlines of 。, read apart, are "?"."""
+    doubt=18 (added 2026-12-26, results/preregistration-signs-2026-12.md, off by default): minus signs by their place before a digit (`signs`), decimal points up to P_GAP18 of the digits' height away.
     base = FIRST if vertical else STANDARD; beside, zoom_parts, point, doubt = (base[k] if v is None else v for k, v in (("beside", beside), ("zoom_parts", zoom_parts), ("point", point), ("doubt", doubt)))
     if isinstance(table, Table):
         table.kin = doubt >= 11; table.whole = doubt >= 12; table.shear = False
@@ -1046,7 +1083,10 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     if zoom_parts and doubt >= 14: on_line(table, items, src, where, th, heavy)
     if zoom_parts and runs: zooms += bold_runs(table, items, runs, th)
     if gone: items = [t for i, t in enumerate(items) if i not in gone]
-    n_points = len(points(table, items)) if point else 0
+    n_points = len(points(table, items, P_GAP18 if doubt >= 18 else None)) if point else 0
+    minus = set(signs(table, items)) if doubt >= 18 else ()
+    if minus and beside == 2:
+        for i in minus.intersection(joined([(b, None if k < 0 else table[k][1]) for b, k, _ in items], lines)): items[i] = (items[i][0], -1, False)      # a tick of a chart's axis touches the axis
     if doubt >= 2:
         for i in stacked(items, table if doubt >= 3 else None): items[i] = (items[i][0], -1, False)
     if doubt >= 5:
