@@ -30,7 +30,9 @@ def spy():
         LOG["area"]={}
         for (b,k,_),s in zip(items,src): LOG["first"][key(b)]=k; LOG["src"][key(b)]=s
         u=rp._real["regions"](table,items,src,*a); LOG["zooms"]=[tuple(z) for z in u]
-        for b,k,_ in items: LOG["after"][key(b)]=k
+        for i,(b,k,_) in enumerate(items):
+            LOG["after"][key(b)]=k
+            if len(src)==len(items) and src[i] is not None: LOG["src"][key(b)]=src[i]      # a split shape is one shape again after doubt=16; until 2026-12-26 a piece of it was compared, and it was counted as "drawn differently" or "part of a fill"
         return u
     rp.regions=regions
     def wrap(n):
