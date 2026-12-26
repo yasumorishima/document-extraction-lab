@@ -941,33 +941,44 @@ def signs(table, items):
     for i in out: items[i] = (items[i][0], dash, False)
     return out
 
-N_NEAR, N_SIDE, N_LOW, N_HIGH = 0.6, 1.2, 0.25, 0.7
+N_NEAR, N_SIDE, N_LOW, N_HIGH, N_TIGHT = 0.6, 1.2, 0.25, 0.7, 0.45
 
 def placed(table, items, th):
-    """doubt=19 (added 2026-12-26, results/preregistration-font-2026-12.md). Two pairs the table cannot tell apart by their shape, told apart by their place.
-    , and ': by the height of the mark's middle on the letters and digits read beside it (at most N_NEAR of their height away): below N_LOW a comma, above N_HIGH an
-    apostrophe; all of them must agree. 0 and O: by the nearest read letter or digit on either side (at most N_SIDE of its height away; one of these just named counts); an
-    undecided one that stands nearer is waited for, and a digit on one side and a letter on the other leaves "?". Changes items in place; returns the positions."""
+    """doubt=19 (added 2026-12-26, results/preregistration-font-2026-12.md; round 2, preregistration-font2-2026-12.md). Two pairs told apart by their place, not by their shape.
+    , and ': by the height of the mark's middle on the latin letters and digits beside it (at most N_NEAR of their height away): below N_LOW a comma, above N_HIGH an
+    apostrophe; all of them must agree. A mark the table reads is looked at too (round 2: a table that has only the ' of a size read 370 commas as '): the place wins, and a ' without support is "?".
+    0 and O, where the table cannot tell them apart: by the nearest latin letter or digit on either side (at most N_SIDE of its height away; one of these just named counts); an
+    undecided one that stands nearer is waited for, and a digit on one side and a letter on the other leaves "?". A 0 the table reads with letters only right beside it
+    (N_TIGHT), or an O with digits only, is "?" (round 2). Changes items in place; returns the positions."""
     name = lambda k: unicodedata.normalize("NFKC", table[k][1]) if k >= 0 else ""
     entry = {c: next((i for i, e in enumerate(table) if e[1] == c), None) for c in ",'0O"}
-    doubtful = {i: u for i, (b, k, _) in enumerate(items) if k < 0 and max(b[2] - b[0], b[3] - b[1]) < 40 for u in [unsure(table, b, th)] if u in ({",", "'"}, {"0", "O"})}
-    if not doubtful: return []
+    doubtful, seen = {}, {}
+    for i, (b, k, _) in enumerate(items):
+        if max(b[2] - b[0], b[3] - b[1]) >= 40: continue
+        if k >= 0 and name(k) in (",", "'", "0", "O"): seen[i] = name(k)
+        elif k < 0 and (u := unsure(table, b, th)) in ({",", "'"}, {"0", "O"}): doubtful[i] = u
+    if not doubtful and not seen: return []
     cells, out, named = {}, [], {}
     for i, (b, k, _) in enumerate(items):
-        if len(name(k)) == 1 and name(k).isalnum(): cells.setdefault((int(b[0] // 20), int(b[1] // 10)), []).append(i)
-    def near(b, reach):                                # (gap, position, to the right) of the letters and digits beside b
-        r = []
+        if len(name(k)) == 1 and name(k).isascii() and name(k).isalnum(): cells.setdefault((int(b[0] // 20), int(b[1] // 10)), []).append(i)
+    def near(i, reach):                                # (gap, position, to the right) of the letters and digits beside item i
+        r = []; b = items[i][0]
         for x in (-1, 0, 1):
             for y in (-1, 0, 1):
                 for j in cells.get((int(b[0] // 20) + x, int(b[1] // 10) + y), ()):
                     n = items[j][0]; H = n[3] - n[1]; gap = max(n[0] - b[2], b[0] - n[2])
-                    if H > 2 and -0.3 * H <= gap <= reach * H and n[1] - 0.4 * H <= (b[1] + b[3]) / 2 <= n[3] + 0.5 * H: r.append((gap, j, n[0] > b[0]))
+                    if j != i and H > 2 and -0.3 * H <= gap <= reach * H and n[1] - 0.4 * H <= (b[1] + b[3]) / 2 <= n[3] + 0.5 * H: r.append((gap, j, n[0] > b[0]))
         return r
-    for i, u in doubtful.items():
-        if "," not in u: continue
-        b = items[i][0]; at = [((b[1] + b[3]) / 2 - n[1]) / (n[3] - n[1]) for _, j, _ in near(b, N_NEAR) for n in [items[j][0]]]
-        if at and max(at) < N_LOW: out.append((i, ","))
-        elif at and min(at) > N_HIGH: out.append((i, "'"))
+    for i in list(doubtful) + list(seen):
+        if not (doubtful.get(i) or {seen[i]}) & {",", "'"}: continue
+        b = items[i][0]; at = [((b[1] + b[3]) / 2 - n[1]) / (n[3] - n[1]) for _, j, _ in near(i, N_NEAR) for n in [items[j][0]]]
+        c = "," if at and max(at) < N_LOW else "'" if at and min(at) > N_HIGH else "?"
+        if c != "?" and c != seen.get(i): out.append((i, c))
+        elif c == "?" and seen.get(i) == "'": out.append((i, "?"))
+    for i, c in seen.items():
+        if c in "0O":
+            says = {name(items[min(q)[1]][1]).isdigit() for right in (True, False) for q in [[v for v in near(i, N_TIGHT) if v[2] == right]] if q}
+            if says == {c == "O"}: out.append((i, "?"))
     todo = [i for i, u in doubtful.items() if "0" in u]
     while True:
         new = {}
@@ -977,20 +988,20 @@ def placed(table, items, th):
             for right in (True, False):
                 gap = lambda o: o[0] - b[2] if right else b[0] - o[2]
                 line = [(gap(items[j][0]), named.get(j, "?")) for j in todo if j != i and abs(items[j][0][1] - b[1]) < 0.5 and (items[j][0][0] > b[0]) == right and gap(items[j][0]) < N_SIDE * (b[3] - b[1])]
-                line += [(gap(items[j][0]), name(items[j][1])) for _, j, r in near(b, N_SIDE) if r == right]
+                line += [(gap(items[j][0]), name(items[j][1])) for _, j, r in near(i, N_SIDE) if r == right]
                 if line: c = min(line)[1]; says.add("?" if c == "?" else "0" if c.isdigit() else "O")
             if len(says) == 1 and "?" not in says: new[i] = says.pop()
         if not new: break
         named.update(new)
-    done = [(i, entry[c]) for i, c in out + list(named.items()) if entry[c] is not None]
+    done = [(i, -1 if c == "?" or entry[c] is None else entry[c]) for i, c in out + list(named.items())]
     for i, k in done: items[i] = (items[i][0], k, False)
     return [i for i, _ in done]
 
 def bare(table, items):
-    """doubt=19: an l that is a plain bar is a letter only beside a letter or digit on its line (at most N_NEAR of its height away); a tick or a rule of a chart stands free.
-    A neighbour that is itself drawn as bars only (i, l, I) counts when it has such a neighbour, so "ill" needs one more letter. Returns the positions of the others."""
+    """doubt=19: an l that is a plain bar is a letter only beside a latin letter on its line (at most N_NEAR of its height away; round 2: a kanji or a digit is not enough, a rule of a
+    table stands right behind them); a tick or a rule of a chart stands free. A neighbour that is itself drawn as bars only (i, l, I) counts when it has such a neighbour. Returns the positions of the others."""
     if not any(k >= 0 and table[k][1] in ("l", "ｌ") and solid(table[k][0]) for _, k, _ in items): return []
-    read = [(i, b, solid(table[k][0])) for i, (b, k, _) in enumerate(items) if k >= 0 and table[k][1].isalnum()]
+    read = [(i, b, solid(table[k][0])) for i, (b, k, _) in enumerate(items) if k >= 0 for c in [unicodedata.normalize("NFKC", table[k][1])] if c.isascii() and c.isalpha()]
     left = [(i, b) for i, b, s in read if s]; ok = [b for _, b, s in read if not s]
     def beside(b, n):
         H = b[3] - b[1]

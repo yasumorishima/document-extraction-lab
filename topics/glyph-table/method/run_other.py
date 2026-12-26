@@ -95,7 +95,7 @@ OWN_FONT, OWN_NEAR = 5, 0.25
 def same_font(labelled, out, lying=False):
     """LABELS=5 (added 2026-12-26, results/preregistration-font-2026-12.md): the strangers that are as large as the character is in their own font: seen there at
     least OWN_FONT times, and width and height (where they are at least a tenth of the font size) within OWN_NEAR of the medians there. l and i are a bare stem in a gothic font
-    and half as wide as with serifs: every one of them had been dropped. る and 。 run together in bold stay out (1.45 times as wide as る). Returns their (page, position)."""
+    and half as wide as with serifs: every one of them had been dropped. る and 。 run together in bold stay out (1.45 times as wide as る). Returns their (page, position); with out=None those of all labels that fit."""
     from statistics import median
     key = lambda g: (g[6], g[1], lying and g[5]); size = {}
     for gl, _ in labelled:
@@ -103,7 +103,7 @@ def same_font(labelled, out, lying=False):
             if len(g) > 6 and g[6]: size.setdefault(key(g), []).append(g[3])
     ref = {k: [median(x[a] for x in v) for a in (0, 1)] for k, v in size.items() if len(v) >= OWN_FONT}
     fits = lambda g: len(g) > 6 and key(g) in ref and all(m < 0.1 or abs(x / m - 1) <= OWN_NEAR for x, m in zip(g[3], ref[key(g)]))
-    return {(i, j) for i, j in out if fits(labelled[i][0][j])}
+    return {(i, j) for i, (gl, _) in enumerate(labelled) for j, g in enumerate(gl) if (out is None or (i, j) in out) and fits(g)}
 
 def rivals(labelled):
     """Two different shapes in one character's box: only one of them is the character (added 2026-12-23, results/preregistration-three-2026-12.md; the
@@ -122,13 +122,18 @@ def rivals(labelled):
 
 def extend(table, labelled, plus=False, sized=False, alone=False):
     out = strangers(labelled, alone >= 3) if sized else set()
-    if alone >= 5: out -= same_font(labelled, out, True)
+    if alone >= 5: usual = same_font(labelled, None, True); out -= usual
     if alone: out |= rivals(labelled)
+    odd, known = set(), set()
     for i, (gl, per) in enumerate(labelled):
         if per and max(per) > 1: table.one_per_fill = False
         for j, (b, c, big, wh, *_) in enumerate(gl):
             q = "?" if plus and big or (i, j) in out else c; k = read_page.add(table, b, q, TH, bars=int(alone) if alone in (2, 3, 4, 5) else True)
             table.sizes.setdefault(k, set()).add((q, round((b[3] - b[1]) / wh[1] if wh[1] else 0.0, 2)))
+            if (i, j) in out: odd.add(k)
+            elif alone >= 5 and (i, j) in usual: known.add(k)
+    if alone >= 5:                                     # round 2: a shape dropped at one place and labelled at another where its size is not the usual one either (a chart's marker in the box of a 7) has no name
+        for k in odd - known: table[k][1] = "?"
     return table
 
 def read_one(job):
