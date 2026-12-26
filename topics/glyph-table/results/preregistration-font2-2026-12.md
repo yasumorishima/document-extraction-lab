@@ -29,4 +29,15 @@ The bars differ from round 1 because the aim does; the 10% bar for missing chara
 All pass: both become the standard. Otherwise both stay off.
 
 ## Known before (pages already read, final code)
-@@DEV@@
+| read | pages | missing before | after | flagged (before -> after) | newly flagged |
+|---|---:|---:|---:|---|---:|
+| the 215 pages of round 1 (what the change was made on) | 215 | 33,356 | 30,928 | 4,314 -> 2,264 | 0 |
+| ssc 2026-02, 03 | 48 | 4,433 | 1,128 | 4 -> 4 | 0 |
+| juchu, 9 issues; jinsui | 116 | 1,063 | 875 | 0 -> 0 | 0 |
+| gdp 2621, 2622, di 2022-12 | 45 | 4,490 | 4,209 | 1 -> 0 | 0 |
+| roudou, shouhi, with many charts | 138 | 3,095 | 3,095 | 0 -> 0 | 0 |
+| maikin, shouhi, di | 21 | 344 | 347 | 10 -> 10 | 0 |
+| geppo | 20 | 595 | 595 | 0 -> 0 | 0 |
+| geppo, jinsui | 32 | 2,468 | 2,468 | 0 -> 0 | 0 |
+
+Samples (20 conditions, 319 pages): the same misreads in each. **Up to 2.1 points more missing** (1.5 -> 3.6%): the made-up codes mix look-alikes on purpose (`O0-539`, `Ol-726`, `ll-71`), and a `0` or `O` with the wrong kind of neighbour is "?" now. That is a real cost for documents with such codes.
