@@ -1026,8 +1026,8 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     doubt=14 (added 2026-12-25, the standard for a part of that day, results/line-2026-12.md): characters told apart by their size are read under the enlargement of their line (`on_line`); needs a table with font sizes.
     doubt=15 (added 2026-12-25, the standard since that day, results/own-2026-12.md): when the search for enlargements has come to its end, it is done once more for what is still unread, now also with those most frequent by themselves (`best_zoom`, own).
     doubt=16 (added 2026-12-25, the standard for a day, results/whole-2026-12.md): a shape split into pieces none of which is read becomes one shape again when that search has ended (`one_character`), and is looked up under the enlargements.
-    doubt=17 (added 2026-12-26, the standard since that day, results/absent-2026-12.md): a glyph read at its printed size among enlarged ones is "?" only if the table has another character of the enlarged size, not when it has nothing like it; and the two outlines of 。, read apart, are "?"."""
-    doubt=18 (added 2026-12-26, results/preregistration-signs-2026-12.md, off by default): minus signs by their place before a digit (`signs`), decimal points up to P_GAP18 of the digits' height away.
+    doubt=17 (added 2026-12-26, the standard since that day, results/absent-2026-12.md): a glyph read at its printed size among enlarged ones is "?" only if the table has another character of the enlarged size, not when it has nothing like it; and the two outlines of 。, read apart, are "?".
+    doubt=18 (added 2026-12-26, results/preregistration-signs-2026-12.md, off by default): minus signs by their place before a digit (`signs`), decimal points up to P_GAP18 of the digits' height away."""
     base = FIRST if vertical else STANDARD; beside, zoom_parts, point, doubt = (base[k] if v is None else v for k, v in (("beside", beside), ("zoom_parts", zoom_parts), ("point", point), ("doubt", doubt)))
     if isinstance(table, Table):
         table.kin = doubt >= 11; table.whole = doubt >= 12; table.shear = False

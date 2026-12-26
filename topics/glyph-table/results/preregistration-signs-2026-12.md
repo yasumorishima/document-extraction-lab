@@ -32,3 +32,5 @@ Limits set on pages already read: 164 pages with a table holding one more issue 
 - **B4 samples** (319 pages, 20 conditions): no condition with more misreads. Run before this registration: the same misreads in every condition, and nothing read anew, so they show no harm and no benefit. The same on 211 pages of reports with many charts (shouhi, roudou, maikin, di, geppo, jinsui): 153 glyphs read anew, 0 flagged anew.
 
 All pass: `doubt=18` becomes the standard. Otherwise it stays off.
+
+**Addendum (before any page was read)**: the first commit of this file (`e62053a`) had a line of the docstring outside its quotes, so the code did not load and nothing was read. Only that line was moved. The commit of this addendum is the one the code is compared with.
