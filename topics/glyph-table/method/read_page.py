@@ -153,7 +153,7 @@ def solid(b):
     full = (1 << b[4]) - 1
     return any(b[6]) and all(r in (0, full) for r in b[6])
 
-LABELS = int(os.environ.get("LABELS", 4))      # how a table is built (`add`, run_other.extend): 5 (off, results/preregistration-font-2026-12.md) = 4, and a label odd in size among all fonts is kept if it is not odd within its own (`run_other.same_font`); 4 = the standard since 2026-12-25 (results/slant-2026-12.md): 3, and outlines where the boxes of slanted characters overlap are no longer dropped (`labelled_glyphs`); 3 = the standard for a part of 2026-12-25 (results/unknown-2026-12.md), 2 = before
+LABELS = int(os.environ.get("LABELS", 5))      # how a table is built (`add`, run_other.extend): 5 (the standard since 2026-12-26, results/font-2026-12.md) = 4, and a label odd in size among all fonts is kept if it is not odd within its own (`run_other.same_font`); 4 = the standard since 2026-12-25 (results/slant-2026-12.md): 3, and outlines where the boxes of slanted characters overlap are no longer dropped (`labelled_glyphs`); 3 = the standard for a part of 2026-12-25 (results/unknown-2026-12.md), 2 = before
 SIMPLE = BARS | set(".．,，、。・･'’`´^/／\\＼＝=~～〜") | set("エ工ェ力カヵロ口二ニ八ハへヘべベぺペ夕タ卜トリりO0oIl１Ｉｌ０Ｏｏ") | set("未末土士己已巳")      # drawn like a piece of a chart, or like another character: here a "?" may be that other one
 
 def add(table, b, c, th, bars=False):
@@ -1062,7 +1062,7 @@ def drawings(items):
     return out
 
 FIRST = dict(beside=False, zoom_parts=False, point=False, doubt=False)
-STANDARD = dict(beside=2, zoom_parts=True, point=True, doubt=18)     # doubt=17 for some hours of 2026-12-26, results/signs-2026-12.md; doubt=16 until 2026-12-26, results/absent-2026-12.md; doubt=15 for some hours of 2026-12-25, results/whole-2026-12.md; doubt=14 for some hours of 2026-12-25, results/own-2026-12.md; doubt=13 for some hours of 2026-12-25, results/line-2026-12.md; doubt=12 for some hours of 2026-12-25, results/slant-2026-12.md; doubt=11 for some hours of 2026-12-25, results/pieces-2026-12.md; doubt=10 before, results/kin-2026-12.md; doubt=9 until 2026-12-25, results/unknown-2026-12.md; doubt=7 until 2026-12-24, results/around-2026-12.md
+STANDARD = dict(beside=2, zoom_parts=True, point=True, doubt=19)     # doubt=18 for some hours of 2026-12-26, results/font-2026-12.md; doubt=17 for some hours of 2026-12-26, results/signs-2026-12.md; doubt=16 until 2026-12-26, results/absent-2026-12.md; doubt=15 for some hours of 2026-12-25, results/whole-2026-12.md; doubt=14 for some hours of 2026-12-25, results/own-2026-12.md; doubt=13 for some hours of 2026-12-25, results/line-2026-12.md; doubt=12 for some hours of 2026-12-25, results/slant-2026-12.md; doubt=11 for some hours of 2026-12-25, results/pieces-2026-12.md; doubt=10 before, results/kin-2026-12.md; doubt=9 until 2026-12-25, results/unknown-2026-12.md; doubt=7 until 2026-12-24, results/around-2026-12.md
 
 def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallback=None, scales=(1.0,), beside=None, zoom_parts=None, point=None, doubt=None):
     """Without beside, zoom_parts, point and doubt the page is read with STANDARD (since 2026-12-23, results/standard-2026-12.md), a vertical page with FIRST;
@@ -1098,8 +1098,8 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     doubt=15 (added 2026-12-25, the standard since that day, results/own-2026-12.md): when the search for enlargements has come to its end, it is done once more for what is still unread, now also with those most frequent by themselves (`best_zoom`, own).
     doubt=16 (added 2026-12-25, the standard for a day, results/whole-2026-12.md): a shape split into pieces none of which is read becomes one shape again when that search has ended (`one_character`), and is looked up under the enlargements.
     doubt=17 (added 2026-12-26, the standard for some hours, results/absent-2026-12.md): a glyph read at its printed size among enlarged ones is "?" only if the table has another character of the enlarged size, not when it has nothing like it; and the two outlines of 。, read apart, are "?".
-    doubt=18 (added 2026-12-26, the standard since that day, results/signs-2026-12.md): minus signs by their place before a digit (`signs`), decimal points up to P_GAP18 of the digits' height away.
-    doubt=19 (added 2026-12-26, off, results/preregistration-font-2026-12.md): , and ', 0 and O told apart by their place (`placed`); an l that is a plain bar needs a letter beside it (`bare`). Meant for tables built with LABELS=5."""
+    doubt=18 (added 2026-12-26, the standard for some hours of that day, results/signs-2026-12.md): minus signs by their place before a digit (`signs`), decimal points up to P_GAP18 of the digits' height away.
+    doubt=19 (added 2026-12-26, the standard since that day, results/font-2026-12.md): , and ', 0 and O told apart by their place (`placed`); an l that is a plain bar needs a letter beside it (`bare`). Meant for tables built with LABELS=5."""
     base = FIRST if vertical else STANDARD; beside, zoom_parts, point, doubt = (base[k] if v is None else v for k, v in (("beside", beside), ("zoom_parts", zoom_parts), ("point", point), ("doubt", doubt)))
     if isinstance(table, Table):
         table.kin = doubt >= 11; table.whole = doubt >= 12; table.shear = False
