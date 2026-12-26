@@ -153,7 +153,7 @@ def solid(b):
     full = (1 << b[4]) - 1
     return any(b[6]) and all(r in (0, full) for r in b[6])
 
-LABELS = int(os.environ.get("LABELS", 4))      # how a table is built (`add`, run_other.extend): 4 = the standard since 2026-12-25 (results/slant-2026-12.md): 3, and outlines where the boxes of slanted characters overlap are no longer dropped (`labelled_glyphs`); 3 = the standard for a part of 2026-12-25 (results/unknown-2026-12.md), 2 = before
+LABELS = int(os.environ.get("LABELS", 5))      # how a table is built (`add`, run_other.extend): 5 (the standard since 2026-12-26, results/font-2026-12.md) = 4, and a label odd in size among all fonts is kept if it is not odd within its own (`run_other.same_font`); 4 = the standard since 2026-12-25 (results/slant-2026-12.md): 3, and outlines where the boxes of slanted characters overlap are no longer dropped (`labelled_glyphs`); 3 = the standard for a part of 2026-12-25 (results/unknown-2026-12.md), 2 = before
 SIMPLE = BARS | set(".．,，、。・･'’`´^/／\\＼＝=~～〜") | set("エ工ェ力カヵロ口二ニ八ハへヘべベぺペ夕タ卜トリりO0oIl１Ｉｌ０Ｏｏ") | set("未末土士己已巳")      # drawn like a piece of a chart, or like another character: here a "?" may be that other one
 
 def add(table, b, c, th, bars=False):
@@ -941,6 +941,77 @@ def signs(table, items):
     for i in out: items[i] = (items[i][0], dash, False)
     return out
 
+N_NEAR, N_SIDE, N_LOW, N_HIGH, N_TIGHT = 0.6, 1.2, 0.25, 0.7, 0.45
+
+def placed(table, items, th):
+    """doubt=19 (added 2026-12-26, results/preregistration-font-2026-12.md; round 2, preregistration-font2-2026-12.md). Two pairs told apart by their place, not by their shape.
+    , and ': by the height of the mark's middle on the latin letters and digits beside it (at most N_NEAR of their height away): below N_LOW a comma, above N_HIGH an
+    apostrophe; all of them must agree. A mark the table reads is looked at too (round 2: a table that has only the ' of a size read 370 commas as '): the place wins, and a ' without support is "?".
+    0 and O, where the table cannot tell them apart: by the nearest latin letter or digit on either side (at most N_SIDE of its height away; one of these just named counts); an
+    undecided one that stands nearer is waited for, and a digit on one side and a letter on the other leaves "?". A 0 the table reads with letters only right beside it
+    (N_TIGHT), or an O with digits only, is "?" (round 2). Changes items in place; returns the positions."""
+    name = lambda k: unicodedata.normalize("NFKC", table[k][1]) if k >= 0 else ""
+    entry = {c: next((i for i, e in enumerate(table) if e[1] == c), None) for c in ",'0O"}
+    doubtful, seen = {}, {}
+    for i, (b, k, _) in enumerate(items):
+        if max(b[2] - b[0], b[3] - b[1]) >= 40: continue
+        if k >= 0 and name(k) in (",", "'", "0", "O"): seen[i] = name(k)
+        elif k < 0 and (u := unsure(table, b, th)) in ({",", "'"}, {"0", "O"}): doubtful[i] = u
+    if not doubtful and not seen: return []
+    cells, out, named = {}, [], {}
+    for i, (b, k, _) in enumerate(items):
+        if len(name(k)) == 1 and name(k).isascii() and name(k).isalnum(): cells.setdefault((int(b[0] // 20), int(b[1] // 10)), []).append(i)
+    def near(i, reach):                                # (gap, position, to the right) of the letters and digits beside item i
+        r = []; b = items[i][0]
+        for x in (-1, 0, 1):
+            for y in (-1, 0, 1):
+                for j in cells.get((int(b[0] // 20) + x, int(b[1] // 10) + y), ()):
+                    n = items[j][0]; H = n[3] - n[1]; gap = max(n[0] - b[2], b[0] - n[2])
+                    if j != i and H > 2 and -0.3 * H <= gap <= reach * H and n[1] - 0.4 * H <= (b[1] + b[3]) / 2 <= n[3] + 0.5 * H: r.append((gap, j, n[0] > b[0]))
+        return r
+    for i in list(doubtful) + list(seen):
+        if not (doubtful.get(i) or {seen[i]}) & {",", "'"}: continue
+        b = items[i][0]; at = [((b[1] + b[3]) / 2 - n[1]) / (n[3] - n[1]) for _, j, _ in near(i, N_NEAR) for n in [items[j][0]]]
+        c = "," if at and max(at) < N_LOW else "'" if at and min(at) > N_HIGH else "?"
+        if c != "?" and c != seen.get(i): out.append((i, c))
+        elif c == "?" and seen.get(i) == "'": out.append((i, "?"))
+    for i, c in seen.items():
+        if c in "0O":
+            says = {name(items[min(q)[1]][1]).isdigit() for right in (True, False) for q in [[v for v in near(i, N_TIGHT) if v[2] == right]] if q}
+            if says == {c == "O"}: out.append((i, "?"))
+    todo = [i for i, u in doubtful.items() if "0" in u]
+    while True:
+        new = {}
+        for i in todo:
+            if i in named: continue
+            b = items[i][0]; says = set()
+            for right in (True, False):
+                gap = lambda o: o[0] - b[2] if right else b[0] - o[2]
+                line = [(gap(items[j][0]), named.get(j, "?")) for j in todo if j != i and abs(items[j][0][1] - b[1]) < 0.5 and (items[j][0][0] > b[0]) == right and gap(items[j][0]) < N_SIDE * (b[3] - b[1])]
+                line += [(gap(items[j][0]), name(items[j][1])) for _, j, r in near(i, N_SIDE) if r == right]
+                if line: c = min(line)[1]; says.add("?" if c == "?" else "0" if c.isdigit() else "O")
+            if len(says) == 1 and "?" not in says: new[i] = says.pop()
+        if not new: break
+        named.update(new)
+    done = [(i, -1 if c == "?" or entry[c] is None else entry[c]) for i, c in out + list(named.items())]
+    for i, k in done: items[i] = (items[i][0], k, False)
+    return [i for i, _ in done]
+
+def bare(table, items):
+    """doubt=19: an l that is a plain bar is a letter only beside a latin letter on its line (at most N_NEAR of its height away; round 2: a kanji or a digit is not enough, a rule of a
+    table stands right behind them); a tick or a rule of a chart stands free. A neighbour that is itself drawn as bars only (i, l, I) counts when it has such a neighbour. Returns the positions of the others."""
+    if not any(k >= 0 and table[k][1] in ("l", "ｌ") and solid(table[k][0]) for _, k, _ in items): return []
+    read = [(i, b, solid(table[k][0])) for i, (b, k, _) in enumerate(items) if k >= 0 for c in [unicodedata.normalize("NFKC", table[k][1])] if c.isascii() and c.isalpha()]
+    left = [(i, b) for i, b, s in read if s]; ok = [b for _, b, s in read if not s]
+    def beside(b, n):
+        H = b[3] - b[1]
+        return max(n[0] - b[2], b[0] - n[2]) <= N_NEAR * H and n[1] <= (b[1] + b[3]) / 2 <= n[3] + 0.5 * H and abs(n[1] - b[1]) <= 0.35 * H and 0.4 * H <= n[3] - n[1] <= 1.6 * H
+    while ok and left:
+        new = [(i, b) for i, b in left if any(beside(b, n) for n in ok)]
+        if not new: break
+        left = [x for x in left if x not in new]; ok = [b for _, b in new]
+    return [i for i, _ in left if table[items[i][1]][1] in ("l", "ｌ")]
+
 DASH_LONG, DASH_RATIO, DASH_FULL, DASH_SAME = 12.0, (1.4, 6.0), 0.85, 5
 
 def bar(s):
@@ -991,7 +1062,7 @@ def drawings(items):
     return out
 
 FIRST = dict(beside=False, zoom_parts=False, point=False, doubt=False)
-STANDARD = dict(beside=2, zoom_parts=True, point=True, doubt=18)     # doubt=17 for some hours of 2026-12-26, results/signs-2026-12.md; doubt=16 until 2026-12-26, results/absent-2026-12.md; doubt=15 for some hours of 2026-12-25, results/whole-2026-12.md; doubt=14 for some hours of 2026-12-25, results/own-2026-12.md; doubt=13 for some hours of 2026-12-25, results/line-2026-12.md; doubt=12 for some hours of 2026-12-25, results/slant-2026-12.md; doubt=11 for some hours of 2026-12-25, results/pieces-2026-12.md; doubt=10 before, results/kin-2026-12.md; doubt=9 until 2026-12-25, results/unknown-2026-12.md; doubt=7 until 2026-12-24, results/around-2026-12.md
+STANDARD = dict(beside=2, zoom_parts=True, point=True, doubt=19)     # doubt=18 for some hours of 2026-12-26, results/font-2026-12.md; doubt=17 for some hours of 2026-12-26, results/signs-2026-12.md; doubt=16 until 2026-12-26, results/absent-2026-12.md; doubt=15 for some hours of 2026-12-25, results/whole-2026-12.md; doubt=14 for some hours of 2026-12-25, results/own-2026-12.md; doubt=13 for some hours of 2026-12-25, results/line-2026-12.md; doubt=12 for some hours of 2026-12-25, results/slant-2026-12.md; doubt=11 for some hours of 2026-12-25, results/pieces-2026-12.md; doubt=10 before, results/kin-2026-12.md; doubt=9 until 2026-12-25, results/unknown-2026-12.md; doubt=7 until 2026-12-24, results/around-2026-12.md
 
 def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallback=None, scales=(1.0,), beside=None, zoom_parts=None, point=None, doubt=None):
     """Without beside, zoom_parts, point and doubt the page is read with STANDARD (since 2026-12-23, results/standard-2026-12.md), a vertical page with FIRST;
@@ -1027,7 +1098,8 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     doubt=15 (added 2026-12-25, the standard since that day, results/own-2026-12.md): when the search for enlargements has come to its end, it is done once more for what is still unread, now also with those most frequent by themselves (`best_zoom`, own).
     doubt=16 (added 2026-12-25, the standard for a day, results/whole-2026-12.md): a shape split into pieces none of which is read becomes one shape again when that search has ended (`one_character`), and is looked up under the enlargements.
     doubt=17 (added 2026-12-26, the standard for some hours, results/absent-2026-12.md): a glyph read at its printed size among enlarged ones is "?" only if the table has another character of the enlarged size, not when it has nothing like it; and the two outlines of 。, read apart, are "?".
-    doubt=18 (added 2026-12-26, the standard since that day, results/signs-2026-12.md): minus signs by their place before a digit (`signs`), decimal points up to P_GAP18 of the digits' height away."""
+    doubt=18 (added 2026-12-26, the standard for some hours of that day, results/signs-2026-12.md): minus signs by their place before a digit (`signs`), decimal points up to P_GAP18 of the digits' height away.
+    doubt=19 (added 2026-12-26, the standard since that day, results/font-2026-12.md): , and ', 0 and O told apart by their place (`placed`); an l that is a plain bar needs a letter beside it (`bare`). Meant for tables built with LABELS=5."""
     base = FIRST if vertical else STANDARD; beside, zoom_parts, point, doubt = (base[k] if v is None else v for k, v in (("beside", beside), ("zoom_parts", zoom_parts), ("point", point), ("doubt", doubt)))
     if isinstance(table, Table):
         table.kin = doubt >= 11; table.whole = doubt >= 12; table.shear = False
@@ -1083,7 +1155,10 @@ def read(pdf, table, th, thin=3, vertical=False, orient=True, info=None, fallbac
     if zoom_parts and doubt >= 14: on_line(table, items, src, where, th, heavy)
     if zoom_parts and runs: zooms += bold_runs(table, items, runs, th)
     if gone: items = [t for i, t in enumerate(items) if i not in gone]
+    if doubt >= 19: placed(table, items, th)
     n_points = len(points(table, items, P_GAP18 if doubt >= 18 else None)) if point else 0
+    if doubt >= 19:
+        for i in bare(table, items): items[i] = (items[i][0], -1, False)
     minus = set(signs(table, items)) if doubt >= 18 else ()
     if minus and beside == 2:
         for i in minus.intersection(joined([(b, None if k < 0 else table[k][1]) for b, k, _ in items], lines)): items[i] = (items[i][0], -1, False)      # a tick of a chart's axis touches the axis
